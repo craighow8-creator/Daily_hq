@@ -1392,7 +1392,8 @@
     lastBehaviorAction: null,
     // Lightbox photo viewer
     lightboxSrc: null,
-    editingJobId: null
+    editingJobId: null,
+    editingRoutineId: null
   };
 
   function loadState() {
@@ -1401,8 +1402,8 @@
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
       const parsed = JSON.parse(raw);
       const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-      // Unify routine tasks so both Kayden and Connie share identical tasks for fairness
-      if (Array.isArray(merged.routineTasks)) {
+      // Unify routine tasks once on legacy saves without overriding future edits/deletions
+      if (Array.isArray(merged.routineTasks) && !parsed._routineCustomized) {
         const splitIds = ['rt_wake_connie', 'rt_wake_kayden', 'rt_leave_connie', 'rt_leave_kayden'];
         const hadSplitTasks = merged.routineTasks.some(t => splitIds.includes(t.id));
         if (hadSplitTasks) {
@@ -1423,7 +1424,6 @@
           if (clothesIdx >= 0) merged.routineTasks.splice(clothesIdx, 0, hangTask);
           else merged.routineTasks.push(hangTask);
         }
-        // Backfill missing period fields and ensure fairness across both profiles
         const periodMap = {};
         DEFAULT_STATE.routineTasks.forEach(t => { periodMap[t.id] = t.period; });
         merged.routineTasks.forEach(t => {
@@ -1464,6 +1464,15 @@
 
   function xpToGBP(xp) {
     return formatGBP((xp || 0) / 100);
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function getTasksForKidAndDate(kidId, dateObj = new Date()) {
@@ -2855,19 +2864,88 @@
 
         <div class="section-title"><span>✏️ Routine Task Rules</span></div>
         <div class="card">
-          ${state.routineTasks.map(t => `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
-              <div>
-                <div style="font-size:13px;font-weight:700;">${t.icon || '✅'} ${t.title}</div>
-                <div style="font-size:11.5px;color:var(--muted);">
-                  ${t.schoolOnly ? 'School days (Mon–Fri)' : 'Every day (Mon–Sun)'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
+          ${state.routineTasks.map(t => {
+            const isEditingRt = ui.editingRoutineId === t.id;
+            const periodLabel = t.period === 'morning' ? '🌅 Morning' : (t.period === 'evening' ? '🌙 Evening' : '🎒 After-School');
+            const stepsText = (t.steps && t.steps.length ? t.steps : [t.desc]).join('\n');
+            if (isEditingRt) {
+              return `
+                <div style="padding:11px;margin:6px 0;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);">
+                  <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">✏️ Editing Routine Task</div>
+                  <div class="row-2">
+                    <div class="field">
+                      <label>Icon Glyph</label>
+                      <input type="text" id="editRtIcon_${t.id}" value="${escHtml(t.icon || '✅')}" maxlength="4">
+                    </div>
+                    <div class="field">
+                      <label>Who</label>
+                      <select id="editRtKid_${t.id}">
+                        <option value="all" ${t.kid === 'all' ? 'selected' : ''}>Both Kayden & Connie</option>
+                        <option value="kayden" ${t.kid === 'kayden' ? 'selected' : ''}>Kayden Only</option>
+                        <option value="connie" ${t.kid === 'connie' ? 'selected' : ''}>Connie Only</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Task Title</label>
+                    <input type="text" id="editRtTitle_${t.id}" value="${escHtml(t.title)}">
+                  </div>
+                  <div class="field">
+                    <label>Short Description</label>
+                    <input type="text" id="editRtDesc_${t.id}" value="${escHtml(t.desc)}">
+                  </div>
+                  <div class="field">
+                    <label>ⓘ Step-by-Step Instructions (one step per line)</label>
+                    <textarea id="editRtSteps_${t.id}" rows="3" style="resize:vertical;">${escHtml(stepsText)}</textarea>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <label>Time of Day</label>
+                      <select id="editRtPeriod_${t.id}">
+                        <option value="morning" ${(t.period || 'after_school') === 'morning' ? 'selected' : ''}>Morning</option>
+                        <option value="after_school" ${(t.period || 'after_school') === 'after_school' ? 'selected' : ''}>After-School / Day</option>
+                        <option value="evening" ${(t.period || 'after_school') === 'evening' ? 'selected' : ''}>Evening</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>Days</label>
+                      <select id="editRtSchool_${t.id}">
+                        <option value="false" ${!t.schoolOnly ? 'selected' : ''}>Every Day (Mon–Sun)</option>
+                        <option value="true" ${t.schoolOnly ? 'selected' : ''}>School Days Only (Mon–Fri)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#334155;margin:4px 0 10px;cursor:pointer;">
+                    <input type="checkbox" id="editRtTeam_${t.id}" ${t.sharedTeam ? 'checked' : ''} style="width:16px;height:16px;">
+                    <span>🤝 Shared Team Task (ticking off for one ticks off for both)</span>
+                  </label>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('saveEditRoutineTask','${t.id}')">✓ Save Changes</button>
+                    <button class="btn btn-sm" style="flex:1;" onclick="window._act('cancelEditRoutineTask')">Cancel</button>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--hairline);">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:13px;font-weight:700;">
+                    ${t.icon || '✅'} ${escHtml(t.title)}
+                    ${t.sharedTeam ? `<span class="badge purple" style="margin-left:4px;">🤝 Team</span>` : ''}
+                  </div>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+                    ${periodLabel} · ${t.schoolOnly ? 'Mon–Fri' : 'Every day'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
+                  </div>
+                </div>
+                <div style="display:flex;gap:5px;flex-shrink:0;">
+                  <button class="btn btn-sm" onclick="window._act('editRoutineTask','${t.id}')">Edit</button>
+                  <button class="btn btn-sm btn-red" onclick="window._act('deleteRoutineTask','${t.id}')">Delete</button>
                 </div>
               </div>
-              <button class="btn btn-sm btn-red" onclick="window._act('deleteRoutineTask','${t.id}')">Delete</button>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
 
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--hairline);">
             <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ Add Routine Task</div>
             <div class="row-2">
               <div class="field">
@@ -2889,6 +2967,9 @@
             <div class="field">
               <input type="text" id="newRtDesc" placeholder="Short description / standard">
             </div>
+            <div class="field">
+              <textarea id="newRtSteps" rows="2" placeholder="Optional ⓘ checklist steps (one per line)" style="resize:vertical;"></textarea>
+            </div>
             <div class="row-2">
               <div class="field">
                 <label>Time of Day</label>
@@ -2906,6 +2987,10 @@
                 </select>
               </div>
             </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#334155;margin:2px 0 10px;cursor:pointer;">
+              <input type="checkbox" id="newRtTeam" style="width:16px;height:16px;">
+              <span>🤝 Shared Team Task (done by one counts for both)</span>
+            </label>
             <button class="btn btn-primary btn-block" onclick="window._act('addRoutineTask')">Add to Routine</button>
           </div>
         </div>
@@ -3141,8 +3226,37 @@
       saveState();
       render();
     }
+    else if (action === 'editRoutineTask') { ui.editingRoutineId = a; render(); }
+    else if (action === 'cancelEditRoutineTask') { ui.editingRoutineId = null; render(); }
+    else if (action === 'saveEditRoutineTask') {
+      const task = state.routineTasks.find(t => t.id === a);
+      if (task) {
+        const newTitle = document.getElementById(`editRtTitle_${a}`).value.trim();
+        if (!newTitle) { showToast('Task title cannot be empty.'); return; }
+        const newDesc = document.getElementById(`editRtDesc_${a}`).value.trim() || 'Completed properly';
+        const rawSteps = document.getElementById(`editRtSteps_${a}`).value
+          .split('\n')
+          .map(s => s.trim())
+          .filter(Boolean);
+        task.icon = document.getElementById(`editRtIcon_${a}`).value.trim() || task.icon || '✅';
+        task.kid = document.getElementById(`editRtKid_${a}`).value;
+        task.title = newTitle;
+        task.desc = newDesc;
+        task.steps = rawSteps.length ? rawSteps : [newDesc];
+        task.period = document.getElementById(`editRtPeriod_${a}`).value;
+        task.schoolOnly = document.getElementById(`editRtSchool_${a}`).value === 'true';
+        task.sharedTeam = Boolean(document.getElementById(`editRtTeam_${a}`).checked);
+        state._routineCustomized = true;
+      }
+      ui.editingRoutineId = null;
+      saveState();
+      showToast('Routine task updated!');
+      render();
+    }
     else if (action === 'deleteRoutineTask') {
       state.routineTasks = state.routineTasks.filter(t => t.id !== a);
+      if (ui.editingRoutineId === a) ui.editingRoutineId = null;
+      state._routineCustomized = true;
       saveState();
       render();
     }
@@ -3150,14 +3264,22 @@
       const icon = document.getElementById('newRtIcon').value.trim() || '✅';
       const title = document.getElementById('newRtTitle').value.trim();
       const desc = document.getElementById('newRtDesc').value.trim() || 'Completed properly';
+      const rawSteps = (document.getElementById('newRtSteps')?.value || '')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
       const period = document.getElementById('newRtPeriod').value;
       const schoolOnly = document.getElementById('newRtSchool').value === 'true';
       const kid = document.getElementById('newRtKid').value;
+      const sharedTeam = Boolean(document.getElementById('newRtTeam')?.checked);
       if (!title) { showToast('Enter a task title first.'); return; }
       state.routineTasks.push({
         id: 'rt_' + Date.now(),
-        icon, period, title, desc, steps: [desc], schoolOnly, kid
+        icon, period, title, desc,
+        steps: rawSteps.length ? rawSteps : [desc],
+        schoolOnly, kid, sharedTeam
       });
+      state._routineCustomized = true;
       saveState();
       showToast('Routine task added!');
       render();
