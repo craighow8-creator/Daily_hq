@@ -93,7 +93,7 @@
     <section class="bg-slate-850/90 rounded-2xl p-4 border border-white/10 shadow-lg">
       <div class="flex justify-between items-end mb-2">
         <span class="text-xs font-heading uppercase text-slate-400 tracking-wider">Today's Progress</span>
-        <span class="text-sm font-bold text-white"><span id="habitsCompleted">2</span>/9 (<span id="habitsPercent">22%</span>)</span>
+        <span class="text-sm font-bold text-white"><span id="habitsCompleted">2</span>/<span id="habitsTotal">9</span> (<span id="habitsPercent">22%</span>)</span>
       </div>
       <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
         <div id="habitsProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 22%;"></div>
@@ -147,15 +147,15 @@
     <div class="w-full max-w-md mx-auto bg-slate-850 rounded-t-3xl p-6 border-t border-white/10 max-h-[85vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4">
         <h3 class="font-heading font-bold text-lg text-white uppercase flex items-center space-x-2">
-          <span>🏆</span><span id="rankTitleTitle">Rookie</span>
+          <span>🏆</span><span id="rankTitleTitle">Household Rank</span>
         </h3>
         <button onclick="closeXpDrawer()" class="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white text-xs px-2.5 py-1">Close</button>
       </div>
 
       <div class="flex items-center space-x-4 bg-slate-900 p-4 rounded-2xl border border-white/5 mb-6">
-        <div class="text-4xl">🎮</div>
+        <div class="text-4xl">🏰</div>
         <div>
-          <p class="font-heading text-xl font-bold text-white" id="rankName">Rookie Gamer</p>
+          <p class="font-heading text-xl font-bold text-amber-300" id="rankName">Assistant Steward</p>
           <p class="text-xs text-cyan-400 font-medium">Next Tier: 1,000 XP</p>
         </div>
       </div>
@@ -163,7 +163,7 @@
       <!-- Progression Bar -->
       <div class="mb-6">
         <div class="flex justify-between text-xs mb-1.5">
-          <span class="text-slate-400">Level Progress</span>
+          <span class="text-slate-400">Progress to Next Title</span>
           <span class="text-white font-mono" id="xpCounterText">650 / 1000 XP</span>
         </div>
         <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
@@ -173,7 +173,7 @@
 
       <!-- Achievement Badges -->
       <div>
-        <h4 class="text-xs font-heading text-slate-400 uppercase tracking-wider mb-3">Unlocked Trophies</h4>
+        <h4 class="text-xs font-heading text-slate-400 uppercase tracking-wider mb-3">Unlocked Household Honors</h4>
         <div id="trophiesGrid" class="grid grid-cols-2 gap-3">
           <!-- Trophies generated in JS -->
         </div>
@@ -189,7 +189,7 @@
 
     <!-- PIN Authentication Card -->
     <div id="adminPinGate" class="bg-slate-850 p-6 rounded-2xl border border-white/10 text-center space-y-4">
-      <p class="text-sm font-medium text-slate-300">Enter Admin PIN to manage settings</p>
+      <p class="text-sm font-medium text-slate-300">Enter Admin PIN (auto-unlocks on 4th digit)</p>
       <!-- PIN Dots -->
       <div class="flex justify-center space-x-3 my-4" id="pinDots">
         <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
@@ -231,6 +231,18 @@
           <button onclick="setProfileLock('kayden')" id="lockBtnKayden" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Kayden</button>
           <button onclick="setProfileLock('connie')" id="lockBtnConnie" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Connie</button>
           <button onclick="setProfileLock('none')" id="lockBtnNone" class="py-2.5 rounded-xl bg-slate-800 border border-white/20 text-xs font-heading uppercase text-white font-bold">Unlocked</button>
+        </div>
+      </div>
+
+      <!-- Routine & Task Editor -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+          <span>✏️</span><span>Add & Edit Tasks</span>
+        </span>
+        <p class="text-xs text-slate-400">Add new tasks, edit existing names/times, or toggle tasks on/off for Kayden or Connie.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openRoutineModal('kayden')" class="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Edit Kayden's Tasks</button>
+          <button onclick="openRoutineModal('connie')" class="py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-400">Edit Connie's Tasks</button>
         </div>
       </div>
 
@@ -282,10 +294,32 @@
     /* =================================================================
        DATA STRUCTURE & STATE ENGINE
        ================================================================= */
-    const STORAGE_KEY = 'daily_hq_state_v3';
-    const FRESH_RESET_FLAG = 'daily_hq_fresh_start';
-    
-    // Clean Day-1 state after Hard Reset
+    const STORAGE_KEY = 'daily_hq_state_v5';
+
+    const DEFAULT_TASK_LIST_KAYDEN = [
+      { id: 'wakeUp', phase: 'morning', label: 'Wake up & make bed', time: '07:45', done: false },
+      { id: 'brushTeeth', phase: 'morning', label: 'Brush teeth & wash face', time: '08:00', done: false },
+      { id: 'getDressed', phase: 'morning', label: 'Get dressed & pack school bag', time: '08:20', done: false },
+      { id: 'breakfast', phase: 'morning', label: 'Breakfast & shoes on', time: '08:35', done: false },
+      { id: 'homework', phase: 'afterSchool', label: 'Homework & quiet check-in', time: '15:15', done: false },
+      { id: 'roomTidy', phase: 'afterSchool', label: 'Drop-zone reset: shoes & bag tidy', time: '16:30', done: false },
+      { id: 'ps5Off', phase: 'evening', label: 'PS5 Off & Controller Docked', time: '21:50', done: false },
+      { id: 'deviceFree', phase: 'evening', label: 'Device-free prep & brush teeth', time: '22:00', done: false },
+      { id: 'inBed', phase: 'evening', label: 'In bed by 10:00 PM (TV/film allowed)', time: '22:30', done: false }
+    ];
+
+    const DEFAULT_TASK_LIST_CONNIE = [
+      { id: 'wakeUp', phase: 'morning', label: 'Wake up & make bed', time: '07:45', done: false },
+      { id: 'brushTeeth', phase: 'morning', label: 'Brush teeth & wash face', time: '08:00', done: false },
+      { id: 'getDressed', phase: 'morning', label: 'Get dressed & pack school bag', time: '08:20', done: false },
+      { id: 'breakfast', phase: 'morning', label: 'Breakfast & shoes on', time: '08:35', done: false },
+      { id: 'homework', phase: 'afterSchool', label: 'Homework & quiet check-in', time: '15:15', done: false },
+      { id: 'roomTidy', phase: 'afterSchool', label: 'Drop-zone reset: shoes & bag tidy', time: '16:30', done: false },
+      { id: 'phoneDown', phase: 'evening', label: 'Mobile Phone on Charge', time: '21:50', done: false },
+      { id: 'deviceFree', phase: 'evening', label: 'Device-free prep & brush teeth', time: '22:00', done: false },
+      { id: 'inBed', phase: 'evening', label: 'In bed by 10:00 PM (TV/film allowed)', time: '22:30', done: false }
+    ];
+
     function getCleanState() {
       return {
         activeTab: 'today',
@@ -300,36 +334,14 @@
             streak: 0,
             weeklyTarget: 10.00,
             currentSpend: 0.00,
-            morningCompleted: 0,
-            tasks: {
-              wakeUp: false,
-              brushTeeth: false,
-              getDressed: false,
-              breakfast: false,
-              homework: false,
-              roomTidy: false,
-              ps5Off: false,
-              deviceFree: false,
-              inBed: false
-            }
+            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_KAYDEN))
           },
           connie: {
             name: 'Connie',
             streak: 0,
             weeklyTarget: 10.00,
             currentSpend: 0.00,
-            morningCompleted: 0,
-            tasks: {
-              wakeUp: false,
-              brushTeeth: false,
-              getDressed: false,
-              breakfast: false,
-              homework: false,
-              roomTidy: false,
-              phoneDown: false,
-              deviceFree: false,
-              inBed: false
-            }
+            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_CONNIE))
           }
         },
         bounties: [
@@ -353,91 +365,38 @@
           }
         ],
         trophies: [
-          { id: 'defender', name: 'Daily Defender', desc: 'Hit a 5-day streak', unlocked: false, icon: '🛡️' },
-          { id: 'champion', name: 'Chore Champion', desc: 'Clear all daily items', unlocked: false, icon: '👑' },
-          { id: 'winddown', name: 'Wind-Down Pro', desc: 'Complete 3 evening routines', unlocked: false, icon: '🌙' }
+          { id: 'kingHouse', name: 'King / Queen of the House', desc: 'Maintain a 5-day routine streak', unlocked: false, icon: '🏰' },
+          { id: 'vacChamp', name: 'Vacuuming Champion', desc: 'Longest vacuuming & floor streak', unlocked: false, icon: '🧹' },
+          { id: 'mopChamp', name: 'Mopping Champion', desc: 'Keep kitchen & hallway spotless', unlocked: false, icon: '🪣' },
+          { id: 'kingGarden', name: 'King / Queen of the Garden', desc: 'Complete outdoor & garden tidy tasks', unlocked: false, icon: '🌿' }
         ]
       };
     }
 
-    // Default demo state on initial load
-    let state = {
-      activeTab: 'today',
-      activeUser: 'kayden',
-      deviceLock: 'none',
-      liveClockActive: false,
-      xp: 650,
-      pinInput: '',
-      profiles: {
-        kayden: {
-          name: 'Kayden',
-          streak: 5,
-          weeklyTarget: 10.00,
-          currentSpend: 4.30,
-          morningCompleted: 2,
-          tasks: {
-            wakeUp: true,
-            brushTeeth: true,
-            getDressed: false,
-            breakfast: false,
-            homework: false,
-            roomTidy: false,
-            ps5Off: false,
-            deviceFree: false,
-            inBed: false
-          }
-        },
-        connie: {
-          name: 'Connie',
-          streak: 6,
-          weeklyTarget: 10.00,
-          currentSpend: 2.50,
-          morningCompleted: 4,
-          tasks: {
-            wakeUp: true,
-            brushTeeth: true,
-            getDressed: true,
-            breakfast: true,
-            homework: true,
-            roomTidy: false,
-            phoneDown: false,
-            deviceFree: false,
-            inBed: false
-          }
-        }
-      },
-      bounties: [
-        {
-          id: 'bathroom',
-          title: 'Bathroom Deep Clean',
-          desc: 'Wipe sink, taps, toilet, mirror. Put fresh towel out.',
-          reward: 2.50,
-          claimed: false,
-          user: null,
-          photo: null
-        },
-        {
-          id: 'kitchen',
-          title: 'Full House Mop',
-          desc: 'Sweep crumbs first, then mop kitchen & hallway floors.',
-          reward: 3.00,
-          claimed: true,
-          user: 'connie',
-          photo: true
-        }
-      ],
-      trophies: [
-        { id: 'defender', name: 'Daily Defender', desc: 'Hit a 5-day streak', unlocked: true, icon: '🛡️' },
-        { id: 'champion', name: 'Chore Champion', desc: 'Clear all daily items', unlocked: false, icon: '👑' },
-        { id: 'winddown', name: 'Wind-Down Pro', desc: 'Complete 3 evening routines', unlocked: false, icon: '🌙' }
-      ]
-    };
+    let state = getCleanState();
+    state.xp = 650;
+    state.profiles.kayden.streak = 5;
+    state.profiles.kayden.currentSpend = 4.30;
+    state.profiles.kayden.taskList[0].done = true;
+    state.profiles.kayden.taskList[1].done = true;
+    state.profiles.connie.streak = 6;
+    state.profiles.connie.currentSpend = 2.50;
+    state.profiles.connie.taskList[0].done = true;
+    state.profiles.connie.taskList[1].done = true;
+    state.profiles.connie.taskList[2].done = true;
+    state.profiles.connie.taskList[3].done = true;
+    state.profiles.connie.taskList[4].done = true;
+    state.bounties[1].claimed = true;
+    state.bounties[1].user = 'connie';
+    state.trophies[0].unlocked = true;
 
-    // Load persisted state if exists
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        try { state = Object.assign(state, JSON.parse(saved)); } catch (e) { console.error(e); }
+        try {
+          const parsed = JSON.parse(saved);
+          state = Object.assign(state, parsed);
+        } catch (e) { console.error(e); }
       }
       applyDeviceLock();
       render();
@@ -466,10 +425,9 @@
       document.getElementById('streakKayden').textContent = `${state.profiles.kayden.streak}d`;
       document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
 
-      let rankText = "Rookie Gamer";
-      if (state.xp >= 1000) rankText = "Grinder Pro";
-      if (state.xp >= 2500) rankText = "Elite Master";
-      if (state.xp >= 5000) rankText = "All-Star Legend";
+      let rankText = "Household Apprentice";
+      if (state.xp >= 1000) rankText = "Trusted Steward";
+      if (state.xp >= 2500) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
       document.getElementById('rankName').textContent = rankText;
       document.getElementById('xpCounterText').textContent = `${state.xp} / 1000 XP`;
       const xpPercent = Math.min((state.xp / 1000) * 100, 100);
@@ -477,10 +435,10 @@
 
       const grid = document.getElementById('trophiesGrid');
       grid.innerHTML = state.trophies.map(t => `
-        <div class="p-3 rounded-xl bg-slate-900 border ${t.unlocked ? 'border-cyan-400/40 opacity-100' : 'border-white/5 opacity-40'} flex items-center space-x-3">
-          <span class="text-xl">${t.icon}</span>
+        <div class="p-3 rounded-xl bg-slate-900 border ${t.unlocked ? 'border-amber-400/50 opacity-100 shadow-[0_0_12px_rgba(251,191,36,0.15)]' : 'border-white/5 opacity-40'} flex items-center space-x-3">
+          <span class="text-2xl">${t.icon}</span>
           <div>
-            <p class="text-xs font-bold text-white">${t.name}</p>
+            <p class="text-xs font-bold text-amber-300">${t.name}</p>
             <p class="text-[10px] text-slate-400">${t.desc}</p>
           </div>
         </div>
@@ -502,12 +460,13 @@
 
     function calculateProgress() {
       const user = state.profiles[state.activeUser];
-      const items = Object.values(user.tasks);
-      const completed = items.filter(i => i).length;
-      const total = items.length;
-      const pct = Math.round((completed / total) * 100);
+      const list = user.taskList;
+      const completed = list.filter(i => i.done).length;
+      const total = list.length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
       document.getElementById('habitsCompleted').textContent = completed;
+      document.getElementById('habitsTotal').textContent = total;
       document.getElementById('habitsPercent').textContent = `${pct}%`;
       document.getElementById('habitsProgressBar').style.width = `${pct}%`;
 
@@ -519,6 +478,10 @@
       const container = document.getElementById('routinesContainer');
       const user = state.profiles[state.activeUser];
       const isKayden = state.activeUser === 'kayden';
+
+      const morningTasks = user.taskList.filter(t => t.phase === 'morning');
+      const afterSchoolTasks = user.taskList.filter(t => t.phase === 'afterSchool');
+      const eveningTasks = user.taskList.filter(t => t.phase === 'evening');
 
       container.innerHTML = `
         <!-- MORNING ROUTINE -->
@@ -542,10 +505,7 @@
           </div>
 
           <div class="space-y-3">
-            ${createRoutineItem('wakeUp', 'Wake up & make bed', '07:45', user.tasks.wakeUp)}
-            ${createRoutineItem('brushTeeth', 'Brush teeth & wash face', '08:00', user.tasks.brushTeeth)}
-            ${createRoutineItem('getDressed', 'Get dressed & pack school bag', '08:20', user.tasks.getDressed)}
-            ${createRoutineItem('breakfast', 'Breakfast & shoes on for school', '08:35', user.tasks.breakfast)}
+            ${morningTasks.map(t => createRoutineItem(t)).join('')}
           </div>
         </section>
 
@@ -555,8 +515,7 @@
             <span class="text-lg">🎒</span>
             <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">After-School Reset</h2>
           </div>
-          ${createRoutineItem('homework', 'Homework & quiet check-in', '15:15', user.tasks.homework)}
-          ${createRoutineItem('roomTidy', 'Drop-zone reset: shoes & bag tidy', '16:30', user.tasks.roomTidy)}
+          ${afterSchoolTasks.map(t => createRoutineItem(t)).join('')}
         </section>
 
         <!-- EVENING WIND-DOWN -->
@@ -565,23 +524,21 @@
             <span class="text-lg">🌙</span>
             <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">Evening Wind-Down</h2>
           </div>
-          ${isKayden ? createRoutineItem('ps5Off', 'PS5 Off & Controller Docked', '21:50', user.tasks.ps5Off) : createRoutineItem('phoneDown', 'Mobile Phone on Charge', '21:50', user.tasks.phoneDown)}
-          ${createRoutineItem('deviceFree', 'Device-free prep & brush teeth', '22:00', user.tasks.deviceFree)}
-          ${createRoutineItem('inBed', 'In bed by 10:00 PM (TV/film allowed)', '22:30', user.tasks.inBed)}
+          ${eveningTasks.map(t => createRoutineItem(t)).join('')}
         </section>
       `;
     }
 
-    function createRoutineItem(id, taskName, timestamp, isDone) {
+    function createRoutineItem(task) {
       return `
-        <div onclick="toggleTask('${id}')" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${isDone ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/5'} transition cursor-pointer">
+        <div onclick="toggleTask('${task.id}')" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${task.done ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/5'} transition cursor-pointer">
           <div class="flex items-center space-x-3">
-            <div class="w-6 h-6 rounded-full flex items-center justify-center ${isDone ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
-              ${isDone ? '✓' : ''}
+            <div class="w-6 h-6 rounded-full flex items-center justify-center ${task.done ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
+              ${task.done ? '✓' : ''}
             </div>
             <div>
-              <p class="text-sm font-medium ${isDone ? 'line-through text-slate-500' : 'text-white'}">${taskName}</p>
-              <p class="text-[11px] font-mono text-slate-400">${timestamp}</p>
+              <p class="text-sm font-medium ${task.done ? 'line-through text-slate-500' : 'text-white'}">${task.label}</p>
+              <p class="text-[11px] font-mono text-slate-400">${task.time}</p>
             </div>
           </div>
           <span class="text-xs font-mono font-bold text-cyan-400">+50 XP</span>
@@ -592,8 +549,10 @@
     function toggleTask(id) {
       triggerHaptic();
       const user = state.profiles[state.activeUser];
-      user.tasks[id] = !user.tasks[id];
-      if (user.tasks[id]) {
+      const task = user.taskList.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.done) {
         state.xp += 50;
       } else {
         state.xp = Math.max(0, state.xp - 50);
@@ -731,13 +690,16 @@
     }
 
     /* =================================================================
-       PARENT ADMIN SECURITY & LOCK
+       PARENT ADMIN SECURITY & LOCK (Auto-Unlocks on 4th Digit)
        ================================================================= */
     function pinInput(num) {
       triggerHaptic();
       if (state.pinInput.length < 4) {
         state.pinInput += num;
         updatePinDots();
+        if (state.pinInput.length === 4) {
+          setTimeout(pinSubmit, 120);
+        }
       }
     }
 
@@ -786,11 +748,118 @@
     }
 
     /* =================================================================
+       ROUTINE & TASK EDITOR MODAL (Add, Edit & Delete Tasks)
+       ================================================================= */
+    function openRoutineModal(userKey) {
+      triggerHaptic();
+      closeModal();
+      const user = state.profiles[userKey];
+
+      let listHtml = user.taskList.map((t, idx) => `
+        <div class="p-2.5 rounded-xl bg-slate-900 border border-white/10 space-y-2">
+          <div class="flex items-center space-x-2">
+            <input type="text" value="${t.label.replace(/"/g, '&quot;')}" onchange="editUserTask('${userKey}', ${idx}, 'label', this.value)"
+              class="flex-1 bg-slate-800 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <input type="text" value="${t.time}" onchange="editUserTask('${userKey}', ${idx}, 'time', this.value)"
+              class="w-16 bg-slate-800 border border-white/10 rounded-lg px-2 py-1.5 text-xs font-mono text-cyan-400 text-center focus:outline-none focus:border-cyan-400" />
+            <button onclick="deleteUserTask('${userKey}', ${idx})" class="px-2 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold border border-rose-500/30">✕</button>
+          </div>
+          <div class="flex justify-between items-center text-[10px] text-slate-400">
+            <span>Section:</span>
+            <select onchange="editUserTask('${userKey}', ${idx}, 'phase', this.value)" class="bg-slate-800 border border-white/10 rounded px-2 py-0.5 text-slate-300">
+              <option value="morning" ${t.phase === 'morning' ? 'selected' : ''}>Morning Routine</option>
+              <option value="afterSchool" ${t.phase === 'afterSchool' ? 'selected' : ''}>After-School Reset</option>
+              <option value="evening" ${t.phase === 'evening' ? 'selected' : ''}>Evening Wind-Down</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+
+      const modalHtml = `
+        <div class="space-y-3">
+          <div class="flex justify-between items-center border-b border-white/10 pb-2">
+            <h4 class="text-sm font-heading font-bold text-white uppercase">${user.name}'s Tasks</h4>
+            <button onclick="closeModal()" class="text-xs text-slate-400 hover:text-white">✕ Close</button>
+          </div>
+
+          <!-- Add New Task Form -->
+          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 space-y-2">
+            <p class="text-[11px] font-heading font-bold text-cyan-400 uppercase">+ Add New Task</p>
+            <input id="newTaskLabel" type="text" placeholder="Task name (e.g. Vacuum bedroom)" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <div class="flex space-x-2">
+              <select id="newTaskPhase" class="flex-1 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs text-slate-200">
+                <option value="morning">Morning Routine</option>
+                <option value="afterSchool">After-School Reset</option>
+                <option value="evening">Evening Wind-Down</option>
+              </select>
+              <input id="newTaskTime" type="text" value="17:00" placeholder="17:00" class="w-20 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs font-mono text-cyan-400 text-center" />
+            </div>
+            <button onclick="addUserTask('${userKey}')" class="w-full py-2 rounded-lg bg-cyan-400 text-slate-900 font-heading font-bold text-xs uppercase">Add Task</button>
+          </div>
+
+          <!-- Existing Tasks List -->
+          <div class="max-h-60 overflow-y-auto space-y-2 pr-1">
+            ${listHtml}
+          </div>
+
+          <button onclick="closeModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white transition">Done</button>
+        </div>
+      `;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'routineModal';
+      overlay.className = 'fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-4';
+      overlay.innerHTML = `<div class="bg-slate-850 p-5 rounded-2xl border border-white/10 w-full max-w-sm shadow-2xl">${modalHtml}</div>`;
+      document.body.appendChild(overlay);
+    }
+
+    function addUserTask(userKey) {
+      triggerHaptic();
+      const labelInput = document.getElementById('newTaskLabel');
+      const phaseInput = document.getElementById('newTaskPhase');
+      const timeInput = document.getElementById('newTaskTime');
+      const label = labelInput.value.trim();
+      if (!label) return;
+      state.profiles[userKey].taskList.push({
+        id: 'custom_' + Date.now(),
+        phase: phaseInput.value,
+        label: label,
+        time: timeInput.value.trim() || '17:00',
+        done: false
+      });
+      saveState();
+      render();
+      openRoutineModal(userKey);
+    }
+
+    function editUserTask(userKey, idx, field, value) {
+      const task = state.profiles[userKey].taskList[idx];
+      if (!task) return;
+      task[field] = value;
+      saveState();
+      render();
+    }
+
+    function deleteUserTask(userKey, idx) {
+      triggerHaptic();
+      state.profiles[userKey].taskList.splice(idx, 1);
+      saveState();
+      render();
+      openRoutineModal(userKey);
+    }
+
+    function closeModal() {
+      const el = document.getElementById('routineModal');
+      if (el) el.remove();
+    }
+
+    /* =================================================================
        TIME-OF-DAY ALERT SIMULATOR
        ================================================================= */
     function simulateAlert(timeStr) {
       triggerHaptic();
-      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]\nDaily HQ: Time for your next transition! Check off your tasks in the app.`);
+      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]
+Daily HQ: Time for your next transition! Check off your tasks in the app.`);
     }
 
     let clockInterval = null;
