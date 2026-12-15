@@ -164,7 +164,7 @@
     flex-shrink: 0;
   }
 
-  /* Banner Alerts */
+  /* Banner Alerts & Spot Check Request Box */
   .banner {
     border-radius: var(--radius);
     padding: 12px 14px;
@@ -179,6 +179,76 @@
   .banner.feedback {
     background: var(--red-soft);
     border-color: rgba(239, 68, 68, 0.4);
+  }
+  .spot-request-box {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.16));
+    border: 1.5px solid rgba(168, 85, 247, 0.65);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 13px;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.18);
+  }
+  .spot-request-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14.5px;
+    margin-bottom: 5px;
+  }
+  .spot-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .spot-thumb-wrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .spot-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+  }
+  .spot-thumb-del {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .photo-picker-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px dashed rgba(56, 189, 248, 0.6);
+    background: rgba(15, 23, 42, 0.55);
+    color: #e0f2fe;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 8px;
   }
   .banner-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -543,17 +613,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
     margin-bottom: 10px;
   }
   .admin-header h2 {
-    margin: 0; font-size: 17px; font-weight: 800;
-    display: flex; align-items: center; gap: 7px;
+    margin: 0; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; gap: 6px;
   }
 
-  /* Compact Top Overview Strip inside Admin */
+  /* Pulse Overview Strip inside Admin */
   .overview-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -564,23 +634,39 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 9px 10px;
+    padding: 10px;
   }
   .ov-head {
     display: flex; justify-content: space-between; align-items: center;
-    font-weight: 800; font-size: 13px; margin-bottom: 4px;
+    font-weight: 800; font-size: 13.5px; margin-bottom: 4px;
   }
+  .ov-pulse {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 7px;
+    background: rgba(15, 23, 42, 0.55);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+  .pulse-dot.active { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .pulse-dot.idle { background: var(--amber); }
   .ov-line {
     font-size: 11.5px; color: #cbd5e1;
     display: flex; justify-content: space-between;
-    margin-top: 2px;
+    margin-top: 3px;
   }
   .ov-line span:last-child { font-weight: 700; color: #fff; }
 
-  /* Admin Tabs */
+  /* Admin Tabs (3 Clean Tabs) */
   .admin-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-bottom: 12px;
     position: sticky;
@@ -594,12 +680,11 @@
     border: 1px solid var(--border);
     color: var(--muted);
     border-radius: 10px;
-    padding: 8px 4px;
-    font-size: 11.5px;
+    padding: 9px 6px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
     text-align: center;
-    position: relative;
   }
   .admin-tab.active {
     background: var(--purple-soft);
@@ -611,7 +696,7 @@
     background: var(--red);
     color: #fff;
     font-size: 10px;
-    padding: 1px 5px;
+    padding: 1px 6px;
     border-radius: 999px;
     margin-left: 3px;
   }
@@ -638,20 +723,19 @@
     gap: 8px;
   }
 
-  /* Modal (PIN & Reject Reasons) */
+  /* Modals */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(2, 6, 23, 0.82);
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 44px 16px 16px;
+    display: grid;
+    place-items: center;
+    padding: 16px;
     z-index: 200;
   }
   .modal-box {
     width: 100%;
-    max-width: 400px;
+    max-width: 410px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -666,15 +750,51 @@
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
   }
   .chip.selected {
     background: var(--red-soft);
     border-color: var(--red);
     color: #fca5a5;
+  }
+  .chip.room-selected {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+    color: #e9d5ff;
+  }
+
+  .kid-select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kid-choice {
+    padding: 11px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .kid-choice.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+  }
+
+  .lightbox-img {
+    max-width: 94vw;
+    max-height: 82vh;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 10px;
   }
 
   .toast {
@@ -703,7 +823,7 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'daily_hq_v4_state';
+  const STORAGE_KEY = 'daily_hq_v5_state';
 
   function getTodayStr(offsetDays = 0) {
     const d = new Date();
@@ -711,10 +831,9 @@
     return d.toISOString().slice(0, 10);
   }
 
-  // Pay cycle runs Sat -> Fri (Friday is Cash Payday; Sat & Sun roll into next Friday's payout)
   function getPayCycleKey(dateObj = new Date()) {
     const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-    const day = d.getDay(); // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
+    const day = d.getDay();
     const daysToFriday = (5 - day + 7) % 7;
     const friday = new Date(d);
     friday.setDate(d.getDate() + daysToFriday);
@@ -734,23 +853,37 @@
     return dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   }
 
+  function formatTimeAgo(ts) {
+    if (!ts) return 'No activity yet';
+    const diffMins = Math.floor((Date.now() - ts) / 60000);
+    if (diffMins < 1) return 'Active just now';
+    if (diffMins < 60) return `Active ${diffMins}m ago`;
+    const diffHrs = Math.floor(diffMins / 60);
+    if (diffHrs < 24) return `Active ${diffHrs}h ago`;
+    return 'Last active yesterday+';
+  }
+
   const DEFAULT_STATE = {
     pin: '1234',
     rates: {
-      schoolDay: 1.50,   // Mon-Fri (£7.50 total)
-      weekendDay: 1.25   // Sat-Sun (£2.50 total) -> Full week = £10.00
+      schoolDay: 1.50,
+      weekendDay: 1.25
     },
     kids: {
       kayden: {
         id: 'kayden',
         name: 'Kayden',
         xp: 0,
+        lastActiveAt: null,
+        lastActiveDate: null,
         paidCycles: {}
       },
       connie: {
         id: 'connie',
         name: 'Connie',
         xp: 0,
+        lastActiveAt: null,
+        lastActiveDate: null,
         paidCycles: {}
       }
     },
@@ -982,6 +1115,7 @@
         active: true
       }
     ],
+    spotChecks: [], // { id, kidId, room, status: 'requested'|'submitted'|'passed', photos: [], note: '', requestedAt, submittedAt }
     claims: [],
     cashouts: [],
     history: []
@@ -992,17 +1126,29 @@
     profile: 'kayden',
     kidTab: 'routine',
     showHelpGuide: false,
-    openInfoIds: {},         // taskId or jobId -> true
+    openInfoIds: {},
     adminOpen: false,
     adminRole: null,
     adminTab: 'inbox',
     pendingAdminRole: null,
     pinInput: '',
     pinError: '',
+    // Spot check request modal
+    spotModalOpen: false,
+    spotTargetKid: 'kayden',
+    spotRoom: 'Bedroom',
+    spotCustomRoom: '',
+    // Kid staged photos per spotCheckId
+    stagedSpotPhotos: {},
+    // Spot check send-back modal
+    spotRejectId: null,
+    spotRejectNote: 'Not quite tidy yet — take fresh photos once sorted',
+    // Bonus job reject modal
     rejectModalClaimId: null,
     rejectReason: 'Not done properly — please redo',
     rejectCustom: '',
-    routineInspectKid: 'kayden',
+    // Lightbox photo viewer
+    lightboxSrc: null,
     editingJobId: null
   };
 
@@ -1020,7 +1166,15 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
+    } catch (e) {
+      showToast('Storage nearly full — clear old spot checks if photos fail to save.');
+    }
+  }
+
+  function recordKidActivity(kidId) {
+    if (!state.kids[kidId]) return;
+    state.kids[kidId].lastActiveAt = Date.now();
+    state.kids[kidId].lastActiveDate = getTodayStr();
   }
 
   function showToast(msg) {
@@ -1079,7 +1233,7 @@
       dt.setDate(friday.getDate() - i);
       dates.push(dt);
     }
-    return dates; // [Sat, Sun, Mon, Tue, Wed, Thu, Fri]
+    return dates;
   }
 
   function getCycleEarnings(kidId, cycleKey = getPayCycleKey()) {
@@ -1146,6 +1300,140 @@
     return { available: true, label: 'Available', used: 0, max: 0 };
   }
 
+  // Compress uploaded photos nicely so multiple images fit cleanly in localStorage
+  function compressImageFile(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = function() { resolve(ev.target.result); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window._handleSpotPhotos = async function(spotId, inputEl) {
+    const files = Array.from(inputEl.files || []);
+    if (!files.length) return;
+    if (!ui.stagedSpotPhotos[spotId]) ui.stagedSpotPhotos[spotId] = [];
+    for (const file of files) {
+      if (ui.stagedSpotPhotos[spotId].length >= 6) {
+        showToast('Max 6 photos per spot check.');
+        break;
+      }
+      const dataUrl = await compressImageFile(file);
+      ui.stagedSpotPhotos[spotId].push(dataUrl);
+    }
+    recordKidActivity(ui.profile);
+    saveState();
+    render();
+  };
+
+  function submitSpotCheckPhotos(spotId) {
+    const sc = state.spotChecks.find(s => s.id === spotId);
+    if (!sc) return;
+    const photos = ui.stagedSpotPhotos[spotId] || [];
+    if (photos.length === 0) {
+      showToast('Add at least 1 photo first.');
+      return;
+    }
+    sc.photos = photos.slice();
+    sc.status = 'submitted';
+    sc.submittedAt = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    delete ui.stagedSpotPhotos[spotId];
+    recordKidActivity(sc.kidId);
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `${state.kids[sc.kidId].name} sent ${sc.photos.length} spot check photo(s) for ${sc.room}`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`📸 Sent ${sc.photos.length} photo(s) to Kelly / Admin!`);
+    render();
+  }
+
+  function sendSpotCheckRequest() {
+    const kidId = ui.spotTargetKid;
+    const room = ui.spotRoom === 'Custom'
+      ? (ui.spotCustomRoom.trim() || 'Room Check')
+      : ui.spotRoom;
+
+    state.spotChecks.unshift({
+      id: 'sc_' + Date.now(),
+      kidId,
+      room,
+      status: 'requested',
+      photos: [],
+      note: '',
+      requestedAt: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      submittedAt: ''
+    });
+
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Spot check requested for ${state.kids[kidId].name} (${room})`,
+      time: formatDateNice()
+    });
+    ui.spotModalOpen = false;
+    ui.spotCustomRoom = '';
+    saveState();
+    showToast(`📸 Spot check requested for ${state.kids[kidId].name} (${room})!`);
+    render();
+  }
+
+  function passSpotCheck(spotId) {
+    const sc = state.spotChecks.find(s => s.id === spotId);
+    if (!sc) return;
+    sc.status = 'passed';
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Passed spot check for ${state.kids[sc.kidId].name} (${sc.room})`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`✓ Spot check passed for ${state.kids[sc.kidId].name}!`);
+    render();
+  }
+
+  function confirmSpotSendBack() {
+    const sc = state.spotChecks.find(s => s.id === ui.spotRejectId);
+    if (!sc) return;
+    sc.status = 'requested';
+    sc.note = ui.spotRejectNote.trim() || 'Not quite tidy yet — take fresh photos once sorted';
+    sc.photos = [];
+    sc.requestedAt = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Sent back ${state.kids[sc.kidId].name}'s ${sc.room} spot check: ${sc.note}`,
+      time: formatDateNice()
+    });
+    ui.spotRejectId = null;
+    saveState();
+    showToast('Sent back — photo request re-opened on their screen.');
+    render();
+  }
+
   function toggleRoutineTask(kidId, taskId) {
     const todayStr = getTodayStr();
     const task = state.routineTasks.find(t => t.id === taskId);
@@ -1164,6 +1452,7 @@
       }
     });
 
+    recordKidActivity(kidId);
     saveState();
     if (task.sharedTeam && shouldCheck) {
       showToast('🐕 Team Garden Patrol ticked off for both Kayden & Connie!');
@@ -1192,8 +1481,9 @@
       dateStr: getTodayStr(),
       cycleKey: getPayCycleKey()
     });
+    recordKidActivity(kidId);
     saveState();
-    showToast(`⚡ Claimed "${job.title}" — sent to Mum / Admin!`);
+    showToast(`⚡ Claimed "${job.title}" — sent to Kelly / Admin!`);
     render();
   }
 
@@ -1217,6 +1507,7 @@
       text: `${kid.name} requested £${cashAmount.toFixed(2)} cashout (-${xpCost} XP)`,
       time: formatDateNice()
     });
+    recordKidActivity(kidId);
     saveState();
     showToast(`💷 £${cashAmount.toFixed(2)} cashout requested! Ready for Friday cash payout.`);
     render();
@@ -1354,6 +1645,7 @@
       ui.adminRole = ui.pendingAdminRole;
       ui.pendingAdminRole = null;
       ui.adminOpen = true;
+      ui.adminTab = 'inbox';
       ui.pinError = '';
       render();
     } else {
@@ -1370,9 +1662,10 @@
     const fridayPayday = isFriday(now);
     const school = isSchoolDay(now);
 
+    const submittedSpotsCount = state.spotChecks.filter(s => s.status === 'submitted').length;
     const pendingClaimsCount = state.claims.filter(c => c.status === 'pending').length;
     const pendingCashoutsCount = state.cashouts.filter(c => c.status === 'pending').length;
-    const totalPendingAdmin = pendingClaimsCount + pendingCashoutsCount;
+    const totalPendingAdmin = submittedSpotsCount + pendingClaimsCount + pendingCashoutsCount;
 
     const activeKid = state.kids[ui.profile];
     const todayTasks = getTasksForKidAndDate(activeKid.id, now);
@@ -1381,6 +1674,8 @@
     const pct = todayTasks.length ? Math.round((completedCount / todayTasks.length) * 100) : 100;
     const cycleInfo = getCycleEarnings(activeKid.id, cycleKey);
     const kidRejected = state.claims.filter(c => c.kidId === activeKid.id && c.status === 'rejected');
+    const kidSpotRequests = state.spotChecks.filter(s => s.kidId === activeKid.id && s.status === 'requested');
+    const kidSubmittedSpots = state.spotChecks.filter(s => s.kidId === activeKid.id && s.status === 'submitted');
 
     let html = `
       <div class="app-shell">
@@ -1400,15 +1695,68 @@
 
         <div class="profile-pills">
           <button class="profile-pill ${ui.profile === 'kayden' ? 'active' : ''}" onclick="window._act('setProfile','kayden')">
-            👦 Kayden
+            👦 Kayden ${state.spotChecks.some(s => s.kidId === 'kayden' && s.status === 'requested') ? `<span class="pill-dot"></span>` : ''}
           </button>
           <button class="profile-pill ${ui.profile === 'connie' ? 'active' : ''}" onclick="window._act('setProfile','connie')">
-            👧 Connie
+            👧 Connie ${state.spotChecks.some(s => s.kidId === 'connie' && s.status === 'requested') ? `<span class="pill-dot"></span>` : ''}
+          </button>
+          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','kelly')">
+            👩 Kelly ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
           <button class="profile-pill admin-pill" onclick="window._act('openAdmin','parent')">
             ⚙️ Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
         </div>
+
+        ${kidSpotRequests.map(sc => {
+          const staged = ui.stagedSpotPhotos[sc.id] || [];
+          return `
+            <div class="spot-request-box">
+              <div class="spot-request-head">
+                <span>📸 Spot Check Requested — ${sc.room}</span>
+                <span class="badge purple">Requested</span>
+              </div>
+              <p style="margin:0;font-size:12.5px;color:#e2e8f0;">
+                ${sc.note
+                  ? `<strong>Sent back:</strong> ${sc.note}`
+                  : `Take or add photos of your <strong>${sc.room}</strong> to show it's tidy (requested at ${sc.requestedAt}).`
+                }
+              </p>
+
+              ${staged.length > 0 ? `
+                <div class="spot-photo-grid">
+                  ${staged.map((src, idx) => `
+                    <div class="spot-thumb-wrap">
+                      <img src="${src}" alt="Spot check photo ${idx + 1}" onclick="window._act('openLightbox','${sc.id}',${idx})">
+                      <button class="spot-thumb-del" title="Remove photo" onclick="window._act('removeStagedPhoto','${sc.id}',${idx})">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <label class="photo-picker-btn">
+                <span>📷 ${staged.length > 0 ? `Add More Photos (${staged.length}/6)` : 'Take or Pick Photos'}</span>
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="window._handleSpotPhotos('${sc.id}', this)">
+              </label>
+
+              ${staged.length > 0 ? `
+                <button class="btn btn-green btn-block" style="margin-top:8px;" onclick="window._act('submitSpotPhotos','${sc.id}')">
+                  ✓ Send ${staged.length} Photo${staged.length > 1 ? 's' : ''} to Kelly
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+
+        ${kidSubmittedSpots.map(sc => `
+          <div class="banner" style="border-color:rgba(56,189,248,0.45);background:var(--accent-soft);">
+            <div class="banner-head">
+              <span>📸 Spot Check Sent (${sc.room})</span>
+              <span class="badge blue">Waiting Review</span>
+            </div>
+            <p>${sc.photos.length} photo(s) sent at ${sc.submittedAt} for Kelly to check.</p>
+          </div>
+        `).join('')}
 
         ${ui.showHelpGuide ? `
           <div class="guide-box">
@@ -1423,11 +1771,11 @@
               </div>
               <div class="guide-item">
                 <span class="guide-ico">⚡</span>
-                <div><strong>2. Bonus Jobs = Extra Cash XP:</strong> Tap <strong>ⓘ</strong> on any job to see the exact steps. Once done properly, tap <strong>Claim Done</strong> for Mum/Admin to approve.</div>
+                <div><strong>2. Bonus Jobs = Extra Cash XP:</strong> Tap <strong>ⓘ</strong> on any job to see the exact steps. Once done properly, tap <strong>Claim Done</strong> for Kelly / Admin to approve.</div>
               </div>
               <div class="guide-item">
-                <span class="guide-ico">💷</span>
-                <div><strong>3. Cash Shop (100 XP = £1.00):</strong> Save your XP to cash out <strong>£5, £10, £20, or £50</strong> in real money on Friday.</div>
+                <span class="guide-ico">📸</span>
+                <div><strong>3. Photo Spot Checks:</strong> When a spot check box pops up at the top, attach multiple photos of the room so Kelly can verify it's tidy.</div>
               </div>
             </div>
           </div>
@@ -1643,9 +1991,78 @@
       </nav>
     `;
 
-    // FULL-SCREEN ADMIN OVERLAY
+    // FULL-SCREEN KELLY / ADMIN OVERLAY
     if (ui.adminOpen) {
-      html += renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, pendingClaimsCount, pendingCashoutsCount);
+      html += renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, submittedSpotsCount, pendingClaimsCount, pendingCashoutsCount);
+    }
+
+    // SPOT CHECK REQUEST MODAL (2-TAP KELLY FLOW)
+    if (ui.spotModalOpen) {
+      const roomOptions = ['Bedroom', 'Kitchen', 'Bathroom', 'Garden', 'Hall / Stairs', 'Custom'];
+      html += `
+        <div class="modal-backdrop" onclick="window._act('closeSpotModal')">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>📸 Request Photo Spot Check</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Pops up at the top of their screen asking for photos.</p>
+            <div class="field">
+              <label>1. Who is this for?</label>
+              <div class="kid-select-grid">
+                <button class="kid-choice ${ui.spotTargetKid === 'kayden' ? 'selected' : ''}" onclick="window._act('pickSpotKid','kayden')">👦 Kayden</button>
+                <button class="kid-choice ${ui.spotTargetKid === 'connie' ? 'selected' : ''}" onclick="window._act('pickSpotKid','connie')">👧 Connie</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>2. Room / Area (Bedroom selected by default)</label>
+              <div class="reason-chips" style="margin-top:4px;">
+                ${roomOptions.map(rm => `
+                  <button class="chip ${ui.spotRoom === rm ? 'room-selected' : ''}" onclick="window._act('pickSpotRoom','${rm}')">${rm}</button>
+                `).join('')}
+              </div>
+            </div>
+            ${ui.spotRoom === 'Custom' ? `
+              <div class="field">
+                <label>Custom Room or Area</label>
+                <input type="text" placeholder="e.g. Landing, Desk, Laundry basket..." value="${ui.spotCustomRoom}" oninput="window._act('typeSpotCustom', this.value)">
+              </div>
+            ` : ''}
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-block" onclick="window._act('closeSpotModal')">Cancel</button>
+              <button class="btn btn-purple btn-block" onclick="window._act('sendSpotRequest')">📸 Send Request</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SPOT CHECK SEND-BACK MODAL
+    if (ui.spotRejectId) {
+      const spotReasons = [
+        'Floor / bed still messy — redo & retake photos',
+        'Rubbish & cups still in room',
+        'Clothes still on floor / chair',
+        'Photos too blurry — take clearer ones'
+      ];
+      html += `
+        <div class="modal-backdrop" onclick="window._act('closeSpotReject')">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>↩ Send Back Spot Check</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0;">Re-opens the photo request on their screen with your note.</p>
+            <div class="reason-chips">
+              ${spotReasons.map(r => `
+                <button class="chip ${ui.spotRejectNote === r ? 'selected' : ''}" onclick="window._act('pickSpotRejectNote', '${r.replace(/'/g, "\'")}')">${r}</button>
+              `).join('')}
+            </div>
+            <div class="field">
+              <label>Or custom note</label>
+              <input type="text" value="${ui.spotRejectNote}" oninput="window._act('typeSpotRejectNote', this.value)">
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-block" onclick="window._act('closeSpotReject')">Cancel</button>
+              <button class="btn btn-red btn-block" onclick="window._act('confirmSpotReject')">Send Back</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     // PIN MODAL
@@ -1653,8 +2070,8 @@
       html += `
         <div class="modal-backdrop" onclick="window._act('closePin')">
           <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>⚙️ Admin Access</h3>
-            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter Admin PIN to unlock</p>
+            <h3>${ui.pendingAdminRole === 'kelly' ? '👩 Kelly (Mum) Admin' : '⚙️ Admin Access'}</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter your Admin PIN</p>
             <div class="field">
               <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
             </div>
@@ -1668,7 +2085,7 @@
       `;
     }
 
-    // REJECT / SEND BACK MODAL
+    // BONUS JOB REJECT MODAL
     if (ui.rejectModalClaimId) {
       const reasons = [
         'Needs fresh black bin liner',
@@ -1685,7 +2102,7 @@
             <p style="font-size:12.5px;color:var(--muted);margin:0;">Pick a quick reason. The job stays open so it can be redone properly.</p>
             <div class="reason-chips">
               ${reasons.map(r => `
-                <button class="chip ${ui.rejectReason === r && !ui.rejectCustom ? 'selected' : ''}" onclick="window._act('pickReason', '${r.replace(/'/g, "\\'")}')">${r}</button>
+                <button class="chip ${ui.rejectReason === r && !ui.rejectCustom ? 'selected' : ''}" onclick="window._act('pickReason', '${r.replace(/'/g, "\'")}')">${r}</button>
               `).join('')}
             </div>
             <div class="field">
@@ -1701,49 +2118,82 @@
       `;
     }
 
+    // FULLSCREEN PHOTO LIGHTBOX
+    if (ui.lightboxSrc) {
+      html += `
+        <div class="modal-backdrop" onclick="window._act('closeLightbox')">
+          <div style="text-align:center;" onclick="event.stopPropagation()">
+            <img src="${ui.lightboxSrc}" class="lightbox-img" alt="Spot check photo">
+            <button class="btn btn-primary" onclick="window._act('closeLightbox')">Close Photo</button>
+          </div>
+        </div>
+      `;
+    }
+
     app.innerHTML = html;
-    
+    if (ui.pendingAdminRole) {
+      const pf = document.getElementById('pinField');
+      if (pf) pf.focus();
+    }
   }
 
-  function renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, pendingClaimsCount, pendingCashoutsCount) {
+  function renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, submittedSpotsCount, pendingClaimsCount, pendingCashoutsCount) {
     const kTasks = getTasksForKidAndDate('kayden', now);
     const kRec = ensureDayRecord(todayStr, 'kayden');
     const kDone = kRec.excused ? kTasks.length : kTasks.filter(t => kRec.completedIds.includes(t.id)).length;
     const kCycle = getCycleEarnings('kayden', cycleKey);
+    const kActiveToday = state.kids.kayden.lastActiveDate === todayStr;
 
     const cTasks = getTasksForKidAndDate('connie', now);
     const cRec = ensureDayRecord(todayStr, 'connie');
     const cDone = cRec.excused ? cTasks.length : cTasks.filter(t => cRec.completedIds.includes(t.id)).length;
     const cCycle = getCycleEarnings('connie', cycleKey);
+    const cActiveToday = state.kids.connie.lastActiveDate === todayStr;
 
+    const submittedSpots = state.spotChecks.filter(s => s.status === 'submitted');
+    const openSpots = state.spotChecks.filter(s => s.status === 'requested');
     const pendingClaims = state.claims.filter(c => c.status === 'pending');
     const pendingCashouts = state.cashouts.filter(c => c.status === 'pending');
-    const inboxBadge = pendingClaimsCount + pendingCashoutsCount;
+    const inboxBadge = submittedSpotsCount + pendingClaimsCount + pendingCashoutsCount;
 
     let body = `
       <div class="admin-fullscreen">
         <div class="admin-inner">
           <div class="admin-header">
-            <h2>⚙️ Admin HQ</h2>
-            <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit</button>
+            <h2>
+              <span>${ui.adminRole === 'kelly' ? '👩 Kelly (Mum)' : '⚙️ Admin HQ'}</span>
+            </h2>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-sm btn-purple" onclick="window._act('openSpotModal')">📸 Spot Check</button>
+              <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit</button>
+            </div>
           </div>
 
           <div class="overview-strip">
             <div class="ov-card">
               <div class="ov-head">
                 <span>👦 Kayden</span>
-                <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kDone}/${kTasks.length}</span>
+                <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kRec.excused ? 'Excused' : `${kDone}/${kTasks.length}`}</span>
               </div>
-              <div class="ov-line"><span>Cash:</span><span>${formatGBP(kCycle.earned)}</span></div>
-              <div class="ov-line"><span>XP:</span><span>${state.kids.kayden.xp} (${xpToGBP(state.kids.kayden.xp)})</span></div>
+              <div class="ov-pulse">
+                <span class="pulse-dot ${kActiveToday ? 'active' : 'idle'}"></span>
+                <span>${kActiveToday ? formatTimeAgo(state.kids.kayden.lastActiveAt) : 'No app activity today'}</span>
+              </div>
+              <div class="ov-line"><span>Friday Base:</span><span>${formatGBP(kCycle.earned)} ${kCycle.paid ? '✓' : ''}</span></div>
+              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.kayden.xp} XP (${xpToGBP(state.kids.kayden.xp)})</span></div>
             </div>
+
             <div class="ov-card">
               <div class="ov-head">
                 <span>👧 Connie</span>
-                <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cDone}/${cTasks.length}</span>
+                <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cRec.excused ? 'Excused' : `${cDone}/${cTasks.length}`}</span>
               </div>
-              <div class="ov-line"><span>Cash:</span><span>${formatGBP(cCycle.earned)}</span></div>
-              <div class="ov-line"><span>XP:</span><span>${state.kids.connie.xp} (${xpToGBP(state.kids.connie.xp)})</span></div>
+              <div class="ov-pulse">
+                <span class="pulse-dot ${cActiveToday ? 'active' : 'idle'}"></span>
+                <span>${cActiveToday ? formatTimeAgo(state.kids.connie.lastActiveAt) : 'No app activity today'}</span>
+              </div>
+              <div class="ov-line"><span>Friday Base:</span><span>${formatGBP(cCycle.earned)} ${cCycle.paid ? '✓' : ''}</span></div>
+              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.connie.xp} XP (${xpToGBP(state.kids.connie.xp)})</span></div>
             </div>
           </div>
 
@@ -1751,44 +2201,64 @@
             <button class="admin-tab ${ui.adminTab === 'inbox' ? 'active' : ''}" onclick="window._act('setAdminTab','inbox')">
               📥 Inbox ${inboxBadge > 0 ? `<span class="tab-count">${inboxBadge}</span>` : ''}
             </button>
-            <button class="admin-tab ${ui.adminTab === 'routines' ? 'active' : ''}" onclick="window._act('setAdminTab','routines')">
-              📋 Routines
+            <button class="admin-tab ${ui.adminTab === 'setup' ? 'active' : ''}" onclick="window._act('setAdminTab','setup')">
+              ⚡ Jobs & Setup
             </button>
-            <button class="admin-tab ${ui.adminTab === 'jobs' ? 'active' : ''}" onclick="window._act('setAdminTab','jobs')">
-              ⚡ Bonus Jobs
-            </button>
-            <button class="admin-tab ${ui.adminTab === 'wallet' ? 'active' : ''}" onclick="window._act('setAdminTab','wallet')">
-              💷 Wallet
+            <button class="admin-tab ${ui.adminTab === 'settings' ? 'active' : ''}" onclick="window._act('setAdminTab','settings')">
+              ⚙️ Settings
             </button>
           </div>
     `;
 
-    // TAB 1: INBOX & FRIDAY PAYOUTS
+    // TAB 1: INBOX & IMMEDIATE VISIBILITY (SPOT CHECKS, CLAIMS, CASHOUTS, FRIDAY PAYOUT)
     if (ui.adminTab === 'inbox') {
-      body += `
-        <div class="section-title"><span>💷 Friday Base Pocket Money (Cash)</span></div>
-        ${['kayden', 'connie'].map(kidId => {
-          const info = getCycleEarnings(kidId, cycleKey);
-          const name = state.kids[kidId].name;
-          return `
-            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-              <div>
-                <strong>${kidId === 'kayden' ? '👦' : '👧'} ${name}: ${formatGBP(info.earned)}</strong> <span style="font-size:12px;color:var(--muted);">(${info.daysCompleted}/7 days)</span>
-                <div style="font-size:11.5px;color:var(--muted);">Cycle ending Fri ${cycleKey}</div>
-              </div>
-              ${info.paid
-                ? `<span class="badge green">Paid ✓</span>`
-                : `<button class="btn btn-sm btn-green" onclick="window._act('markCyclePaid','${kidId}')">Mark Cash Paid</button>`
-              }
-            </div>
-          `;
-        }).join('')}
+      // 1. Submitted Spot Checks (Front & Centre!)
+      if (submittedSpots.length > 0 || openSpots.length > 0) {
+        body += `<div class="section-title"><span>📸 Photo Spot Checks</span><span class="badge purple">${submittedSpots.length} ready · ${openSpots.length} waiting</span></div>`;
+      }
 
-        <div class="section-title">
-          <span>⚡ Bonus Job Claims (${pendingClaims.length})</span>
-        </div>
-        ${pendingClaims.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No bonus jobs waiting for approval right now.</div>` : ''}
-        ${pendingClaims.map(cl => `
+      submittedSpots.forEach(sc => {
+        body += `
+          <div class="card" style="border-color:rgba(168,85,247,0.5);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>📸 ${state.kids[sc.kidId].name} — ${sc.room}</strong>
+              <span class="badge green">Photos Sent ${sc.submittedAt}</span>
+            </div>
+            <div class="spot-photo-grid">
+              ${sc.photos.map((src, idx) => `
+                <div class="spot-thumb-wrap">
+                  <img src="${src}" alt="Proof ${idx + 1}" onclick="window._act('openAdminLightbox','${sc.id}',${idx})">
+                </div>
+              `).join('')}
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Tap any photo to zoom in full screen.</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('passSpot','${sc.id}')">✓ Looks Good (Pass)</button>
+              <button class="btn btn-sm btn-red" style="flex:1;" onclick="window._act('openSpotReject','${sc.id}')">↩ Send Back</button>
+            </div>
+          </div>
+        `;
+      });
+
+      openSpots.forEach(sc => {
+        body += `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <strong>⏳ ${state.kids[sc.kidId].name} — ${sc.room}</strong>
+              <div style="font-size:12px;color:var(--muted);">Requested at ${sc.requestedAt} · Waiting for photos</div>
+            </div>
+            <button class="btn btn-sm" onclick="window._act('cancelSpot','${sc.id}')">Cancel</button>
+          </div>
+        `;
+      });
+
+      // 2. Pending Bonus Job Claims
+      body += `<div class="section-title"><span>⚡ Bonus Job Claims (${pendingClaims.length})</span></div>`;
+      if (pendingClaims.length === 0) {
+        body += `<div class="card" style="color:var(--muted);font-size:13px;">No bonus jobs waiting for approval right now.</div>`;
+      }
+      pendingClaims.forEach(cl => {
+        body += `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <strong>${state.kids[cl.kidId].name} — ${cl.jobTitle}</strong>
@@ -1800,13 +2270,16 @@
               <button class="btn btn-sm btn-red" style="flex:1;" onclick="window._act('openReject','${cl.id}')">↩ Send Back</button>
             </div>
           </div>
-        `).join('')}
+        `;
+      });
 
-        <div class="section-title">
-          <span>💰 Cash Shop Payout Requests (${pendingCashouts.length})</span>
-        </div>
-        ${pendingCashouts.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No pending XP cashouts.</div>` : ''}
-        ${pendingCashouts.map(co => `
+      // 3. Pending XP Cashouts
+      body += `<div class="section-title"><span>💰 Pending XP Cashouts (${pendingCashouts.length})</span></div>`;
+      if (pendingCashouts.length === 0) {
+        body += `<div class="card" style="color:var(--muted);font-size:13px;">No pending XP cashouts.</div>`;
+      }
+      pendingCashouts.forEach(co => {
+        body += `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
             <div>
               <strong>${state.kids[co.kidId].name} — £${co.cashAmount.toFixed(2)} Cash</strong>
@@ -1814,12 +2287,43 @@
             </div>
             <button class="btn btn-sm btn-green" onclick="window._act('markCashoutPaid','${co.id}')">Mark Cash Paid</button>
           </div>
-        `).join('')}
+        `;
+      });
 
-        <div class="section-title"><span>📜 Recent Activity Log</span></div>
+      // 4. Friday Base Payout Status
+      body += `
+        <div class="section-title">
+          <span>💷 Friday Base Payout Status</span>
+          <span class="badge ${fridayPayday ? 'amber' : 'blue'}">${fridayPayday ? 'Payday Today' : `Fri ${cycleKey}`}</span>
+        </div>
+      `;
+      ['kayden', 'connie'].forEach(kidId => {
+        const info = getCycleEarnings(kidId, cycleKey);
+        const name = state.kids[kidId].name;
+        body += `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <strong>${kidId === 'kayden' ? '👦' : '👧'} ${name}: ${formatGBP(info.earned)}</strong> <span style="font-size:12px;color:var(--muted);">(${info.daysCompleted}/7 days)</span>
+              <div style="font-size:11.5px;color:var(--muted);">Cycle ending Fri ${cycleKey}</div>
+            </div>
+            ${info.paid
+              ? `<span class="badge green">Paid ✓</span>`
+              : `<button class="btn btn-sm btn-green" onclick="window._act('markCyclePaid','${kidId}')">Mark Cash Paid</button>`
+            }
+          </div>
+        `;
+      });
+
+      body += `
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-sm btn-primary" style="flex:1;" onclick="window._act('quickShare')">📲 Copy / Share Summary</button>
+          <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('waShare')">💬 WhatsApp Summary</button>
+        </div>
+
+        <div class="section-title"><span>📜 Recent Activity</span></div>
         <div class="card">
           ${state.history.length === 0 ? `<div style="font-size:12.5px;color:var(--muted);">No activity logged yet.</div>` : ''}
-          ${state.history.slice(0, 12).map(h => `
+          ${state.history.slice(0, 10).map(h => `
             <div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;">
               <span>${h.text}</span>
               <span style="color:var(--muted);white-space:nowrap;">${h.time}</span>
@@ -1829,107 +2333,27 @@
       `;
     }
 
-    // TAB 2: DAILY ROUTINES & RATES
-    if (ui.adminTab === 'routines') {
-      const inspectKid = ui.routineInspectKid;
-      const inspectTasks = getTasksForKidAndDate(inspectKid, now);
-      const inspectRec = ensureDayRecord(todayStr, inspectKid);
+    // TAB 2: BONUS JOBS & DAY OVERRIDES (NO MICROMANAGEMENT CHECKLIST)
+    if (ui.adminTab === 'setup') {
+      const kRecToday = ensureDayRecord(todayStr, 'kayden');
+      const cRecToday = ensureDayRecord(todayStr, 'connie');
 
       body += `
-        <div class="section-title"><span>🩺 Today's Live Check-Off & Day Excuse</span></div>
+        <div class="section-title"><span>🩺 Sick / Away Day Override (Today)</span></div>
         <div class="card">
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <button class="btn btn-sm ${inspectKid === 'kayden' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','kayden')">👦 Kayden</button>
-            <button class="btn btn-sm ${inspectKid === 'connie' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','connie')">👧 Connie</button>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 10px;background:var(--surface-2);border-radius:9px;">
-            <span style="font-size:12.5px;"><strong>Sick / Away Day Override:</strong> ${inspectRec.excused ? 'Excused (full day credited)' : 'Normal day'}</span>
-            <button class="btn btn-sm ${inspectRec.excused ? 'btn-amber' : 'btn-green'}" onclick="window._act('toggleExcuse','${inspectKid}')">
-              ${inspectRec.excused ? 'Undo Excuse' : 'Credit Today'}
+          <p style="font-size:12px;color:var(--muted);margin:0 0 9px;">
+            Only for genuine sick days or family trips away — credits today's base routine without needing checkboxes.
+          </p>
+          <div class="row-2">
+            <button class="btn btn-sm ${kRecToday.excused ? 'btn-amber' : 'btn-green'}" onclick="window._act('toggleExcuse','kayden')">
+              👦 Kayden: ${kRecToday.excused ? 'Undo Excuse' : 'Credit Today'}
+            </button>
+            <button class="btn btn-sm ${cRecToday.excused ? 'btn-amber' : 'btn-green'}" onclick="window._act('toggleExcuse','connie')">
+              👧 Connie: ${cRecToday.excused ? 'Undo Excuse' : 'Credit Today'}
             </button>
           </div>
-          ${inspectTasks.map(t => {
-            const done = inspectRec.excused || inspectRec.completedIds.includes(t.id);
-            return `
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);">
-                <span style="font-size:13px;">${t.icon || '✅'} ${t.title} ${t.schoolOnly ? '<span class="badge amber">Mon–Fri</span>' : ''}</span>
-                <button class="btn btn-sm ${done ? 'btn-green' : ''}" onclick="window._act('adminToggleTask','${inspectKid}','${t.id}')">
-                  ${done ? 'Done ✓' : 'Mark Done'}
-                </button>
-              </div>
-            `;
-          }).join('')}
         </div>
 
-        <div class="section-title"><span>💷 Daily Allowance Rates (£10.00 / Week Default)</span></div>
-        <div class="card">
-          <div class="row-2">
-            <div class="field">
-              <label>School Day (Mon–Fri £)</label>
-              <input type="number" step="0.05" value="${state.rates.schoolDay}" onchange="window._act('updateRate','schoolDay',this.value)">
-            </div>
-            <div class="field">
-              <label>Weekend Day (Sat–Sun £)</label>
-              <input type="number" step="0.05" value="${state.rates.weekendDay}" onchange="window._act('updateRate','weekendDay',this.value)">
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--muted);">
-            Current weekly total: <strong>${formatGBP(state.rates.schoolDay * 5 + state.rates.weekendDay * 2)}</strong> (5 × ${formatGBP(state.rates.schoolDay)} + 2 × ${formatGBP(state.rates.weekendDay)})
-          </div>
-        </div>
-
-        <div class="section-title"><span>✏️ Edit Routine Task List</span></div>
-        <div class="card">
-          ${state.routineTasks.map(t => `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
-              <div>
-                <div style="font-size:13px;font-weight:700;">${t.icon || '✅'} ${t.title}</div>
-                <div style="font-size:11.5px;color:var(--muted);">
-                  ${t.schoolOnly ? 'School days (Mon–Fri)' : 'Every day (Mon–Sun)'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
-                </div>
-              </div>
-              <button class="btn btn-sm btn-red" onclick="window._act('deleteRoutineTask','${t.id}')">Delete</button>
-            </div>
-          `).join('')}
-
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ Add Routine Task</div>
-            <div class="row-2">
-              <div class="field">
-                <label>Icon Glyph</label>
-                <input type="text" id="newRtIcon" value="✅" maxlength="4">
-              </div>
-              <div class="field">
-                <label>Who</label>
-                <select id="newRtKid">
-                  <option value="all">Both Kayden & Connie</option>
-                  <option value="kayden">Kayden Only</option>
-                  <option value="connie">Connie Only</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <input type="text" id="newRtTitle" placeholder="Task title (e.g. Feed dogs)">
-            </div>
-            <div class="field">
-              <input type="text" id="newRtDesc" placeholder="Short description / standard">
-            </div>
-            <div class="field">
-              <label>Days</label>
-              <select id="newRtSchool">
-                <option value="false">Every Day (Mon–Sun)</option>
-                <option value="true">School Days Only (Mon–Fri)</option>
-              </select>
-            </div>
-            <button class="btn btn-primary btn-block" onclick="window._act('addRoutineTask')">Add to Routine</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // TAB 3: BONUS JOBS & HOUSEHOLD CAPS
-    if (ui.adminTab === 'jobs') {
-      body += `
         <div class="section-title"><span>+ Add Bonus Job or One-Off Task</span></div>
         <div class="card">
           <div class="row-2">
@@ -1947,7 +2371,7 @@
             <input type="text" id="newJobTitle" placeholder="e.g. Wipe Down Window Sills">
           </div>
           <div class="field">
-            <label>Completion Standard (shown on card & ⓘ guide)</label>
+            <label>Completion Standard</label>
             <input type="text" id="newJobRule" placeholder="e.g. All downstairs sills wiped with damp cloth">
           </div>
           <div class="row-2">
@@ -1968,7 +2392,7 @@
           <button class="btn btn-primary btn-block" onclick="window._act('addBonusJob')">Save Bonus Job</button>
         </div>
 
-        <div class="section-title"><span>⚡ Manage Bonus Jobs & Household Caps</span></div>
+        <div class="section-title"><span>⚡ Manage Bonus Jobs & Caps</span></div>
         ${state.bonusJobs.map(job => {
           const status = getJobCapStatus(job);
           const isEditing = ui.editingJobId === job.id;
@@ -2019,12 +2443,76 @@
             </div>
           `;
         }).join('')}
+
+        <div class="section-title"><span>✏️ Routine Task Rules</span></div>
+        <div class="card">
+          ${state.routineTasks.map(t => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <div style="font-size:13px;font-weight:700;">${t.icon || '✅'} ${t.title}</div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  ${t.schoolOnly ? 'School days (Mon–Fri)' : 'Every day (Mon–Sun)'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
+                </div>
+              </div>
+              <button class="btn btn-sm btn-red" onclick="window._act('deleteRoutineTask','${t.id}')">Delete</button>
+            </div>
+          `).join('')}
+
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ Add Routine Task</div>
+            <div class="row-2">
+              <div class="field">
+                <label>Icon Glyph</label>
+                <input type="text" id="newRtIcon" value="✅" maxlength="4">
+              </div>
+              <div class="field">
+                <label>Who</label>
+                <select id="newRtKid">
+                  <option value="all">Both Kayden & Connie</option>
+                  <option value="kayden">Kayden Only</option>
+                  <option value="connie">Connie Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <input type="text" id="newRtTitle" placeholder="Task title (e.g. Feed dogs)">
+            </div>
+            <div class="field">
+              <input type="text" id="newRtDesc" placeholder="Short description / standard">
+            </div>
+            <div class="field">
+              <label>Days</label>
+              <select id="newRtSchool">
+                <option value="false">Every Day (Mon–Sun)</option>
+                <option value="true">School Days Only (Mon–Fri)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="window._act('addRoutineTask')">Add to Routine</button>
+          </div>
+        </div>
       `;
     }
 
-    // TAB 4: WALLET, SYNC & SETTINGS
-    if (ui.adminTab === 'wallet') {
+    // TAB 3: SETTINGS (RATES, MANUAL XP, SYNC & PIN)
+    if (ui.adminTab === 'settings') {
       body += `
+        <div class="section-title"><span>💷 Daily Allowance Rates (£10.00 / Week Default)</span></div>
+        <div class="card">
+          <div class="row-2">
+            <div class="field">
+              <label>School Day (Mon–Fri £)</label>
+              <input type="number" step="0.05" value="${state.rates.schoolDay}" onchange="window._act('updateRate','schoolDay',this.value)">
+            </div>
+            <div class="field">
+              <label>Weekend Day (Sat–Sun £)</label>
+              <input type="number" step="0.05" value="${state.rates.weekendDay}" onchange="window._act('updateRate','weekendDay',this.value)">
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">
+            Current weekly total: <strong>${formatGBP(state.rates.schoolDay * 5 + state.rates.weekendDay * 2)}</strong>
+          </div>
+        </div>
+
         <div class="section-title"><span>⚡ Manual XP Adjustment</span></div>
         <div class="card">
           <div class="row-2">
@@ -2050,7 +2538,7 @@
         <div class="section-title"><span>📲 Phone Sync & Backup Code</span></div>
         <div class="card">
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
-            Copy your sync code to transfer balances, approvals & jobs between phones.
+            Copy your sync code to transfer balances, spot checks & jobs between your phone, Kelly's phone, and the kids' devices.
           </p>
           <div style="display:flex;gap:8px;margin-bottom:10px;">
             <button class="btn btn-sm btn-primary" style="flex:1;" onclick="window._act('exportCode')">Copy Sync Code</button>
@@ -2061,7 +2549,7 @@
         <div class="section-title"><span>🔐 Admin PIN & Reset</span></div>
         <div class="card">
           <div class="field">
-            <label>Change Admin PIN</label>
+            <label>Change Admin PIN (shared for you & Kelly)</label>
             <div style="display:flex;gap:8px;">
               <input type="text" id="newPinInput" maxlength="6" value="${state.pin}">
               <button class="btn btn-sm btn-purple" onclick="window._act('changePin')">Save PIN</button>
@@ -2093,6 +2581,52 @@
     else if (action === 'quickShare') { triggerQuickShare(); }
     else if (action === 'waShare') { openWhatsAppShare(); }
 
+    // Spot check actions
+    else if (action === 'openSpotModal') {
+      ui.spotModalOpen = true;
+      ui.spotTargetKid = 'kayden';
+      ui.spotRoom = 'Bedroom';
+      ui.spotCustomRoom = '';
+      render();
+    }
+    else if (action === 'closeSpotModal') { ui.spotModalOpen = false; render(); }
+    else if (action === 'pickSpotKid') { ui.spotTargetKid = a; render(); }
+    else if (action === 'pickSpotRoom') { ui.spotRoom = a; render(); }
+    else if (action === 'typeSpotCustom') { ui.spotCustomRoom = a; }
+    else if (action === 'sendSpotRequest') { sendSpotCheckRequest(); }
+    else if (action === 'removeStagedPhoto') {
+      if (ui.stagedSpotPhotos[a]) {
+        ui.stagedSpotPhotos[a].splice(Number(b), 1);
+        render();
+      }
+    }
+    else if (action === 'submitSpotPhotos') { submitSpotCheckPhotos(a); }
+    else if (action === 'passSpot') { passSpotCheck(a); }
+    else if (action === 'cancelSpot') {
+      state.spotChecks = state.spotChecks.filter(s => s.id !== a);
+      saveState();
+      render();
+    }
+    else if (action === 'openSpotReject') {
+      ui.spotRejectId = a;
+      ui.spotRejectNote = 'Floor / bed still messy — redo & retake photos';
+      render();
+    }
+    else if (action === 'closeSpotReject') { ui.spotRejectId = null; render(); }
+    else if (action === 'pickSpotRejectNote') { ui.spotRejectNote = a; render(); }
+    else if (action === 'typeSpotRejectNote') { ui.spotRejectNote = a; }
+    else if (action === 'confirmSpotReject') { confirmSpotSendBack(); }
+    else if (action === 'openLightbox') {
+      const list = ui.stagedSpotPhotos[a] || [];
+      if (list[Number(b)]) { ui.lightboxSrc = list[Number(b)]; render(); }
+    }
+    else if (action === 'openAdminLightbox') {
+      const sc = state.spotChecks.find(s => s.id === a);
+      if (sc && sc.photos[Number(b)]) { ui.lightboxSrc = sc.photos[Number(b)]; render(); }
+    }
+    else if (action === 'closeLightbox') { ui.lightboxSrc = null; render(); }
+
+    // Admin & PIN
     else if (action === 'openAdmin') { openAdmin(a); }
     else if (action === 'closePin') { ui.pendingAdminRole = null; render(); }
     else if (action === 'pinType') {
@@ -2114,14 +2648,12 @@
     else if (action === 'markCashoutPaid') { markCashoutPaid(a); }
     else if (action === 'markCyclePaid') { markCyclePaid(a); }
 
-    else if (action === 'setInspectKid') { ui.routineInspectKid = a; render(); }
     else if (action === 'toggleExcuse') {
       const rec = ensureDayRecord(getTodayStr(), a);
       rec.excused = !rec.excused;
       saveState();
       render();
     }
-    else if (action === 'adminToggleTask') { toggleRoutineTask(a, b); }
     else if (action === 'updateRate') {
       state.rates[a] = Math.max(0, Number(b) || 0);
       saveState();
@@ -2212,7 +2744,10 @@
       render();
     }
     else if (action === 'exportCode') {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const exportPayload = Object.assign({}, state, {
+        spotChecks: state.spotChecks.map(s => Object.assign({}, s, { photos: [] }))
+      });
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(exportPayload))));
       if (navigator.clipboard) {
         navigator.clipboard.writeText(code).then(() => showToast('Sync code copied to clipboard!'));
       } else {
@@ -2225,7 +2760,7 @@
       try {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
         if (decoded && decoded.kids && decoded.bonusJobs) {
-          state = decoded;
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), decoded);
           saveState();
           showToast('Sync code loaded!');
           render();
