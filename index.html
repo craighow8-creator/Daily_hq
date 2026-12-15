@@ -1369,7 +1369,7 @@
       time: formatDateNice()
     });
     saveState();
-    showToast(`📸 Sent ${sc.photos.length} photo(s) to Kelly / Admin!`);
+    showToast(`📸 Sent ${sc.photos.length} photo(s) to Admin!`);
     render();
   }
 
@@ -1483,7 +1483,7 @@
     });
     recordKidActivity(kidId);
     saveState();
-    showToast(`⚡ Claimed "${job.title}" — sent to Kelly / Admin!`);
+    showToast(`⚡ Claimed "${job.title}" — sent to Admin!`);
     render();
   }
 
@@ -1700,10 +1700,7 @@
           <button class="profile-pill ${ui.profile === 'connie' ? 'active' : ''}" onclick="window._act('setProfile','connie')">
             👧 Connie ${state.spotChecks.some(s => s.kidId === 'connie' && s.status === 'requested') ? `<span class="pill-dot"></span>` : ''}
           </button>
-          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','kelly')">
-            👩 Kelly ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
-          </button>
-          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','parent')">
+          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','admin')">
             ⚙️ Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
         </div>
@@ -1741,7 +1738,7 @@
 
               ${staged.length > 0 ? `
                 <button class="btn btn-green btn-block" style="margin-top:8px;" onclick="window._act('submitSpotPhotos','${sc.id}')">
-                  ✓ Send ${staged.length} Photo${staged.length > 1 ? 's' : ''} to Kelly
+                  ✓ Send ${staged.length} Photo${staged.length > 1 ? 's' : ''} to Admin
                 </button>
               ` : ''}
             </div>
@@ -1754,7 +1751,7 @@
               <span>📸 Spot Check Sent (${sc.room})</span>
               <span class="badge blue">Waiting Review</span>
             </div>
-            <p>${sc.photos.length} photo(s) sent at ${sc.submittedAt} for Kelly to check.</p>
+            <p>${sc.photos.length} photo(s) sent at ${sc.submittedAt} for Admin to check.</p>
           </div>
         `).join('')}
 
@@ -1789,7 +1786,7 @@
             </div>
             <p>Weekly base routine cash (Sat–Fri) and any requested XP cashouts can be settled today. Sat & Sun roll into next Friday.</p>
             <div class="banner-actions">
-              <button class="btn btn-sm btn-green" onclick="window._act('quickShare')">📲 Remind Kelly / Share</button>
+              <button class="btn btn-sm btn-green" onclick="window._act('quickShare')">📲 Share Payout Summary</button>
               <button class="btn btn-sm" onclick="window._act('waShare')">💬 WhatsApp Reminder</button>
             </div>
           </div>
@@ -2070,7 +2067,7 @@
       html += `
         <div class="modal-backdrop" onclick="window._act('closePin')">
           <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>${ui.pendingAdminRole === 'kelly' ? '👩 Kelly (Mum) Admin' : '⚙️ Admin Access'}</h3>
+            <h3>⚙️ Admin Access</h3>
             <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter your Admin PIN</p>
             <div class="field">
               <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
@@ -2161,7 +2158,7 @@
         <div class="admin-inner">
           <div class="admin-header">
             <h2>
-              <span>${ui.adminRole === 'kelly' ? '👩 Kelly (Mum)' : '⚙️ Admin HQ'}</span>
+              <span>⚙️ Admin HQ</span>
             </h2>
             <div style="display:flex;gap:6px;align-items:center;">
               <button class="btn btn-sm btn-purple" onclick="window._act('openSpotModal')">📸 Spot Check</button>
