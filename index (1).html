@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Daily HQ — Routines, Bounties & Wind-Down</title>
+<!-- Fullscreen PWA & Home Screen App Capable -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Daily HQ" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0F172A" />
+<meta name="application-name" content="Daily HQ" />
+
+<!-- Google Fonts (Space Grotesk & Inter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          slate: { 850: '#1E293B', 900: '#0F172A' },
+          cyan: { 450: '#22D3EE' },
+          emerald: { 450: '#10B981' }
+        },
+        fontFamily: {
+          heading: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; overflow-x: hidden; }
+  h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+  .glow-cyan { box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
+  .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  .animate-pop:active { animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+</style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-cyan-400 selection:text-slate-900">
+
+  <!-- TOP HEADER (Always Visible) -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-900/85 border-b border-white/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-2.5">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 shadow-md">
+        HQ
+      </div>
+      <div>
+        <h1 class="font-heading font-bold text-sm tracking-wide text-white uppercase">Daily HQ</h1>
+        <p class="text-[11px] text-slate-400" id="headerSubtext">Tuesday • Kayden's Desk</p>
+      </div>
+    </div>
+
+    <!-- Live Time & XP Pill -->
+    <div class="flex items-center space-x-2">
+      <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
+        16:28
+      </div>
+      <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-cyan-400/30 text-xs font-bold text-cyan-400 glow-cyan animate-pop">
+        <span>⚡</span>
+        <span id="headerXp">650 XP</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PROFILE SWITCHER TABS (Hidden when Device Lock is active) -->
+  <div id="profileSwitcher" class="px-4 py-2 bg-slate-900/50 border-b border-white/5 flex space-x-2">
+    <button onclick="switchUser('kayden')" id="tabKayden" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400">
+      Kayden <span id="streakKayden" class="text-[10px] ml-1 bg-cyan-400/20 px-1.5 py-0.5 rounded-full">5d</span>
+    </button>
+    <button onclick="switchUser('connie')" id="tabConnie" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white">
+      Connie <span id="streakConnie" class="text-[10px] ml-1 bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded-full">6d</span>
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="todaySection" class="max-w-md mx-auto px-4 pt-4 space-y-6">
+
+    <!-- DAILY PROGRESS SUMMARY -->
+    <section class="bg-slate-850/90 rounded-2xl p-4 border border-white/10 shadow-lg">
+      <div class="flex justify-between items-end mb-2">
+        <span class="text-xs font-heading uppercase text-slate-400 tracking-wider">Today's Progress</span>
+        <span class="text-sm font-bold text-white"><span id="habitsCompleted">2</span>/<span id="habitsTotal">9</span> (<span id="habitsPercent">22%</span>)</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
+        <div id="habitsProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 22%;"></div>
+      </div>
+      <div class="flex justify-between items-center mt-3 pt-3 border-t border-white/5">
+        <span class="text-xs font-body text-slate-400">Weekly Target Running Total</span>
+        <span class="text-sm font-heading font-extrabold text-emerald-400" id="weeklySpend">£4.30 / £10.00</span>
+      </div>
+    </section>
+
+    <!-- ACTIVE ROUTINE PHASES (Chronological Timeline) -->
+    <div id="routinesContainer" class="space-y-5">
+      <!-- Generated dynamically in JS -->
+    </div>
+
+  </main>
+
+  <!-- COMPONENT: PHOTO PROOF BOUNTIES -->
+  <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
+        <span>🎯</span><span>Bonus Bounties</span>
+      </h2>
+      <span class="text-xs text-slate-400">Camera proof required</span>
+    </div>
+    <!-- Hidden File Input for Camera Capture -->
+    <input type="file" id="bountyCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleBountyPhoto(event)" />
+    <div id="bountiesList" class="space-y-3">
+      <!-- Bounties injected here -->
+    </div>
+  </section>
+
+  <!-- BOTTOM THUMB-ZONE NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto p-3 backdrop-blur-lg bg-slate-900/90 border-t border-white/10">
+    <div class="grid grid-cols-3 gap-2">
+      <button onclick="showSection('today')" id="navToday" class="flex flex-col items-center py-2 rounded-xl text-cyan-400 transition">
+        <span class="text-lg">☀️</span>
+        <span class="text-[11px] font-medium mt-0.5">Today</span>
+      </button>
+      <button onclick="showSection('bounties')" id="navBounties" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
+        <span class="text-lg">🎯</span>
+        <span class="text-[11px] font-medium mt-0.5">Bounties</span>
+      </button>
+      <button onclick="showSection('admin')" id="navAdmin" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
+        <span class="text-lg">⚙️</span>
+        <span class="text-[11px] font-medium mt-0.5">Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DRAWER: RANKS, TROPHIES & PROGRESSION -->
+  <div id="xpDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-end">
+    <div class="w-full max-w-md mx-auto bg-slate-850 rounded-t-3xl p-6 border-t border-white/10 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-heading font-bold text-lg text-white uppercase flex items-center space-x-2">
+          <span>🏆</span><span id="rankTitleTitle">Household Standing</span>
+        </h3>
+        <button onclick="closeXpDrawer()" class="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white text-xs px-2.5 py-1">Close</button>
+      </div>
+
+      <div class="flex items-center space-x-4 bg-slate-900 p-4 rounded-2xl border border-white/5 mb-6">
+        <div class="text-4xl">🏰</div>
+        <div>
+          <p class="font-heading text-xl font-bold text-amber-300" id="rankName">Household Apprentice</p>
+          <p class="text-xs text-cyan-400 font-medium">Next Tier: 1,000 XP</p>
+        </div>
+      </div>
+
+      <!-- Progression Bar -->
+      <div class="mb-6">
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-slate-400">Progress to Next Title</span>
+          <span class="text-white font-mono" id="xpCounterText">650 / 1000 XP</span>
+        </div>
+        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
+          <div id="xpBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 65%;"></div>
+        </div>
+      </div>
+
+      <!-- Achievement Badges -->
+      <div>
+        <h4 class="text-xs font-heading text-slate-400 uppercase tracking-wider mb-3">Unlocked Household Honors</h4>
+        <div id="trophiesGrid" class="grid grid-cols-2 gap-3">
+          <!-- Trophies generated in JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WHY THIS MATTERS (EDUCATIONAL INFO GLYPH) -->
+  <div id="whyModal" class="hidden fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWhyModal(event)">
+    <div class="bg-slate-850 p-5 rounded-2xl border border-cyan-400/30 w-full max-w-sm shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <div class="flex items-center space-x-2">
+          <span class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-400 flex items-center justify-center text-xs font-bold">i</span>
+          <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wide" id="whyModalTitle">Why This Matters</h4>
+        </div>
+        <button onclick="closeWhyModal()" class="text-xs text-slate-400 hover:text-white px-2 py-1">✕</button>
+      </div>
+      <p class="text-sm text-slate-200 leading-relaxed" id="whyModalBody"></p>
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-white/5">
+        <p class="text-[11px] font-heading uppercase text-emerald-400 tracking-wider mb-0.5">Adult Life Skill</p>
+        <p class="text-xs text-slate-300" id="whyModalSkill"></p>
+      </div>
+      <button onclick="closeWhyModal()" class="w-full py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-heading font-bold text-cyan-400 uppercase">Got It</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO PROOF PREVIEW (FOR PARENT APPROVAL) -->
+  <div id="photoPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal(event)">
+    <div class="bg-slate-850 p-5 rounded-2xl border border-white/15 w-full max-w-sm shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h4 class="font-heading font-bold text-sm text-white uppercase" id="photoModalTitle">Proof Photo</h4>
+        <button onclick="closePhotoModal()" class="text-xs text-slate-400 hover:text-white px-2 py-1">✕</button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center min-h-[200px]">
+        <img id="photoModalImg" src="" alt="Bounty proof" class="w-full max-h-80 object-contain" />
+      </div>
+      <p class="text-xs text-slate-400 text-center" id="photoModalCaption"></p>
+      <button onclick="closePhotoModal()" class="w-full py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Close Preview</button>
+    </div>
+  </div>
+
+  <!-- ADMIN / PIN ENTRY MODAL -->
+  <section id="adminSection" class="hidden max-w-md mx-auto p-4 space-y-6">
+    <h2 class="font-heading font-bold text-lg text-white uppercase tracking-wider flex items-center space-x-2 border-b border-white/10 pb-2">
+      <span>⚙️</span><span>Parent Controls (Admin)</span>
+    </h2>
+
+    <!-- PIN Authentication Card -->
+    <div id="adminPinGate" class="bg-slate-850 p-6 rounded-2xl border border-white/10 text-center space-y-4">
+      <p class="text-sm font-medium text-slate-300">Enter Admin PIN (auto-unlocks on 4th digit)</p>
+      <!-- PIN Dots -->
+      <div class="flex justify-center space-x-3 my-4" id="pinDots">
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+      </div>
+      <div id="pinAlert" class="text-xs text-rose-500 font-semibold hidden">Incorrect PIN. Try 1234.</div>
+      <!-- Numpad -->
+      <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
+        <button onclick="pinInput(1)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">1</button>
+        <button onclick="pinInput(2)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">2</button>
+        <button onclick="pinInput(3)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">3</button>
+        <button onclick="pinInput(4)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">4</button>
+        <button onclick="pinInput(5)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">5</button>
+        <button onclick="pinInput(6)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">6</button>
+        <button onclick="pinInput(7)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">7</button>
+        <button onclick="pinInput(8)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">8</button>
+        <button onclick="pinInput(9)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">9</button>
+        <button onclick="pinClear()" class="py-3 rounded-xl bg-slate-900 border border-white/10 text-xs font-bold text-slate-400">Clear</button>
+        <button onclick="pinInput(0)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">0</button>
+        <button onclick="pinSubmit()" class="py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Unlock</button>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Board -->
+    <div id="adminBoard" class="hidden space-y-6">
+      
+      <!-- Device Profile Lock -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+            <span>🔒</span><span>Device Profile Lock</span>
+          </span>
+          <span class="text-xs text-slate-400">Current: <span id="currentLockText" class="text-cyan-400 font-semibold">Unlocked</span></span>
+        </div>
+        <p class="text-xs text-slate-400">Lock this phone to one child so it opens straight into their routine without a profile switcher.</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setProfileLock('kayden')" id="lockBtnKayden" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Kayden</button>
+          <button onclick="setProfileLock('connie')" id="lockBtnConnie" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Connie</button>
+          <button onclick="setProfileLock('none')" id="lockBtnNone" class="py-2.5 rounded-xl bg-slate-800 border border-white/20 text-xs font-heading uppercase text-white font-bold">Unlocked</button>
+        </div>
+      </div>
+
+      <!-- Routine & Task Editor -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+          <span>✏️</span><span>Add & Edit Tasks</span>
+        </span>
+        <p class="text-xs text-slate-400">Add new tasks, edit existing names/times/reasons, or remove items for Kayden or Connie.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openRoutineModal('kayden')" class="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Edit Kayden's Tasks</button>
+          <button onclick="openRoutineModal('connie')" class="py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-400">Edit Connie's Tasks</button>
+        </div>
+      </div>
+
+      <!-- Bounty Approvals -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+            <span>✅</span><span>Bounty Photo Approvals</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-mono font-bold" id="bountyCountBadge">0</span>
+        </div>
+        <div id="adminBountiesQueue" class="space-y-2">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Time-of-Day Alert Preview -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+          <span>🔔</span><span>Time-of-Day Alert Preview</span>
+        </span>
+        <p class="text-xs text-slate-400">Test Kayden's 8:40 AM school prompt, after-school reset, or evening wind-down.</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="simulateAlert('08:30')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">08:30 AM</button>
+          <button onclick="simulateAlert('15:45')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">03:45 PM</button>
+          <button onclick="simulateAlert('21:35')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">09:35 PM</button>
+          <button onclick="initLiveClock()" id="liveClockToggle" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400">Live Clock</button>
+        </div>
+      </div>
+
+      <!-- HARD RESET SECTION -->
+      <div class="bg-rose-950/20 p-5 rounded-2xl border border-rose-500/30 space-y-3">
+        <span class="font-heading text-sm font-bold text-rose-400 uppercase flex items-center space-x-2">
+          <span>⚠️</span><span>Hard Reset App</span>
+        </span>
+        <p class="text-xs text-rose-200/80">
+          Wipes all test progress, tasks, XP, streaks, and balances permanently, starting fresh from zero.
+        </p>
+        <button id="hardResetBtn" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-heading font-bold text-white uppercase tracking-wider transition shadow-lg">
+          Reset All Family Data & Start Fresh
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT & STATE PERSISTENCE -->
+  <script>
+    /* =================================================================
+       DATA STRUCTURE & STATE ENGINE
+       ================================================================= */
+    const STORAGE_KEY = 'daily_hq_state_v6';
+
+    const DEFAULT_TASK_LIST_KAYDEN = [
+      {
+        id: 'wakeUp', phase: 'morning', label: 'Wake up & make bed', time: '07:45', done: false,
+        why: 'Making your bed first thing sets a calm, orderly tone for the whole day and builds momentum before you even leave your room.',
+        skill: 'Self-discipline & taking pride in your personal living space.'
+      },
+      {
+        id: 'brushTeeth', phase: 'morning', label: 'Brush teeth & wash face', time: '08:00', done: false,
+        why: 'Consistent morning hygiene prevents painful dental issues later in life and wakes your brain up properly.',
+        skill: 'Personal health & self-care habits.'
+      },
+      {
+        id: 'getDressed', phase: 'morning', label: 'Get dressed & pack school bag', time: '08:20', done: false,
+        why: 'Checking your own bag means you are never caught off-guard at school without your kit, homework, or charger.',
+        skill: 'Forward planning & personal accountability.'
+      },
+      {
+        id: 'breakfast', phase: 'morning', label: 'Breakfast & shoes on', time: '08:35', done: false,
+        why: 'Fueling up properly keeps your focus sharp through morning lessons, and having shoes ready stops last-minute stress at 8:40 AM.',
+        skill: 'Time management & punctuality.'
+      },
+      {
+        id: 'homework', phase: 'afterSchool', label: 'Homework & quiet check-in', time: '15:15', done: false,
+        why: 'Getting work done right after school frees up the rest of your evening without deadlines hanging over your head.',
+        skill: 'Work ethic & prioritizing responsibilities before leisure.'
+      },
+      {
+        id: 'roomTidy', phase: 'afterSchool', label: 'Drop-zone reset: shoes & bag tidy', time: '16:30', done: false,
+        why: 'Shared hallways and living spaces stay safe and stress-free for everyone in the house when gear is put away properly.',
+        skill: 'Shared household respect & organization.'
+      },
+      {
+        id: 'ps5Off', phase: 'evening', label: 'PS5 Off & Controller Docked', time: '21:50', done: false,
+        why: 'Docking controllers keeps them charged for next time, and switching off bright gaming screens lets your adrenaline drop so you can actually sleep.',
+        skill: 'Digital boundaries & looking after expensive equipment.'
+      },
+      {
+        id: 'deviceFree', phase: 'evening', label: 'Device-free prep & brush teeth', time: '22:00', done: false,
+        why: 'Blue light and notifications trick your brain into staying alert. Stepping away from screens gives you deeper, better rest.',
+        skill: 'Sleep hygiene & mental recovery.'
+      },
+      {
+        id: 'inBed', phase: 'evening', label: 'In bed by 10:00 PM (TV/film allowed)', time: '22:30', done: false,
+        why: 'A steady sleep schedule protects your energy, mood, and focus for the next day.',
+        skill: 'Energy management & sustainable daily routines.'
+      }
+    ];
+
+    const DEFAULT_TASK_LIST_CONNIE = [
+      {
+        id: 'wakeUp', phase: 'morning', label: 'Wake up & make bed', time: '07:45', done: false,
+        why: 'Making your bed first thing sets a calm, orderly tone for the whole day and builds momentum before you even leave your room.',
+        skill: 'Self-discipline & taking pride in your personal living space.'
+      },
+      {
+        id: 'brushTeeth', phase: 'morning', label: 'Brush teeth & wash face', time: '08:00', done: false,
+        why: 'Consistent morning hygiene protects your health and wakes your brain up properly.',
+        skill: 'Personal health & self-care habits.'
+      },
+      {
+        id: 'getDressed', phase: 'morning', label: 'Get dressed & pack school bag', time: '08:20', done: false,
+        why: 'Preparing your own bag ensures you always have what you need for the day ahead without relying on reminders.',
+        skill: 'Forward planning & personal accountability.'
+      },
+      {
+        id: 'breakfast', phase: 'morning', label: 'Breakfast & shoes on', time: '08:35', done: false,
+        why: 'Eating properly fuels your concentration for the morning and avoids any last-minute rush at the door.',
+        skill: 'Time management & punctuality.'
+      },
+      {
+        id: 'homework', phase: 'afterSchool', label: 'Homework & quiet check-in', time: '15:15', done: false,
+        why: 'Handling schoolwork early leaves your evening genuinely free to relax and enjoy your hobbies.',
+        skill: 'Work ethic & prioritizing responsibilities before leisure.'
+      },
+      {
+        id: 'roomTidy', phase: 'afterSchool', label: 'Drop-zone reset: shoes & bag tidy', time: '16:30', done: false,
+        why: 'Keeping shared spaces clear shows respect for everyone else living in the house and prevents lost items.',
+        skill: 'Shared household respect & organization.'
+      },
+      {
+        id: 'phoneDown', phase: 'evening', label: 'Mobile Phone on Charge', time: '21:50', done: false,
+        why: 'Putting your phone on charge away from bed stops late-night notifications from breaking your sleep and guarantees a full battery in the morning.',
+        skill: 'Digital boundaries & healthy tech habits.'
+      },
+      {
+        id: 'deviceFree', phase: 'evening', label: 'Device-free prep & brush teeth', time: '22:00', done: false,
+        why: 'Winding down without social media or chats lets your mind properly switch off for restorative sleep.',
+        skill: 'Sleep hygiene & mental recovery.'
+      },
+      {
+        id: 'inBed', phase: 'evening', label: 'In bed by 10:00 PM (TV/film allowed)', time: '22:30', done: false,
+        why: 'Consistent rest keeps your mood steady and gives you the energy to handle busy school days.',
+        skill: 'Energy management & sustainable daily routines.'
+      }
+    ];
+
+    function getCleanState() {
+      return {
+        activeTab: 'today',
+        activeUser: 'kayden',
+        deviceLock: 'none',
+        liveClockActive: false,
+        xp: 0,
+        pinInput: '',
+        pendingPhotoBountyId: null,
+        profiles: {
+          kayden: {
+            name: 'Kayden',
+            streak: 0,
+            weeklyTarget: 10.00,
+            currentSpend: 0.00,
+            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_KAYDEN))
+          },
+          connie: {
+            name: 'Connie',
+            streak: 0,
+            weeklyTarget: 10.00,
+            currentSpend: 0.00,
+            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_CONNIE))
+          }
+        },
+        bounties: [
+          {
+            id: 'bathroom',
+            title: 'Bathroom Deep Clean',
+            desc: 'Wipe sink, taps, toilet, mirror. Put fresh towel out.',
+            why: 'Shared bathrooms stay hygienic and pleasant for the whole family when deep-cleaned regularly.',
+            reward: 2.50,
+            claimed: false,
+            user: null,
+            photoData: null
+          },
+          {
+            id: 'kitchen',
+            title: 'Full House Mop',
+            desc: 'Sweep crumbs first, then mop kitchen & hallway floors.',
+            why: 'Sweeping before mopping prevents dirt from turning into streaks—learning the right order saves time and effort.',
+            reward: 3.00,
+            claimed: false,
+            user: null,
+            photoData: null
+          },
+          {
+            id: 'vacuum',
+            title: 'Full Upstairs & Stairs Vacuum',
+            desc: 'Vacuum landing, stairs, and bedroom floors including corners.',
+            why: 'Regular vacuuming keeps dust down and maintains carpets properly in a busy home.',
+            reward: 2.50,
+            claimed: false,
+            user: null,
+            photoData: null
+          },
+          {
+            id: 'garden',
+            title: 'Garden & Patio Tidy',
+            desc: 'Clear rubbish, sweep patio, and put outdoor items away neatly.',
+            why: 'Taking care of outdoor spaces protects garden gear from weather damage and keeps the house exterior welcoming.',
+            reward: 3.00,
+            claimed: false,
+            user: null,
+            photoData: null
+          }
+        ],
+        trophies: [
+          { id: 'kingHouse', name: 'King / Queen of the House', desc: 'Maintain a 5-day routine streak', unlocked: false, icon: '🏰' },
+          { id: 'vacChamp', name: 'Vacuuming Champion', desc: 'Longest vacuuming & floor streak', unlocked: false, icon: '🧹' },
+          { id: 'mopChamp', name: 'Mopping Champion', desc: 'Keep kitchen & hallway spotless', unlocked: false, icon: '🪣' },
+          { id: 'kingGarden', name: 'King / Queen of the Garden', desc: 'Complete outdoor & garden tidy tasks', unlocked: false, icon: '🌿' }
+        ]
+      };
+    }
+
+    let state = getCleanState();
+    state.xp = 650;
+    state.profiles.kayden.streak = 5;
+    state.profiles.kayden.currentSpend = 4.30;
+    state.profiles.kayden.taskList[0].done = true;
+    state.profiles.kayden.taskList[1].done = true;
+    state.profiles.connie.streak = 6;
+    state.profiles.connie.currentSpend = 2.50;
+    state.profiles.connie.taskList[0].done = true;
+    state.profiles.connie.taskList[1].done = true;
+    state.profiles.connie.taskList[2].done = true;
+    state.profiles.connie.taskList[3].done = true;
+    state.profiles.connie.taskList[4].done = true;
+    state.trophies[0].unlocked = true;
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state = Object.assign(state, parsed);
+        } catch (e) { console.error(e); }
+      }
+      applyDeviceLock();
+      render();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage limit reached, compressing state', e);
+      }
+    }
+
+    /* =================================================================
+       CORE RENDERING PIPELINE
+       ================================================================= */
+    function render() {
+      updateHeader();
+      updateProfileButtons();
+      calculateProgress();
+      renderRoutines();
+      renderBounties();
+      renderAdminQueue();
+    }
+
+    function updateHeader() {
+      const user = state.profiles[state.activeUser];
+      document.getElementById('headerXp').textContent = `${state.xp} XP`;
+      document.getElementById('headerSubtext').textContent = `Tuesday • ${user.name}'s Desk`;
+      document.getElementById('streakKayden').textContent = `${state.profiles.kayden.streak}d`;
+      document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
+
+      let rankText = "Household Apprentice";
+      if (state.xp >= 1000) rankText = "Trusted Steward";
+      if (state.xp >= 2500) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
+      document.getElementById('rankName').textContent = rankText;
+      document.getElementById('xpCounterText').textContent = `${state.xp} / 1000 XP`;
+      const xpPercent = Math.min((state.xp / 1000) * 100, 100);
+      document.getElementById('xpBar').style.width = `${xpPercent}%`;
+
+      const grid = document.getElementById('trophiesGrid');
+      grid.innerHTML = state.trophies.map(t => `
+        <div class="p-3 rounded-xl bg-slate-900 border ${t.unlocked ? 'border-amber-400/50 opacity-100 shadow-[0_0_12px_rgba(251,191,36,0.15)]' : 'border-white/5 opacity-40'} flex items-center space-x-3">
+          <span class="text-2xl">${t.icon}</span>
+          <div>
+            <p class="text-xs font-bold text-amber-300">${t.name}</p>
+            <p class="text-[10px] text-slate-400">${t.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateProfileButtons() {
+      if (state.deviceLock !== 'none') return;
+      const kBtn = document.getElementById('tabKayden');
+      const cBtn = document.getElementById('tabConnie');
+      if (state.activeUser === 'kayden') {
+        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400';
+        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
+      } else {
+        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-amber-400/40 bg-amber-500/15 text-amber-400';
+        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
+      }
+    }
+
+    function calculateProgress() {
+      const user = state.profiles[state.activeUser];
+      const list = user.taskList;
+      const completed = list.filter(i => i.done).length;
+      const total = list.length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('habitsCompleted').textContent = completed;
+      document.getElementById('habitsTotal').textContent = total;
+      document.getElementById('habitsPercent').textContent = `${pct}%`;
+      document.getElementById('habitsProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('weeklySpend').textContent = `£${user.currentSpend.toFixed(2)} / £${user.weeklyTarget.toFixed(2)}`;
+      saveState();
+    }
+
+    function renderRoutines() {
+      const container = document.getElementById('routinesContainer');
+      const user = state.profiles[state.activeUser];
+      const isKayden = state.activeUser === 'kayden';
+
+      const morningTasks = user.taskList.filter(t => t.phase === 'morning');
+      const afterSchoolTasks = user.taskList.filter(t => t.phase === 'afterSchool');
+      const eveningTasks = user.taskList.filter(t => t.phase === 'evening');
+
+      container.innerHTML = `
+        <!-- MORNING ROUTINE -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-4">
+          <div class="flex justify-between items-center border-b border-white/5 pb-3">
+            <div>
+              <h2 class="font-heading font-bold text-base text-white uppercase flex items-center space-x-2">
+                <span>🌅</span><span>Morning Routine</span>
+              </h2>
+              <p class="text-[11px] text-slate-400">Tap (i) on any task to see why it matters</p>
+            </div>
+            
+            ${isKayden ? `
+              <div class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center space-x-1.5 animate-pulse">
+                <span class="text-base">⏰</span>
+                <span class="text-xs font-heading font-bold text-amber-400">LEAVE AT 8:40 AM</span>
+              </div>
+            ` : `
+              <span class="text-xs text-slate-400">Early Departure</span>
+            `}
+          </div>
+
+          <div class="space-y-3">
+            ${morningTasks.map(t => createRoutineItem(t)).join('')}
+          </div>
+        </section>
+
+        <!-- AFTER-SCHOOL RESET -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex items-center space-x-2 border-b border-white/5 pb-3">
+            <span class="text-lg">🎒</span>
+            <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">After-School Reset</h2>
+          </div>
+          ${afterSchoolTasks.map(t => createRoutineItem(t)).join('')}
+        </section>
+
+        <!-- EVENING WIND-DOWN -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex items-center space-x-2 border-b border-white/5 pb-3">
+            <span class="text-lg">🌙</span>
+            <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">Evening Wind-Down</h2>
+          </div>
+          ${eveningTasks.map(t => createRoutineItem(t)).join('')}
+        </section>
+      `;
+    }
+
+    function createRoutineItem(task) {
+      return `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${task.done ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/5'} transition">
+          <div onclick="toggleTask('${task.id}')" class="flex items-center space-x-3 flex-1 cursor-pointer">
+            <div class="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center ${task.done ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
+              ${task.done ? '✓' : ''}
+            </div>
+            <div>
+              <p class="text-sm font-medium ${task.done ? 'line-through text-slate-500' : 'text-white'}">${task.label}</p>
+              <p class="text-[11px] font-mono text-slate-400">${task.time}</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 pl-2">
+            <button onclick="openWhyModal('${task.id}')" aria-label="Why this matters" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400/50 text-cyan-400 flex items-center justify-center text-xs font-bold transition">
+              i
+            </button>
+            <span onclick="toggleTask('${task.id}')" class="text-xs font-mono font-bold text-cyan-400 cursor-pointer">+50</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openWhyModal(taskId) {
+      triggerHaptic();
+      const user = state.profiles[state.activeUser];
+      const task = user.taskList.find(t => t.id === taskId);
+      if (!task) return;
+      document.getElementById('whyModalTitle').textContent = task.label;
+      document.getElementById('whyModalBody').textContent = task.why || 'Building consistent daily habits prepares you to manage your own home and schedule independently.';
+      document.getElementById('whyModalSkill').textContent = task.skill || 'Personal responsibility & adult independence.';
+      document.getElementById('whyModal').classList.remove('hidden');
+    }
+
+    function openBountyWhyModal(bountyId) {
+      triggerHaptic();
+      const b = state.bounties.find(x => x.id === bountyId);
+      if (!b) return;
+      document.getElementById('whyModalTitle').textContent = b.title;
+      document.getElementById('whyModalBody').textContent = b.why || 'Taking on extra household jobs teaches real-world upkeep and earns bonus rewards.';
+      document.getElementById('whyModalSkill').textContent = 'Household stewardship & earning through extra effort.';
+      document.getElementById('whyModal').classList.remove('hidden');
+    }
+
+    function closeWhyModal(e) {
+      if (!e || e.target.id === 'whyModal') {
+        document.getElementById('whyModal').classList.add('hidden');
+      }
+    }
+
+    function toggleTask(id) {
+      triggerHaptic();
+      const user = state.profiles[state.activeUser];
+      const task = user.taskList.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.done) {
+        state.xp += 50;
+      } else {
+        state.xp = Math.max(0, state.xp - 50);
+      }
+      saveState();
+      render();
+    }
+
+    /* =================================================================
+       BOUNTIES WITH CAMERA PHOTO PROOF
+       ================================================================= */
+    function renderBounties() {
+      const container = document.getElementById('bountiesList');
+      container.innerHTML = state.bounties.map(b => `
+        <div class="p-4 rounded-2xl bg-slate-850 border border-white/10 space-y-3">
+          <div class="flex justify-between items-start">
+            <div class="flex-1 pr-2">
+              <div class="flex items-center space-x-2">
+                <h3 class="font-heading font-bold text-sm text-white">${b.title}</h3>
+                <button onclick="openBountyWhyModal('${b.id}')" class="w-5 h-5 rounded-full bg-slate-800 border border-white/15 text-cyan-400 flex items-center justify-center text-[10px] font-bold">i</button>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${b.desc}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-heading font-bold flex-shrink-0">
+              +£${b.reward.toFixed(2)}
+            </span>
+          </div>
+
+          ${b.claimed ? `
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
+              <div class="flex items-center justify-between text-xs text-amber-300">
+                <span>📸 Proof Submitted • Awaiting Parent</span>
+                <span class="capitalize font-bold">by ${b.user}</span>
+              </div>
+              ${b.photoData ? `
+                <button onclick="openPhotoModal('${b.id}')" class="w-full py-1.5 rounded-lg bg-slate-900/80 border border-white/10 text-[11px] text-cyan-400 font-semibold">
+                  View Attached Photo Proof
+                </button>
+              ` : ''}
+            </div>
+          ` : `
+            <button onclick="triggerBountyCamera('${b.id}')" class="w-full py-2.5 rounded-xl bg-cyan-400 text-slate-900 font-heading font-bold text-xs uppercase tracking-wider glow-cyan animate-pop flex items-center justify-center space-x-2">
+              <span>📷</span><span>Take Photo Proof & Claim</span>
+            </button>
+          `}
+        </div>
+      `).join('');
+    }
+
+    function triggerBountyCamera(bountyId) {
+      triggerHaptic();
+      state.pendingPhotoBountyId = bountyId;
+      const input = document.getElementById('bountyCameraInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleBountyPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      const bountyId = state.pendingPhotoBountyId;
+      if (!file || !bountyId) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Compress image to fit cleanly inside localStorage
+          const canvas = document.createElement('canvas');
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+          const b = state.bounties.find(x => x.id === bountyId);
+          if (b) {
+            b.claimed = true;
+            b.user = state.activeUser;
+            b.photoData = compressedDataUrl;
+            state.xp += 200;
+            state.pendingPhotoBountyId = null;
+            saveState();
+            render();
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoModal(bountyId) {
+      triggerHaptic();
+      const b = state.bounties.find(x => x.id === bountyId);
+      if (!b || !b.photoData) return;
+      document.getElementById('photoModalTitle').textContent = `${b.title} — Proof`;
+      document.getElementById('photoModalImg').src = b.photoData;
+      document.getElementById('photoModalCaption').textContent = `Submitted by ${b.user ? b.user.toUpperCase() : ''}`;
+      document.getElementById('photoPreviewModal').classList.remove('hidden');
+    }
+
+    function closePhotoModal(e) {
+      if (!e || e.target.id === 'photoPreviewModal') {
+        document.getElementById('photoPreviewModal').classList.add('hidden');
+      }
+    }
+
+    function renderAdminQueue() {
+      const queue = document.getElementById('adminBountiesQueue');
+      const pending = state.bounties.filter(b => b.claimed);
+      document.getElementById('bountyCountBadge').textContent = pending.length;
+
+      if (pending.length === 0) {
+        queue.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No photo proofs awaiting review.</p>`;
+        return;
+      }
+
+      queue.innerHTML = pending.map(b => `
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-white">${b.title} (+£${b.reward.toFixed(2)})</p>
+              <p class="text-[10px] text-slate-400 uppercase">Claimed by ${b.user}</p>
+            </div>
+            ${b.photoData ? `
+              <button onclick="openPhotoModal('${b.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-400/30 text-[11px] font-bold">
+                📷 View Photo
+              </button>
+            ` : `<span class="text-[10px] text-slate-500">No photo</span>`}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="approveBounty('${b.id}')" class="py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Approve & Pay</button>
+            <button onclick="rejectBounty('${b.id}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveBounty(id) {
+      triggerHaptic();
+      const b = state.bounties.find(x => x.id === id);
+      if (b) {
+        const owner = state.profiles[b.user];
+        if (owner) owner.currentSpend += b.reward;
+        b.claimed = false;
+        b.user = null;
+        b.photoData = null;
+        saveState();
+        render();
+      }
+    }
+
+    function rejectBounty(id) {
+      triggerHaptic();
+      const b = state.bounties.find(x => x.id === id);
+      if (b) {
+        b.claimed = false;
+        b.user = null;
+        b.photoData = null;
+        saveState();
+        render();
+      }
+    }
+
+    /* =================================================================
+       NAVIGATION & UI TRIGGERS
+       ================================================================= */
+    function showSection(sec) {
+      triggerHaptic();
+      document.getElementById('profileSwitcher').style.display = (state.deviceLock === 'none' && sec !== 'admin') ? 'flex' : 'none';
+      
+      const views = ['today', 'bounties', 'admin'];
+      views.forEach(v => {
+        document.getElementById(`${v}Section`).classList.add('hidden');
+        document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-slate-400 transition';
+      });
+
+      document.getElementById(`${sec}Section`).classList.remove('hidden');
+      document.getElementById(`nav${sec.charAt(0).toUpperCase() + sec.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-cyan-400 transition';
+    }
+
+    function switchUser(userKey) {
+      triggerHaptic();
+      state.activeUser = userKey;
+      saveState();
+      render();
+    }
+
+    function triggerHaptic() {
+      if ('vibrate' in navigator) navigator.vibrate(15);
+    }
+
+    /* =================================================================
+       XP DRAWER CONTROLS
+       ================================================================= */
+    document.getElementById('xpPillBtn').addEventListener('click', () => {
+      triggerHaptic();
+      document.getElementById('xpDrawer').classList.remove('hidden');
+    });
+
+    function closeXpDrawer() {
+      document.getElementById('xpDrawer').classList.add('hidden');
+    }
+
+    /* =================================================================
+       PARENT ADMIN SECURITY & LOCK (Auto-Unlocks on 4th Digit)
+       ================================================================= */
+    function pinInput(num) {
+      triggerHaptic();
+      if (state.pinInput.length < 4) {
+        state.pinInput += num;
+        updatePinDots();
+        if (state.pinInput.length === 4) {
+          setTimeout(pinSubmit, 120);
+        }
+      }
+    }
+
+    function pinClear() {
+      triggerHaptic();
+      state.pinInput = '';
+      updatePinDots();
+      document.getElementById('pinAlert').classList.add('hidden');
+    }
+
+    function updatePinDots() {
+      const dots = document.getElementById('pinDots').children;
+      for (let i = 0; i < 4; i++) {
+        dots[i].style.backgroundColor = i < state.pinInput.length ? '#22D3EE' : '#1E293B';
+      }
+    }
+
+    function pinSubmit() {
+      triggerHaptic();
+      if (state.pinInput === '1234') {
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminBoard').classList.remove('hidden');
+        pinClear();
+      } else {
+        document.getElementById('pinAlert').classList.remove('hidden');
+        pinClear();
+      }
+    }
+
+    function setProfileLock(key) {
+      triggerHaptic();
+      state.deviceLock = key;
+      document.getElementById('currentLockText').textContent = key.toUpperCase();
+      applyDeviceLock();
+      saveState();
+      render();
+    }
+
+    function applyDeviceLock() {
+      if (state.deviceLock === 'none') {
+        document.getElementById('profileSwitcher').style.display = 'flex';
+      } else {
+        document.getElementById('profileSwitcher').style.display = 'none';
+        state.activeUser = state.deviceLock;
+      }
+    }
+
+    /* =================================================================
+       ROUTINE & TASK EDITOR MODAL (Add, Edit & Delete Tasks)
+       ================================================================= */
+    function openRoutineModal(userKey) {
+      triggerHaptic();
+      closeModal();
+      const user = state.profiles[userKey];
+
+      let listHtml = user.taskList.map((t, idx) => `
+        <div class="p-2.5 rounded-xl bg-slate-900 border border-white/10 space-y-2">
+          <div class="flex items-center space-x-2">
+            <input type="text" value="${t.label.replace(/"/g, '&quot;')}" onchange="editUserTask('${userKey}', ${idx}, 'label', this.value)"
+              class="flex-1 bg-slate-800 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <input type="text" value="${t.time}" onchange="editUserTask('${userKey}', ${idx}, 'time', this.value)"
+              class="w-16 bg-slate-800 border border-white/10 rounded-lg px-2 py-1.5 text-xs font-mono text-cyan-400 text-center focus:outline-none focus:border-cyan-400" />
+            <button onclick="deleteUserTask('${userKey}', ${idx})" class="px-2 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold border border-rose-500/30">✕</button>
+          </div>
+          <input type="text" value="${(t.why || '').replace(/"/g, '&quot;')}" placeholder="Why this matters (shown on info tap)" onchange="editUserTask('${userKey}', ${idx}, 'why', this.value)"
+            class="w-full bg-slate-800/70 border border-white/5 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 focus:outline-none focus:border-cyan-400" />
+          <div class="flex justify-between items-center text-[10px] text-slate-400">
+            <span>Section:</span>
+            <select onchange="editUserTask('${userKey}', ${idx}, 'phase', this.value)" class="bg-slate-800 border border-white/10 rounded px-2 py-0.5 text-slate-300">
+              <option value="morning" ${t.phase === 'morning' ? 'selected' : ''}>Morning Routine</option>
+              <option value="afterSchool" ${t.phase === 'afterSchool' ? 'selected' : ''}>After-School Reset</option>
+              <option value="evening" ${t.phase === 'evening' ? 'selected' : ''}>Evening Wind-Down</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+
+      const modalHtml = `
+        <div class="space-y-3">
+          <div class="flex justify-between items-center border-b border-white/10 pb-2">
+            <h4 class="text-sm font-heading font-bold text-white uppercase">${user.name}'s Tasks</h4>
+            <button onclick="closeModal()" class="text-xs text-slate-400 hover:text-white">✕ Close</button>
+          </div>
+
+          <!-- Add New Task Form -->
+          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 space-y-2">
+            <p class="text-[11px] font-heading font-bold text-cyan-400 uppercase">+ Add New Task</p>
+            <input id="newTaskLabel" type="text" placeholder="Task name (e.g. Vacuum bedroom)" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <input id="newTaskWhy" type="text" placeholder="Why it matters (optional teaching note)" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-300" />
+            <div class="flex space-x-2">
+              <select id="newTaskPhase" class="flex-1 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs text-slate-200">
+                <option value="morning">Morning Routine</option>
+                <option value="afterSchool">After-School Reset</option>
+                <option value="evening">Evening Wind-Down</option>
+              </select>
+              <input id="newTaskTime" type="text" value="17:00" placeholder="17:00" class="w-20 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs font-mono text-cyan-400 text-center" />
+            </div>
+            <button onclick="addUserTask('${userKey}')" class="w-full py-2 rounded-lg bg-cyan-400 text-slate-900 font-heading font-bold text-xs uppercase">Add Task</button>
+          </div>
+
+          <!-- Existing Tasks List -->
+          <div class="max-h-60 overflow-y-auto space-y-2 pr-1">
+            ${listHtml}
+          </div>
+
+          <button onclick="closeModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white transition">Done</button>
+        </div>
+      `;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'routineModal';
+      overlay.className = 'fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-4';
+      overlay.innerHTML = `<div class="bg-slate-850 p-5 rounded-2xl border border-white/10 w-full max-w-sm shadow-2xl">${modalHtml}</div>`;
+      document.body.appendChild(overlay);
+    }
+
+    function addUserTask(userKey) {
+      triggerHaptic();
+      const labelInput = document.getElementById('newTaskLabel');
+      const whyInput = document.getElementById('newTaskWhy');
+      const phaseInput = document.getElementById('newTaskPhase');
+      const timeInput = document.getElementById('newTaskTime');
+      const label = labelInput.value.trim();
+      if (!label) return;
+      state.profiles[userKey].taskList.push({
+        id: 'custom_' + Date.now(),
+        phase: phaseInput.value,
+        label: label,
+        time: timeInput.value.trim() || '17:00',
+        why: whyInput.value.trim() || 'Keeping up with daily responsibilities builds strong habits for adult life.',
+        skill: 'Consistency & personal responsibility.',
+        done: false
+      });
+      saveState();
+      render();
+      openRoutineModal(userKey);
+    }
+
+    function editUserTask(userKey, idx, field, value) {
+      const task = state.profiles[userKey].taskList[idx];
+      if (!task) return;
+      task[field] = value;
+      saveState();
+      render();
+    }
+
+    function deleteUserTask(userKey, idx) {
+      triggerHaptic();
+      state.profiles[userKey].taskList.splice(idx, 1);
+      saveState();
+      render();
+      openRoutineModal(userKey);
+    }
+
+    function closeModal() {
+      const el = document.getElementById('routineModal');
+      if (el) el.remove();
+    }
+
+    /* =================================================================
+       TIME-OF-DAY ALERT SIMULATOR
+       ================================================================= */
+    function simulateAlert(timeStr) {
+      triggerHaptic();
+      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]\nDaily HQ: Time for your next transition! Check off your tasks in the app.`);
+    }
+
+    let clockInterval = null;
+    function initLiveClock() {
+      triggerHaptic();
+      const clockBtn = document.getElementById('liveClockToggle');
+      state.liveClockActive = !state.liveClockActive;
+      
+      if (state.liveClockActive) {
+        clockBtn.className = 'py-2 rounded-xl bg-slate-800 border border-white/20 text-[11px] font-heading text-slate-400';
+        clockBtn.textContent = 'Stop Clock';
+        const update = () => {
+          const now = new Date();
+          document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 5);
+        };
+        update();
+        clockInterval = setInterval(update, 1000);
+      } else {
+        clearInterval(clockInterval);
+        clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
+        clockBtn.textContent = 'Live Clock';
+        document.getElementById('liveClock').textContent = '16:28';
+      }
+    }
+
+    /* =================================================================
+       HARD RESET TRIGGER
+       ================================================================= */
+    document.getElementById('hardResetBtn').addEventListener('click', () => {
+      triggerHaptic();
+      if (confirm('Are you sure? This will reset all tasks, XP, streaks, and balances back to zero so you can start fresh.')) {
+        state = getCleanState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        window.location.reload();
+      }
+    });
+
+    /* =================================================================
+       INITIALIZE ON LAUNCH
+       ================================================================= */
+    window.onload = function() {
+      loadState();
+    };
+  </script>
+</body>
+</html>
