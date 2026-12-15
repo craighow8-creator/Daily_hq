@@ -43,6 +43,7 @@
   .glow-cyan { box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
   .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
   .glow-amber { box-shadow: 0 0 15px rgba(251, 191, 36, 0.35); }
+  .glow-purple { box-shadow: 0 0 15px rgba(168, 85, 247, 0.35); }
   @keyframes pop {
     0% { transform: scale(1); }
     50% { transform: scale(1.04); }
@@ -65,10 +66,10 @@
       </div>
     </div>
 
-    <!-- Live Time & XP Pill -->
+    <!-- Live Time & Active Child's XP Pill -->
     <div class="flex items-center space-x-2">
       <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
-        17:34
+        17:52
       </div>
       <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-cyan-400/30 text-xs font-bold text-cyan-400 glow-cyan animate-pop">
         <span>⚡</span>
@@ -87,7 +88,7 @@
     </button>
   </div>
 
-  <!-- MAIN CONTENT AREA -->
+  <!-- MAIN CONTENT AREA (TODAY TAB) -->
   <main id="todaySection" class="max-w-md mx-auto px-4 pt-4 space-y-6">
 
     <!-- DAILY & WEEKLY ALLOWANCE SUMMARY -->
@@ -97,7 +98,7 @@
           <span class="text-xs font-heading uppercase text-slate-400 tracking-wider block">Today's Routine Progress</span>
           <span class="text-[11px] text-emerald-400 font-medium" id="todayEarnedText">Earned today: £0.00 / £1.43</span>
         </div>
-        <span class="text-sm font-bold text-white"><span id="habitsCompleted">0</span>/<span id="habitsTotal">10</span> (<span id="habitsPercent">0%</span>)</span>
+        <span class="text-sm font-bold text-white"><span id="habitsCompleted">0</span>/<span id="habitsTotal">11</span> (<span id="habitsPercent">0%</span>)</span>
       </div>
       <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
         <div id="habitsProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
@@ -121,7 +122,7 @@
       </div>
     </section>
 
-    <!-- OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION CARD (Visible when toggled ON in Admin) -->
+    <!-- OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION BANNER (Visible when toggled ON in Admin) -->
     <div id="spotCheckBanner"></div>
 
     <!-- ACTIVE ROUTINE PHASES (Chronological Timeline) -->
@@ -131,21 +132,60 @@
 
   </main>
 
-  <!-- COMPONENT: COMMUNAL EXTRAS & PHOTO PROOF -->
-  <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-4">
-    <div class="flex items-center justify-between">
+  <!-- COMPONENT: COMMUNAL EXTRAS & XP REWARD SHOP -->
+  <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-6">
+
+    <!-- Sub-view Switcher inside Extras & XP -->
+    <div class="grid grid-cols-2 gap-2 bg-slate-900/80 p-1.5 rounded-2xl border border-white/10">
+      <button onclick="switchExtrasSubtab('jobs')" id="subtabJobs" class="py-2 rounded-xl text-xs font-heading font-bold uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 transition">
+        Communal Jobs (£)
+      </button>
+      <button onclick="switchExtrasSubtab('xpShop')" id="subtabXpShop" class="py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition">
+        XP Reward Shop (⚡)
+      </button>
+    </div>
+
+    <!-- SUBTAB 1: COMMUNAL HOUSEHOLD JOBS -->
+    <div id="communalJobsPane" class="space-y-4">
       <div>
         <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
           <span>🎯</span><span>Communal Extras</span>
         </h2>
-        <p class="text-[11px] text-slate-400">Shared household jobs for football & outings • Multi-photo proof</p>
+        <p class="text-[11px] text-slate-400">Shared household jobs for extra spending money • Multi-photo proof</p>
+      </div>
+      <div id="bountiesList" class="space-y-3">
+        <!-- Bounties injected here -->
       </div>
     </div>
+
+    <!-- SUBTAB 2: MEANINGFUL XP REWARD SHOP -->
+    <div id="xpShopPane" class="hidden space-y-4">
+      <div class="bg-slate-850 p-4 rounded-2xl border border-purple-400/30 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-heading uppercase text-purple-300 tracking-wider block" id="xpShopOwnerLabel">Kayden's Spendable XP</span>
+          <span class="text-xl font-heading font-extrabold text-white" id="xpShopBalance">0 XP</span>
+        </div>
+        <button onclick="openXpShopWhyModal()" class="w-7 h-7 rounded-full bg-slate-900 border border-white/15 text-cyan-400 flex items-center justify-center text-xs font-bold">i</button>
+      </div>
+
+      <div>
+        <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
+          <span>🎁</span><span>Spend Your XP</span>
+        </h2>
+        <p class="text-[11px] text-slate-400">XP isn't just a number—trade earned XP for real treats, shop runs & privileges (approved in Admin).</p>
+      </div>
+
+      <div id="xpRewardsList" class="space-y-3">
+        <!-- XP perks injected here -->
+      </div>
+
+      <div id="myRedeemedPerksBox" class="space-y-2">
+        <!-- Active / Pending / Fulfilled perks for active child -->
+      </div>
+    </div>
+
     <!-- Hidden File Input for Camera Capture (used by both Spot Check & Extras) -->
     <input type="file" id="bountyCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleBountyPhoto(event)" />
-    <div id="bountiesList" class="space-y-3">
-      <!-- Bounties injected here -->
-    </div>
   </section>
 
   <!-- BOTTOM THUMB-ZONE NAVIGATION -->
@@ -157,7 +197,7 @@
       </button>
       <button onclick="showSection('bounties')" id="navBounties" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
         <span class="text-lg">🎯</span>
-        <span class="text-[11px] font-medium mt-0.5">Extras</span>
+        <span class="text-[11px] font-medium mt-0.5">Extras & XP</span>
       </button>
       <button onclick="showSection('admin')" id="navAdmin" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
         <span class="text-lg">⚙️</span>
@@ -180,7 +220,7 @@
         <div class="text-4xl">🏰</div>
         <div>
           <p class="font-heading text-xl font-bold text-amber-300" id="rankName">Household Apprentice</p>
-          <p class="text-xs text-cyan-400 font-medium">Next Tier: 1,000 XP</p>
+          <p class="text-xs text-cyan-400 font-medium" id="rankSubtitle">Spendable balance: 0 XP • Next Tier: 1,000 XP</p>
         </div>
       </div>
 
@@ -275,6 +315,20 @@
 
     <!-- Authenticated Admin Board -->
     <div id="adminBoard" class="hidden space-y-6">
+
+      <!-- XP PERK REDEMPTION APPROVALS -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-purple-400/30 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-purple-300 uppercase flex items-center space-x-2">
+            <span>🎁</span><span>XP Reward Requests</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-mono font-bold" id="xpRequestBadge">0</span>
+        </div>
+        <p class="text-xs text-slate-400">Approve or mark redeemed perks (such as Roblox cards, £2 shop runs for sweets/crisps, or weekend passes) as given.</p>
+        <div id="adminXpRequestsQueue" class="space-y-2">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
 
       <!-- WEEKLY / SPOT-CHECK ROOM INSPECTION TOGGLE -->
       <div class="bg-slate-850 p-5 rounded-2xl border border-amber-400/30 space-y-3">
@@ -379,8 +433,20 @@
     /* =================================================================
        DATA STRUCTURE & STATE ENGINE
        ================================================================= */
-    const STORAGE_KEY = 'daily_hq_state_v8';
+    const STORAGE_KEY = 'daily_hq_state_v9';
     const DAILY_MAX_ALLOWANCE = 10.00 / 7; // £1.42857... per day across 7 days
+    const TEAM_GARDEN_TASK_ID = 'teamGardenScoop';
+
+    const TEAM_GARDEN_TASK_TEMPLATE = {
+      id: TEAM_GARDEN_TASK_ID,
+      phase: 'afterSchool',
+      isTeamTask: true,
+      label: 'Team Garden Patrol: Clear dog poo with Argos scooper',
+      time: '16:30',
+      done: false,
+      why: 'Now that we’ve done the big clean-slate clear-up together, doing a quick team sweep with the £10 Argos scooper keeps the garden safe and clean for Cally’s two dogs—and when either of you ticks it off, you both get the credit and team XP.',
+      skill: 'Teamwork, shared responsibility & keeping outdoor spaces hygienic.'
+    };
 
     const DEFAULT_TASK_LIST_KAYDEN = [
       {
@@ -418,6 +484,7 @@
         why: 'Check the floor, desk, windowsill, and under the bed/mattress edge for lollipop sticks, crisp packets, and Reese’s wrappers so rubbish never piles up.',
         skill: 'Keeping personal living spaces clean & pest-free.'
       },
+      JSON.parse(JSON.stringify(TEAM_GARDEN_TASK_TEMPLATE)),
       {
         id: 'eveningSweep', phase: 'evening', label: '9:30 PM Last Call: final bin & windowsill check + PJs', time: '21:30', done: false,
         why: 'Doing a 2-minute wrapper/bottle check and getting into nightwear at 9:30 PM prevents a frantic rush later on.',
@@ -461,6 +528,7 @@
         why: 'A quick 2-minute check for mugs, plates, and wrappers keeps your room fresh and avoids big weekend clear-outs.',
         skill: 'Daily personal space upkeep.'
       },
+      JSON.parse(JSON.stringify(TEAM_GARDEN_TASK_TEMPLATE)),
       {
         id: 'homework', phase: 'afterSchool', label: 'Homework / school check-in & laundry in basket', time: '17:00', done: false,
         why: 'Getting school tasks and dirty clothes sorted early leaves your evening completely free to relax.',
@@ -486,15 +554,17 @@
     function getCleanState() {
       return {
         activeTab: 'today',
+        extrasSubtab: 'jobs',
         activeUser: 'kayden',
         deviceLock: 'none',
         liveClockActive: false,
-        xp: 0,
         pinInput: '',
-        pendingPhotoTarget: null, // { type: 'spotCheck' | 'bounty', id: string }
+        pendingPhotoTarget: null,
         profiles: {
           kayden: {
             name: 'Kayden',
+            xp: 0,
+            lifetimeXp: 0,
             streak: 0,
             weeklyTarget: 10.00,
             bankedWeeklyBase: 0.00,
@@ -509,6 +579,8 @@
           },
           connie: {
             name: 'Connie',
+            xp: 0,
+            lifetimeXp: 0,
             streak: 0,
             weeklyTarget: 10.00,
             bankedWeeklyBase: 0.00,
@@ -522,6 +594,49 @@
             taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_CONNIE))
           }
         },
+        xpRewards: [
+          {
+            id: 'shopRun2Pound',
+            title: '£2 Shop Run (Sweets, Crisps & Stuff)',
+            desc: 'Redeem XP for a £2 shop trip to pick sweets, crisps, or treats.',
+            cost: 250,
+            icon: '🛍️',
+            forUser: 'kayden'
+          },
+          {
+            id: 'robloxCard',
+            title: 'Roblox Gift Card Treat',
+            desc: 'Trade XP toward a Roblox card top-up when approved by a parent.',
+            cost: 400,
+            icon: '🎮',
+            forUser: 'connie'
+          },
+          {
+            id: 'lateWeekendPass',
+            title: 'Weekend +45m Wind-Down Pass',
+            desc: 'Push the 10:00 PM PS5 / phone cutoff to 10:45 PM on a Friday or Saturday.',
+            cost: 350,
+            icon: '🌙',
+            forUser: 'both'
+          },
+          {
+            id: 'skipNonHygiene',
+            title: 'Skip One Non-Hygiene Task Pass',
+            desc: 'Skip one non-hygiene routine task once and still keep that day’s £1.43 share.',
+            cost: 500,
+            icon: '🎟️',
+            forUser: 'both'
+          },
+          {
+            id: 'weekendOuting',
+            title: 'Football / Outing Treat',
+            desc: 'Earn a special treat or activity toward football or an outing.',
+            cost: 700,
+            icon: '⚽',
+            forUser: 'both'
+          }
+        ],
+        redeemedPerks: [], // { id, userKey, rewardTitle, cost, status: 'pending' | 'fulfilled', timestamp }
         bounties: [
           {
             id: 'bathroom',
@@ -545,9 +660,9 @@
           },
           {
             id: 'vacuum',
-            title: 'Full Upstairs & Stairs Vacuum',
-            desc: 'Vacuum landing, stairs, and bedroom floors including corners.',
-            why: 'Regular vacuuming keeps dust down and maintains carpets properly in a busy home.',
+            title: 'Landing & Stairs Vacuum',
+            desc: 'Vacuum upstairs landing, stairs, and shared hallway/living areas.',
+            why: 'Keeping shared stairs and landings hoovered keeps dirt off the floor while your own bedroom stays part of your daily routine.',
             reward: 2.50,
             claimed: false,
             user: null,
@@ -556,7 +671,7 @@
           {
             id: 'garden',
             title: 'Garden & Patio Tidy',
-            desc: 'Clear rubbish, sweep patio, and put outdoor items away neatly.',
+            desc: 'Sweep patio, clear leaves/clutter, and stack outdoor items neatly.',
             why: 'Taking care of outdoor spaces protects garden gear from weather damage and keeps the house exterior welcoming.',
             reward: 3.00,
             claimed: false,
@@ -566,7 +681,7 @@
         ],
         trophies: [
           { id: 'kingHouse', name: 'King / Queen of the House', desc: 'Maintain a 7-day routine streak', unlocked: false, icon: '🏰' },
-          { id: 'vacChamp', name: 'Vacuuming Champion', desc: 'Complete upstairs & stairs vacuum', unlocked: false, icon: '🧹' },
+          { id: 'vacChamp', name: 'Vacuuming Champion', desc: 'Complete landing & stairs vacuum', unlocked: false, icon: '🧹' },
           { id: 'mopChamp', name: 'Mopping Champion', desc: 'Keep kitchen & hallway spotless', unlocked: false, icon: '🪣' },
           { id: 'kingGarden', name: 'King / Queen of the Garden', desc: 'Complete outdoor & garden tidy tasks', unlocked: false, icon: '🌿' }
         ]
@@ -581,12 +696,19 @@
         try {
           const parsed = JSON.parse(saved);
           state = Object.assign(state, parsed);
-          // Ensure spotCheck exists on profiles if upgrading
           ['kayden', 'connie'].forEach(k => {
             if (!state.profiles[k].spotCheck) {
               state.profiles[k].spotCheck = { active: false, submitted: false, verified: false, photos: [] };
             }
+            if (typeof state.profiles[k].xp !== 'number') {
+              state.profiles[k].xp = 0;
+            }
+            if (typeof state.profiles[k].lifetimeXp !== 'number') {
+              state.profiles[k].lifetimeXp = state.profiles[k].xp;
+            }
           });
+          if (!Array.isArray(state.redeemedPerks)) state.redeemedPerks = [];
+          if (!Array.isArray(state.xpRewards)) state.xpRewards = getCleanState().xpRewards;
         } catch (e) { console.error(e); }
       }
       applyDeviceLock();
@@ -602,7 +724,7 @@
     }
 
     /* =================================================================
-       ALLOWANCE MATH (7-DAY £10.00 BASE + EXTRAS POT)
+       ALLOWANCE & XP MATH
        ================================================================= */
     function getTodayEarned(user) {
       const total = user.taskList.length;
@@ -615,6 +737,15 @@
       return Math.min(user.bankedWeeklyBase + getTodayEarned(user), user.weeklyTarget);
     }
 
+    function awardXp(userKey, amount) {
+      const u = state.profiles[userKey];
+      if (!u) return;
+      u.xp = Math.max(0, (u.xp || 0) + amount);
+      if (amount > 0) {
+        u.lifetimeXp = (u.lifetimeXp || 0) + amount;
+      }
+    }
+
     /* =================================================================
        CORE RENDERING PIPELINE
        ================================================================= */
@@ -625,23 +756,30 @@
       renderSpotCheckBanner();
       renderRoutines();
       renderBounties();
+      renderXpShop();
       renderAdminSpotCheckControls();
+      renderAdminXpRequests();
       renderAdminQueue();
+      applyExtrasSubtab();
     }
 
     function updateHeader() {
       const user = state.profiles[state.activeUser];
-      document.getElementById('headerXp').textContent = `${state.xp} XP`;
+      const currentXp = user.xp || 0;
+      const lifetime = user.lifetimeXp || currentXp;
+
+      document.getElementById('headerXp').textContent = `${currentXp} XP`;
       document.getElementById('headerSubtext').textContent = `Today • ${user.name}'s Desk`;
       document.getElementById('streakKayden').textContent = `${state.profiles.kayden.streak}d`;
       document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
 
       let rankText = "Household Apprentice";
-      if (state.xp >= 1000) rankText = "Trusted Steward";
-      if (state.xp >= 2500) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
+      if (lifetime >= 1000) rankText = "Trusted Steward";
+      if (lifetime >= 2500) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
       document.getElementById('rankName').textContent = rankText;
-      document.getElementById('xpCounterText').textContent = `${state.xp} / 1000 XP`;
-      const xpPercent = Math.min((state.xp / 1000) * 100, 100);
+      document.getElementById('rankSubtitle').textContent = `Spendable balance: ${currentXp} XP • Next Tier: 1,000 XP`;
+      document.getElementById('xpCounterText').textContent = `${lifetime} / 1000 XP`;
+      const xpPercent = Math.min((lifetime / 1000) * 100, 100);
       document.getElementById('xpBar').style.width = `${xpPercent}%`;
 
       const grid = document.getElementById('trophiesGrid');
@@ -820,7 +958,7 @@
       const sc = state.profiles[userKey].spotCheck;
       if (!sc || !sc.photos || sc.photos.length === 0) return;
       sc.submitted = true;
-      state.xp += 100;
+      awardXp(userKey, 100);
       saveState();
       render();
     }
@@ -907,7 +1045,7 @@
     }
 
     /* =================================================================
-       ROUTINE RENDERING
+       ROUTINE RENDERING & TEAM GARDEN PATROL SYNC
        ================================================================= */
     function renderRoutines() {
       const container = document.getElementById('routinesContainer');
@@ -928,7 +1066,7 @@
               <h2 class="font-heading font-bold text-base text-white uppercase flex items-center space-x-2">
                 <span>🌅</span><span>Morning Routine</span>
               </h2>
-              <p class="text-[11px] text-slate-400">Each tick earns ~${taskValuePence}p • Tap (i) for why</p>
+              <p class="text-[11px] text-slate-400">Each tick earns ~${taskValuePence}p + 50 XP • Tap (i) for why</p>
             </div>
             
             ${isKayden ? `
@@ -956,7 +1094,7 @@
               <span class="text-lg">🎒</span>
               <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">After-School & Room</h2>
             </div>
-            <span class="text-[10px] font-heading uppercase text-slate-400">No Kitchen Dumping</span>
+            <span class="text-[10px] font-heading uppercase text-slate-400">Team & Solo Reset</span>
           </div>
           ${afterSchoolTasks.map(t => createRoutineItem(t, taskValuePence)).join('')}
         </section>
@@ -976,15 +1114,19 @@
     }
 
     function createRoutineItem(task, taskValuePence) {
+      const isTeam = Boolean(task.isTeamTask || task.id === TEAM_GARDEN_TASK_ID);
       return `
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${task.done ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/5'} transition">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${task.done ? 'border-emerald-400/40 bg-emerald-500/5' : isTeam ? 'border-cyan-400/25' : 'border-white/5'} transition">
           <div onclick="toggleTask('${task.id}')" class="flex items-center space-x-3 flex-1 cursor-pointer">
             <div class="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center ${task.done ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
               ${task.done ? '✓' : ''}
             </div>
             <div>
-              <p class="text-sm font-medium ${task.done ? 'line-through text-slate-500' : 'text-white'}">${task.label}</p>
-              <p class="text-[11px] font-mono text-slate-400">${task.time}</p>
+              <div class="flex items-center flex-wrap gap-1.5">
+                <p class="text-sm font-medium ${task.done ? 'line-through text-slate-500' : 'text-white'}">${task.label}</p>
+                ${isTeam ? `<span class="text-[9px] font-heading font-bold uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">TEAM CHALLENGE</span>` : ''}
+              </div>
+              <p class="text-[11px] font-mono text-slate-400">${task.time}${isTeam ? ' • Syncs for Kayden & Connie' : ''}</p>
             </div>
           </div>
           <div class="flex items-center space-x-2 pl-2">
@@ -1013,8 +1155,16 @@
       const b = state.bounties.find(x => x.id === bountyId);
       if (!b) return;
       document.getElementById('whyModalTitle').textContent = b.title;
-      document.getElementById('whyModalBody').textContent = b.why || 'Taking on extra household jobs teaches real-world upkeep and earns extra money for football or outings.';
+      document.getElementById('whyModalBody').textContent = b.why || 'Taking on extra communal jobs helps the whole household and earns extra money for football or outings.';
       document.getElementById('whyModalSkill').textContent = 'Household stewardship & earning extras through communal effort.';
+      document.getElementById('whyModal').classList.remove('hidden');
+    }
+
+    function openXpShopWhyModal() {
+      triggerHaptic();
+      document.getElementById('whyModalTitle').textContent = 'How Meaningful XP Works';
+      document.getElementById('whyModalBody').textContent = 'Every task, team garden sweep, and communal job earns XP in your own wallet. Instead of sitting there doing nothing, you can trade XP for real rewards—like a £2 shop trip for sweets and crisps, a Roblox card, or weekend privileges—once approved in Admin.';
+      document.getElementById('whyModalSkill').textContent = 'Goal-setting, saving points toward a reward & trading effort for privileges.';
       document.getElementById('whyModal').classList.remove('hidden');
     }
 
@@ -1026,15 +1176,184 @@
 
     function toggleTask(id) {
       triggerHaptic();
-      const user = state.profiles[state.activeUser];
+      const activeKey = state.activeUser;
+      const user = state.profiles[activeKey];
       const task = user.taskList.find(t => t.id === id);
       if (!task) return;
-      task.done = !task.done;
-      if (task.done) {
-        state.xp += 50;
+
+      const nextDone = !task.done;
+      const isTeam = Boolean(task.isTeamTask || task.id === TEAM_GARDEN_TASK_ID);
+
+      if (isTeam) {
+        // Sync Team Garden Patrol across both Kayden & Connie and award +50 XP to both
+        ['kayden', 'connie'].forEach(k => {
+          const teamMatch = state.profiles[k].taskList.find(t => t.isTeamTask || t.id === TEAM_GARDEN_TASK_ID);
+          if (teamMatch && teamMatch.done !== nextDone) {
+            teamMatch.done = nextDone;
+            awardXp(k, nextDone ? 50 : -50);
+          }
+        });
       } else {
-        state.xp = Math.max(0, state.xp - 50);
+        task.done = nextDone;
+        awardXp(activeKey, nextDone ? 50 : -50);
       }
+
+      saveState();
+      render();
+    }
+
+    /* =================================================================
+       EXTRAS SUBTABS: COMMUNAL JOBS & XP REWARD SHOP
+       ================================================================= */
+    function switchExtrasSubtab(tab) {
+      triggerHaptic();
+      state.extrasSubtab = tab;
+      saveState();
+      applyExtrasSubtab();
+    }
+
+    function applyExtrasSubtab() {
+      const isJobs = state.extrasSubtab !== 'xpShop';
+      const jobsBtn = document.getElementById('subtabJobs');
+      const shopBtn = document.getElementById('subtabXpShop');
+      const jobsPane = document.getElementById('communalJobsPane');
+      const shopPane = document.getElementById('xpShopPane');
+
+      if (!jobsBtn || !shopBtn || !jobsPane || !shopPane) return;
+
+      if (isJobs) {
+        jobsBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 transition';
+        shopBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition';
+        jobsPane.classList.remove('hidden');
+        shopPane.classList.add('hidden');
+      } else {
+        shopBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-400/40 transition';
+        jobsBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition';
+        shopPane.classList.remove('hidden');
+        jobsPane.classList.add('hidden');
+      }
+    }
+
+    function renderXpShop() {
+      const userKey = state.activeUser;
+      const user = state.profiles[userKey];
+      const balance = user.xp || 0;
+
+      document.getElementById('xpShopOwnerLabel').textContent = `${user.name}'s Spendable XP`;
+      document.getElementById('xpShopBalance').textContent = `${balance} XP`;
+
+      const availableRewards = state.xpRewards.filter(r => r.forUser === 'both' || r.forUser === userKey);
+      document.getElementById('xpRewardsList').innerHTML = availableRewards.map(r => {
+        const canAfford = balance >= r.cost;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-850 border ${canAfford ? 'border-purple-400/35' : 'border-white/10'} flex items-center justify-between space-x-3">
+            <div class="flex items-start space-x-3 flex-1">
+              <span class="text-2xl mt-0.5">${r.icon}</span>
+              <div>
+                <h3 class="font-heading font-bold text-sm text-white">${r.title}</h3>
+                <p class="text-xs text-slate-400 mt-0.5">${r.desc}</p>
+              </div>
+            </div>
+            <button onclick="redeemXpReward('${r.id}')" ${canAfford ? '' : 'disabled'}
+              class="px-3 py-2 rounded-xl font-heading font-bold text-xs uppercase flex-shrink-0 transition ${canAfford ? 'bg-purple-400 text-slate-900 glow-purple animate-pop' : 'bg-slate-800 text-slate-500 border border-white/5 cursor-not-allowed'}">
+              ${r.cost} XP
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const myPerks = state.redeemedPerks.filter(p => p.userKey === userKey);
+      const perksBox = document.getElementById('myRedeemedPerksBox');
+      if (myPerks.length === 0) {
+        perksBox.innerHTML = '';
+        return;
+      }
+
+      perksBox.innerHTML = `
+        <h3 class="text-xs font-heading uppercase text-slate-400 tracking-wider pt-2">Your Redeemed Perks</h3>
+        ${myPerks.slice().reverse().map(p => `
+          <div class="p-3 rounded-xl bg-slate-900 border ${p.status === 'fulfilled' ? 'border-emerald-400/30' : 'border-amber-400/30'} flex items-center justify-between text-xs">
+            <div>
+              <p class="font-bold text-white">${p.rewardTitle}</p>
+              <p class="text-[10px] text-slate-400">Spent ${p.cost} XP</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-heading font-bold uppercase ${p.status === 'fulfilled' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+              ${p.status === 'fulfilled' ? 'Given ✓' : 'Awaiting Admin'}
+            </span>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function redeemXpReward(rewardId) {
+      triggerHaptic();
+      const userKey = state.activeUser;
+      const user = state.profiles[userKey];
+      const reward = state.xpRewards.find(r => r.id === rewardId);
+      if (!reward || (user.xp || 0) < reward.cost) return;
+
+      if (!confirm(`Spend ${reward.cost} XP to request "${reward.title}"?`)) return;
+
+      user.xp -= reward.cost;
+      state.redeemedPerks.push({
+        id: 'perk_' + Date.now(),
+        userKey,
+        rewardTitle: reward.title,
+        cost: reward.cost,
+        status: 'pending'
+      });
+      saveState();
+      render();
+    }
+
+    function renderAdminXpRequests() {
+      const queue = document.getElementById('adminXpRequestsQueue');
+      if (!queue) return;
+      const pending = state.redeemedPerks.filter(p => p.status === 'pending');
+      document.getElementById('xpRequestBadge').textContent = pending.length;
+
+      if (pending.length === 0) {
+        queue.innerHTML = `<p class="text-xs text-slate-500 py-2 text-center">No XP perk requests waiting.</p>`;
+        return;
+      }
+
+      queue.innerHTML = pending.map(p => {
+        const childName = state.profiles[p.userKey] ? state.profiles[p.userKey].name : p.userKey;
+        return `
+          <div class="p-3 rounded-xl bg-slate-900 border border-purple-400/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-white">${p.rewardTitle}</p>
+                <p class="text-[10px] text-purple-300 uppercase">${childName} • Spent ${p.cost} XP</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="fulfillXpPerk('${p.id}')" class="py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Mark Given ✓</button>
+              <button onclick="refundXpPerk('${p.id}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Refund XP</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fulfillXpPerk(perkId) {
+      triggerHaptic();
+      const perk = state.redeemedPerks.find(p => p.id === perkId);
+      if (!perk) return;
+      perk.status = 'fulfilled';
+      saveState();
+      render();
+    }
+
+    function refundXpPerk(perkId) {
+      triggerHaptic();
+      const idx = state.redeemedPerks.findIndex(p => p.id === perkId);
+      if (idx === -1) return;
+      const perk = state.redeemedPerks[idx];
+      if (state.profiles[perk.userKey]) {
+        state.profiles[perk.userKey].xp = (state.profiles[perk.userKey].xp || 0) + perk.cost;
+      }
+      state.redeemedPerks.splice(idx, 1);
       saveState();
       render();
     }
@@ -1180,7 +1499,7 @@
       if (!b || !b.photos || b.photos.length === 0) return;
       b.claimed = true;
       b.user = state.activeUser;
-      state.xp += 200;
+      awardXp(state.activeUser, 200);
       saveState();
       render();
     }
@@ -1570,7 +1889,7 @@ Daily HQ: Time for your next transition! Check off your tasks to earn your daily
         clearInterval(clockInterval);
         clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
         clockBtn.textContent = 'Live Clock';
-        document.getElementById('liveClock').textContent = '17:34';
+        document.getElementById('liveClock').textContent = '17:52';
       }
     }
 
