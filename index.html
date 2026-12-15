@@ -1022,22 +1022,32 @@
     },
     routineTasks: [
       {
-        id: 'rt_wake',
+        id: 'rt_wake_connie',
         icon: '⏰',
         period: 'morning',
-        title: 'Up on time & dressed',
-        desc: 'Ready for the morning without needing multiple reminders',
-        steps: ['Get out of bed on alarm', 'Get dressed in school uniform', 'Come downstairs ready for breakfast'],
+        title: 'Up at 7:00 AM & dressed',
+        desc: 'Out of bed on alarm without needing multiple reminders',
+        steps: ['Get out of bed at 7:00 AM on first alarm', 'Get dressed in school uniform', 'Come downstairs ready for breakfast'],
         schoolOnly: true,
-        kid: 'all'
+        kid: 'connie'
+      },
+      {
+        id: 'rt_wake_kayden',
+        icon: '⏰',
+        period: 'morning',
+        title: 'Up at 7:30 AM & dressed',
+        desc: 'Out of bed on alarm without needing multiple reminders',
+        steps: ['Get out of bed at 7:30 AM on first alarm', 'Get dressed in school uniform', 'Come downstairs ready for breakfast'],
+        schoolOnly: true,
+        kid: 'kayden'
       },
       {
         id: 'rt_bag',
         icon: '🎒',
         period: 'morning',
         title: 'School bag & essentials packed',
-        desc: 'Bag, charger/books & shoes ready before leaving',
-        steps: ['Check timetable books/PE kit are inside', 'Pack phone/keys/bus pass if needed', 'Put shoes & coat by the door'],
+        desc: 'Bag, books/PE kit & shoes ready before leaving',
+        steps: ['Check timetable books/PE kit are inside', 'Pack phone/keys/bus pass if needed', 'Put shoes & coat by the front door'],
         schoolOnly: true,
         kid: 'all'
       },
@@ -1060,6 +1070,16 @@
         steps: ['Shoes & coat on by 8:40 AM', 'Say goodbye & leave by 8:45 AM sharp'],
         schoolOnly: true,
         kid: 'kayden'
+      },
+      {
+        id: 'rt_uniform_hang',
+        icon: '🧥',
+        period: 'after_school',
+        title: 'Uniform, coat & bag hung on bedroom door',
+        desc: 'Straight upstairs when home — nothing dumped in the kitchen',
+        steps: ['Take shoes off neatly at the door (not left in walkways)', 'Go straight upstairs to bedroom — do not dump bag or coat in the kitchen', 'Take school uniform off and hang uniform, coat & school bag on the back of your bedroom door', 'Put worn socks/underwear straight in the laundry basket'],
+        schoolOnly: true,
+        kid: 'all'
       },
       {
         id: 'rt_clothes',
@@ -1300,7 +1320,31 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
       const parsed = JSON.parse(raw);
-      return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      // Migrate old generic 'rt_wake' to personalized wake-up times and ensure 'rt_uniform_hang' exists
+      if (Array.isArray(merged.routineTasks)) {
+        const hadGenericWake = merged.routineTasks.some(t => t.id === 'rt_wake');
+        if (hadGenericWake) {
+          merged.routineTasks = merged.routineTasks.filter(t => t.id !== 'rt_wake');
+          merged.routineTasks.unshift(
+            DEFAULT_STATE.routineTasks.find(t => t.id === 'rt_wake_kayden'),
+            DEFAULT_STATE.routineTasks.find(t => t.id === 'rt_wake_connie')
+          );
+        }
+        if (!merged.routineTasks.some(t => t.id === 'rt_uniform_hang')) {
+          const hangTask = DEFAULT_STATE.routineTasks.find(t => t.id === 'rt_uniform_hang');
+          const clothesIdx = merged.routineTasks.findIndex(t => t.id === 'rt_clothes');
+          if (clothesIdx >= 0) merged.routineTasks.splice(clothesIdx, 0, hangTask);
+          else merged.routineTasks.push(hangTask);
+        }
+        // Backfill missing period fields on any saved routine tasks
+        const periodMap = {};
+        DEFAULT_STATE.routineTasks.forEach(t => { periodMap[t.id] = t.period; });
+        merged.routineTasks.forEach(t => {
+          if (!t.period) t.period = periodMap[t.id] || 'after_school';
+        });
+      }
+      return merged;
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
