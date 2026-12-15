@@ -69,7 +69,7 @@
     <!-- Live Time & Active Child's XP Pill -->
     <div class="flex items-center space-x-2">
       <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
-        19:47
+        19:55
       </div>
       <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-purple-400/40 text-xs font-bold text-purple-300 glow-purple animate-pop">
         <span>⚡</span>
@@ -228,7 +228,7 @@
         <div class="text-4xl">🏰</div>
         <div>
           <p class="font-heading text-xl font-bold text-amber-300" id="rankName">Household Apprentice</p>
-          <p class="text-xs text-purple-300 font-medium" id="rankSubtitle">Spendable balance: 0 XP • Next Tier: 1,000 XP</p>
+          <p class="text-xs text-purple-300 font-medium" id="rankSubtitle">Spendable balance: 0 XP • Next Tier: 500 XP</p>
         </div>
       </div>
 
@@ -236,7 +236,7 @@
       <div class="mb-6">
         <div class="flex justify-between text-xs mb-1.5">
           <span class="text-slate-400">Progress to Next Title</span>
-          <span class="text-white font-mono" id="xpCounterText">0 / 1000 XP</span>
+          <span class="text-white font-mono" id="xpCounterText">0 / 500 XP</span>
         </div>
         <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
           <div id="xpBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
@@ -447,11 +447,11 @@
     /* =================================================================
        DATA STRUCTURE & STATE ENGINE
        ================================================================= */
-    const STORAGE_KEY = 'daily_hq_state_v10';
+    const STORAGE_KEY = 'daily_hq_state_v11';
     const DAILY_MAX_ALLOWANCE = 10.00 / 7; // £1.42857... per day across 7 days
     const TEAM_GARDEN_TASK_ID = 'teamGardenScoop';
-    const ROUTINE_TASK_XP = 25;
-    const TEAM_GARDEN_XP = 40;
+    const ROUTINE_TASK_XP = 5;
+    const TEAM_GARDEN_XP = 15;
 
     const TEAM_GARDEN_TASK_TEMPLATE = {
       id: TEAM_GARDEN_TASK_ID,
@@ -461,7 +461,7 @@
       label: 'Team Garden Patrol: Clear dog poo with Argos scooper',
       time: '16:30',
       done: false,
-      why: 'Now that we’ve done the big clean-slate clear-up together, doing a quick team sweep with the £10 Argos scooper keeps the garden safe and clean for Cally’s two dogs—and when either of you ticks it off, you both get the credit and +40 XP each.',
+      why: 'Now that we’ve done the big clean-slate clear-up together, doing a quick team sweep with the £10 Argos scooper keeps the garden safe and clean for Cally’s two dogs—and when either of you ticks it off, you both get the credit and +15 XP each.',
       skill: 'Teamwork, shared responsibility & keeping outdoor spaces hygienic.'
     };
 
@@ -613,8 +613,8 @@
           {
             id: 'shopRun2Pound',
             title: '£2 Shop Run (Sweets, Crisps & Stuff)',
-            desc: 'Trade XP for a £2 shop trip to pick sweets, crisps, or treats.',
-            cost: 300,
+            desc: 'Trade XP for a £2 shop trip (~4 full routine days, or 2 days + 1 Bonus Job).',
+            cost: 250,
             icon: '🛍️',
             forUser: 'kayden'
           },
@@ -622,7 +622,7 @@
             id: 'lateWeekendPass',
             title: 'Weekend +45m Wind-Down Pass',
             desc: 'Push the 10:00 PM PS5 / phone cutoff to 10:45 PM on a Friday or Saturday.',
-            cost: 400,
+            cost: 300,
             icon: '🌙',
             forUser: 'both'
           },
@@ -630,15 +630,15 @@
             id: 'skipNonHygiene',
             title: 'Skip One Non-Hygiene Task Pass',
             desc: 'Skip one non-hygiene routine task once and still keep that day’s £1.43 share.',
-            cost: 500,
+            cost: 350,
             icon: '🎟️',
             forUser: 'both'
           },
           {
             id: 'robloxCard',
             title: 'Roblox Gift Card Treat',
-            desc: 'Save up XP for a Roblox card top-up when approved by a parent.',
-            cost: 600,
+            desc: 'Save up XP across routines and Bonus Jobs for a Roblox card top-up.',
+            cost: 450,
             icon: '🎮',
             forUser: 'connie'
           },
@@ -646,7 +646,7 @@
             id: 'weekendOuting',
             title: 'Football / Outing Treat',
             desc: 'Trade saved XP for a special treat toward football or a weekend outing.',
-            cost: 850,
+            cost: 600,
             icon: '⚽',
             forUser: 'both'
           }
@@ -785,12 +785,12 @@
       document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
 
       let rankText = "Household Apprentice";
-      if (lifetime >= 1000) rankText = "Trusted Steward";
-      if (lifetime >= 2500) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
+      if (lifetime >= 500) rankText = "Trusted Steward";
+      if (lifetime >= 1200) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
       document.getElementById('rankName').textContent = rankText;
-      document.getElementById('rankSubtitle').textContent = `Spendable balance: ${currentXp} XP • Next Tier: 1,000 XP`;
-      document.getElementById('xpCounterText').textContent = `${lifetime} / 1000 XP`;
-      const xpPercent = Math.min((lifetime / 1000) * 100, 100);
+      document.getElementById('rankSubtitle').textContent = `Spendable balance: ${currentXp} XP • Next Tier: 500 XP`;
+      document.getElementById('xpCounterText').textContent = `${lifetime} / 500 XP`;
+      const xpPercent = Math.min((lifetime / 500) * 100, 100);
       document.getElementById('xpBar').style.width = `${xpPercent}%`;
 
       const grid = document.getElementById('trophiesGrid');
@@ -969,7 +969,7 @@
       const sc = state.profiles[userKey].spotCheck;
       if (!sc || !sc.photos || sc.photos.length === 0) return;
       sc.submitted = true;
-      awardXp(userKey, 50);
+      awardXp(userKey, 15);
       saveState();
       render();
     }
@@ -1178,7 +1178,7 @@
     function openXpShopWhyModal() {
       triggerHaptic();
       document.getElementById('whyModalTitle').textContent = 'How the Reward Shop & XP Work';
-      document.getElementById('whyModalBody').textContent = 'Your daily routine builds your £10.00 weekly base pot AND earns +25 XP per task (+40 XP each for Team Garden Patrol). Completing Bonus Jobs gives big +120 to +150 XP boosts once approved—so you can trade XP here for a £2 shop run, a Roblox card, or weekend privileges.';
+      document.getElementById('whyModalBody').textContent = 'Daily routine tasks give +5 XP each (+15 XP each for Team Garden Patrol—65 XP on a full day), while Bonus Jobs award big +120 to +150 XP boosts once approved. That means rewards take steady effort across days or extra Bonus Jobs.';
       document.getElementById('whyModalSkill').textContent = 'Goal-setting, saving points toward a reward & trading effort for privileges.';
       document.getElementById('whyModal').classList.remove('hidden');
     }
@@ -1274,7 +1274,7 @@
               <div>
                 <h3 class="font-heading font-bold text-sm text-white">${r.title}</h3>
                 <p class="text-xs text-slate-400 mt-0.5">${r.desc}</p>
-                ${!canAfford ? `<p class="text-[10px] text-purple-300/80 font-mono mt-1">Need ${needed} more XP (1 Bonus Job = +120 to +150 XP)</p>` : `<p class="text-[10px] text-emerald-400 font-mono mt-1">Ready to claim!</p>`}
+                ${!canAfford ? `<p class="text-[10px] text-purple-300/80 font-mono mt-1">Need ${needed} more XP (Bonus Jobs = +120 to +150 XP)</p>` : `<p class="text-[10px] text-emerald-400 font-mono mt-1">Ready to claim!</p>`}
               </div>
             </div>
             <button onclick="redeemXpReward('${r.id}')" ${canAfford ? '' : 'disabled'}
@@ -1912,7 +1912,7 @@ Daily HQ: Time for your next transition! Check off your tasks to earn your daily
         clearInterval(clockInterval);
         clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
         clockBtn.textContent = 'Live Clock';
-        document.getElementById('liveClock').textContent = '19:47';
+        document.getElementById('liveClock').textContent = '19:55';
       }
     }
 
