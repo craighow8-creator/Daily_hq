@@ -24,7 +24,7 @@
     --purple: #a855f7;
     --purple-soft: rgba(168, 85, 247, 0.16);
     --radius: 16px;
-    --radius-sm: 11px;
+    --radius-sm: 12px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -58,11 +58,11 @@
     gap: 9px;
   }
   .brand-badge {
-    width: 36px; height: 36px;
+    width: 38px; height: 38px;
     border-radius: 11px;
     background: linear-gradient(135deg, #38bdf8, #6366f1);
     display: grid; place-items: center;
-    font-weight: 800; font-size: 16px; color: #fff;
+    font-weight: 800; font-size: 18px; color: #fff;
     box-shadow: 0 4px 14px rgba(56,189,248,0.28);
   }
   .brand h1 {
@@ -70,6 +70,29 @@
   }
   .brand .sub {
     font-size: 11.5px; color: var(--muted);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .help-glyph {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: var(--accent-soft);
+    color: #7dd3fc;
+    font-weight: 800;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .help-glyph.active {
+    background: #0284c7;
+    color: #fff;
   }
 
   .profile-pills {
@@ -108,6 +131,37 @@
     width: 8px; height: 8px; border-radius: 50%;
     background: var(--red);
     display: inline-block;
+  }
+
+  /* Quick Guide Panel */
+  .guide-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.14));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 12px;
+  }
+  .guide-title {
+    font-weight: 800; font-size: 13.5px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .guide-grid {
+    display: grid;
+    gap: 7px;
+  }
+  .guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+  .guide-ico {
+    font-size: 16px;
+    line-height: 1.2;
+    flex-shrink: 0;
   }
 
   /* Banner Alerts */
@@ -151,8 +205,9 @@
     padding: 12px;
   }
   .stat-label {
-    font-size: 11.5px; color: var(--muted); font-weight: 600;
+    font-size: 11px; color: var(--muted); font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 4px;
   }
   .stat-val {
     font-size: 22px; font-weight: 800; margin: 2px 0;
@@ -173,6 +228,33 @@
     background: linear-gradient(90deg, #38bdf8, #22c55e);
     border-radius: 999px;
     transition: width 0.25s ease;
+  }
+
+  /* 7-Day Sat->Fri Pill Strip */
+  .day-pills {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    margin-top: 8px;
+  }
+  .day-pill {
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 3px 1px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid transparent;
+  }
+  .day-pill.earned {
+    background: var(--green-soft);
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.35);
+  }
+  .day-pill.today {
+    border-color: var(--accent);
+    color: #fff;
   }
 
   /* Section & Cards */
@@ -210,49 +292,100 @@
     margin-bottom: 9px;
   }
 
-  /* Routine Items */
-  .task-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding: 11px 12px;
+  /* Routine Items with Icon Badge & Info Glyph */
+  .task-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     margin-bottom: 8px;
-    cursor: pointer;
+    overflow: hidden;
     transition: 0.15s ease;
   }
-  .task-row.done {
-    opacity: 0.72;
+  .task-card.done {
     border-color: rgba(34, 197, 94, 0.35);
     background: rgba(34, 197, 94, 0.07);
   }
+  .task-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 11px;
+    cursor: pointer;
+  }
+  .task-card.done .task-row { opacity: 0.78; }
   .check-circle {
-    width: 22px; height: 22px;
-    border-radius: 7px;
+    width: 24px; height: 24px;
+    border-radius: 8px;
     border: 2px solid var(--muted);
     display: grid; place-items: center;
     flex-shrink: 0;
-    margin-top: 1px;
-    font-size: 13px; font-weight: 900;
+    font-size: 14px; font-weight: 900;
     color: #fff;
   }
-  .task-row.done .check-circle {
+  .task-card.done .check-circle {
     background: var(--green);
     border-color: var(--green);
+  }
+  .glyph-box {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
   }
   .task-body { flex: 1; min-width: 0; }
   .task-title {
     font-weight: 700; font-size: 14px;
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
   }
-  .task-row.done .task-title {
+  .task-card.done .task-title-text {
     text-decoration: line-through;
     color: var(--muted);
   }
   .task-desc {
     font-size: 12px; color: var(--muted); margin-top: 2px;
+  }
+  .info-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #7dd3fc;
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .info-btn.open {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .info-drawer {
+    background: rgba(15, 23, 42, 0.65);
+    border-top: 1px solid var(--border);
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+  }
+  .info-drawer-head {
+    font-weight: 800;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+  }
+  .step-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .step-list li {
+    margin-bottom: 2px;
   }
 
   /* Bonus Jobs */
@@ -260,21 +393,31 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 13px;
     margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .job-main {
+    padding: 12px 13px;
   }
   .job-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
+    gap: 9px;
+  }
+  .job-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
   }
   .job-title {
     font-weight: 800; font-size: 14.5px;
   }
   .job-xp {
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #4ade80;
     background: var(--green-soft);
     padding: 4px 9px;
@@ -284,7 +427,7 @@
   .job-rule {
     font-size: 12.5px;
     color: #cbd5e1;
-    margin: 5px 0 8px;
+    margin: 6px 0 9px;
   }
   .job-meta {
     display: flex;
@@ -292,6 +435,11 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+  }
+  .job-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
   }
 
   /* Buttons */
@@ -333,6 +481,7 @@
     padding: 14px 12px;
     text-align: center;
   }
+  .shop-icon { font-size: 24px; margin-bottom: 2px; }
   .shop-cash {
     font-size: 26px; font-weight: 900; color: #4ade80;
   }
@@ -553,7 +702,7 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'daily_hq_v3_state';
+  const STORAGE_KEY = 'daily_hq_v4_state';
 
   function getTodayStr(offsetDays = 0) {
     const d = new Date();
@@ -565,7 +714,6 @@
   function getPayCycleKey(dateObj = new Date()) {
     const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
     const day = d.getDay(); // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
-    // Days until upcoming Friday (0 if Friday, 6 if Saturday, 5 if Sunday, etc.)
     const daysToFriday = (5 - day + 7) % 7;
     const friday = new Date(d);
     friday.setDate(d.getDate() + daysToFriday);
@@ -596,7 +744,7 @@
         id: 'kayden',
         name: 'Kayden',
         xp: 0,
-        paidCycles: {} // cycleKey -> true
+        paidCycles: {}
       },
       connie: {
         id: 'connie',
@@ -605,51 +753,249 @@
         paidCycles: {}
       }
     },
-    // Routine tasks: shared baseline + optional child-specific
     routineTasks: [
-      { id: 'rt_wake', title: 'Up on time & dressed', desc: 'Ready for the morning without needing multiple reminders', schoolOnly: true, kid: 'all' },
-      { id: 'rt_bag', title: 'School bag & essentials packed', desc: 'Bag, charger/books & shoes ready before leaving', schoolOnly: true, kid: 'all' },
-      { id: 'rt_leave_connie', title: 'Out the door by 8:20 AM', desc: 'On time for school departure', schoolOnly: true, kid: 'connie' },
-      { id: 'rt_leave_kayden', title: 'Out the door by 8:45 AM', desc: 'On time for school departure', schoolOnly: true, kid: 'kayden' },
-      { id: 'rt_clothes', title: 'Dirty clothes in laundry basket', desc: 'No clothes left on bedroom floor, bed, or chair', schoolOnly: false, kid: 'all' },
-      { id: 'rt_rubbish', title: 'Room rubbish & dishes cleared', desc: 'Cups, plates & wrappers brought down to the kitchen', schoolOnly: false, kid: 'all' },
-      { id: 'rt_kitchen', title: 'Kitchen tidy after eating', desc: 'Wipe spills, rinse/stack dishes & put food wrappers in bin', schoolOnly: false, kid: 'all' },
-      { id: 'rt_hygiene', title: 'Basic daily hygiene', desc: 'Teeth brushed morning & night, wash/shower & deodorant', schoolOnly: false, kid: 'all' },
-      { id: 'rt_garden', title: 'Team Garden Patrol (Dog Poo Scooper)', desc: 'Shared job: once done by either Kayden or Connie, it ticks off for both', schoolOnly: false, kid: 'all', sharedTeam: true },
-      { id: 'rt_winddown', title: '10:00 PM wind-down & 10:30 PM lights-out', desc: 'Devices/PS5 off on time for a proper night sleep', schoolOnly: true, kid: 'all' }
+      {
+        id: 'rt_wake',
+        icon: '⏰',
+        title: 'Up on time & dressed',
+        desc: 'Ready for the morning without needing multiple reminders',
+        steps: ['Get out of bed on alarm', 'Get dressed in school uniform', 'Come downstairs ready for breakfast'],
+        schoolOnly: true,
+        kid: 'all'
+      },
+      {
+        id: 'rt_bag',
+        icon: '🎒',
+        title: 'School bag & essentials packed',
+        desc: 'Bag, charger/books & shoes ready before leaving',
+        steps: ['Check timetable books/PE kit are inside', 'Pack phone/keys/bus pass if needed', 'Put shoes & coat by the door'],
+        schoolOnly: true,
+        kid: 'all'
+      },
+      {
+        id: 'rt_leave_connie',
+        icon: '🚪',
+        title: 'Out the door by 8:20 AM',
+        desc: 'On time for school departure',
+        steps: ['Shoes & coat on by 8:15 AM', 'Say goodbye & leave by 8:20 AM sharp'],
+        schoolOnly: true,
+        kid: 'connie'
+      },
+      {
+        id: 'rt_leave_kayden',
+        icon: '🚪',
+        title: 'Out the door by 8:45 AM',
+        desc: 'On time for school departure',
+        steps: ['Shoes & coat on by 8:40 AM', 'Say goodbye & leave by 8:45 AM sharp'],
+        schoolOnly: true,
+        kid: 'kayden'
+      },
+      {
+        id: 'rt_clothes',
+        icon: '🧺',
+        title: 'Dirty clothes in laundry basket',
+        desc: 'No clothes left on bedroom floor, bed, or chair',
+        steps: ['Pick up all worn clothes off floor & chair', 'Turn socks/tops right-side out', 'Put straight into the laundry basket'],
+        schoolOnly: false,
+        kid: 'all'
+      },
+      {
+        id: 'rt_rubbish',
+        icon: '🗑️',
+        title: 'Room rubbish & dishes cleared',
+        desc: 'Cups, plates & wrappers brought down to the kitchen',
+        steps: ['Bring all cups, glasses & plates to the kitchen sink', 'Put sweet/snack wrappers & empty bottles in the bin'],
+        schoolOnly: false,
+        kid: 'all'
+      },
+      {
+        id: 'rt_kitchen',
+        icon: '🍽️',
+        title: 'Kitchen tidy after eating',
+        desc: 'Wipe spills, rinse/stack dishes & put food wrappers in bin',
+        steps: ['Scrape leftovers into the bin', 'Rinse plates/cutlery & place neatly by/in sink', 'Wipe crumbs or spills off the worktop'],
+        schoolOnly: false,
+        kid: 'all'
+      },
+      {
+        id: 'rt_hygiene',
+        icon: '🪥',
+        title: 'Basic daily hygiene',
+        desc: 'Teeth brushed morning & night, wash/shower & deodorant',
+        steps: ['Brush teeth for 2 minutes (morning & bedtime)', 'Wash face / shower', 'Put on fresh deodorant'],
+        schoolOnly: false,
+        kid: 'all'
+      },
+      {
+        id: 'rt_garden',
+        icon: '🐕',
+        title: 'Team Garden Patrol (Dog Poo Scooper)',
+        desc: 'Shared job: once done by either Kayden or Connie, it ticks off for both',
+        steps: ['Walk across grass & patio with the pooper scooper', 'Pick up all dog mess & bag/dispose in outdoor bin', 'Put scooper back neatly'],
+        schoolOnly: false,
+        kid: 'all',
+        sharedTeam: true
+      },
+      {
+        id: 'rt_winddown',
+        icon: '🌙',
+        title: '10:00 PM wind-down & 10:30 PM lights-out',
+        desc: 'Devices/PS5 off on time for a proper night sleep',
+        steps: ['Finish games/chats by 10:00 PM', 'Plug phone/devices in to charge', 'Main light off by 10:30 PM'],
+        schoolOnly: true,
+        kid: 'all'
+      }
     ],
-    // dailyProgress[dateStr][kidId] = { completedIds: [], excused: false }
     dailyProgress: {},
     bonusJobs: [
-      { id: 'bj_hoover_down', title: 'Downstairs Hard-Floor Hoover', rule: 'Quick sweep of all downstairs hard floors for dog hair & grit; leave bin empty', xp: 40, capType: 'daily', capMax: 1, active: true },
-      { id: 'bj_hoover_up', title: 'Upstairs Hard-Floor Hoover (incl. Bedrooms)', rule: 'Upstairs landing and bedrooms hoovered; leave bin empty', xp: 40, capType: 'daily', capMax: 1, active: true },
-      { id: 'bj_bin_black', title: 'Black Bin Run', rule: 'Full bag tied, taken to wheelie bin & fresh black liner fitted', xp: 50, capType: 'unlimited', capMax: 0, active: true },
-      { id: 'bj_bin_recycle', title: 'Recycling Bin Run', rule: 'Full recycling emptied properly into outdoor recycling bin/box', xp: 50, capType: 'unlimited', capMax: 0, active: true },
-      { id: 'bj_mop_down', title: 'Downstairs Mop (Clean Water & Bleach)', rule: 'Fresh mop water with bleach; all downstairs hard floors mopped properly', xp: 50, capType: 'weekly', capMax: 3, active: true },
-      { id: 'bj_wash_light', title: 'Light Wash', rule: 'Full load of lights sorted, loaded on right cycle & started', xp: 75, capType: 'weekly', capMax: 2, active: true },
-      { id: 'bj_wash_dark', title: 'Dark Wash', rule: 'Full load of darks sorted, loaded on right cycle & started', xp: 75, capType: 'weekly', capMax: 2, active: true },
-      { id: 'bj_toilet', title: 'Toilet Room Clean', rule: 'Toilet bowl scrubbed, seat/lid/flush/base wiped & floor mopped', xp: 125, capType: 'weekly', capMax: 1, active: true },
-      { id: 'bj_stairs', title: 'Stairs & Landing Hoover', rule: 'Attachments used properly on treads, risers & edges; empty bin', xp: 125, capType: 'weekly', capMax: 2, active: true },
-      { id: 'bj_mop_up', title: 'Upstairs Mop (incl. Bedrooms)', rule: 'Upstairs landing and bedrooms mopped cleanly', xp: 150, capType: 'weekly', capMax: 1, active: true },
-      { id: 'bj_tumble', title: 'Tumble Dry, Fold & Put Away', rule: 'Lint filter cleared, dried completely, folded neatly & put away', xp: 175, capType: 'weekly', capMax: 3, active: true },
-      { id: 'bj_bath', title: 'Bathroom Deep Clean', rule: 'Bath/shower, sink, taps, mirrors/surfaces & floor mopped', xp: 250, capType: 'weekly', capMax: 1, active: true }
+      {
+        id: 'bj_hoover_down',
+        icon: '🧹',
+        title: 'Downstairs Hard-Floor Hoover',
+        rule: 'Quick sweep of all downstairs hard floors for dog hair & grit; leave bin empty',
+        steps: ['Move small floor items/dog toys aside', 'Hoover hallway, kitchen & downstairs hard floors thoroughly', 'Empty the hoover dust bin when finished'],
+        xp: 40,
+        capType: 'daily',
+        capMax: 1,
+        active: true
+      },
+      {
+        id: 'bj_hoover_up',
+        icon: '🧹',
+        title: 'Upstairs Hard-Floor Hoover (incl. Bedrooms)',
+        rule: 'Upstairs landing and bedrooms hoovered; leave bin empty',
+        steps: ['Hoover upstairs landing completely', 'Hoover bedrooms (around beds & desks)', 'Empty the hoover dust bin when finished'],
+        xp: 40,
+        capType: 'daily',
+        capMax: 1,
+        active: true
+      },
+      {
+        id: 'bj_bin_black',
+        icon: '🗑️',
+        title: 'Black Bin Run',
+        rule: 'Full bag tied, taken to wheelie bin & fresh black liner fitted',
+        steps: ['Tie the full black bag securely so nothing spills', 'Carry out to the outdoor black wheelie bin & close lid', 'Fit a brand-new black bin liner inside the kitchen bin'],
+        xp: 50,
+        capType: 'unlimited',
+        capMax: 0,
+        active: true
+      },
+      {
+        id: 'bj_bin_recycle',
+        icon: '♻️',
+        title: 'Recycling Bin Run',
+        rule: 'Full recycling emptied properly into outdoor recycling bin/box',
+        steps: ['Flatten cardboard boxes so they fit easily', 'Empty cans, plastics & paper into outdoor recycling', 'Return indoor recycling caddy to its spot'],
+        xp: 50,
+        capType: 'unlimited',
+        capMax: 0,
+        active: true
+      },
+      {
+        id: 'bj_mop_down',
+        icon: '🪣',
+        title: 'Downstairs Mop (Clean Water & Bleach)',
+        rule: 'Fresh mop water with bleach; all downstairs hard floors mopped properly',
+        steps: ['Fill mop bucket with clean hot water + splash of bleach', 'Wring mop well so floor isn’t flooded', 'Mop all downstairs hard floors including corners & edges', 'Empty dirty bucket water & rinse mop head'],
+        xp: 50,
+        capType: 'weekly',
+        capMax: 3,
+        active: true
+      },
+      {
+        id: 'bj_wash_light',
+        icon: '👕',
+        title: 'Light Wash',
+        rule: 'Full load of lights sorted, loaded on right cycle & started',
+        steps: ['Check pockets are completely empty (tissues, coins, pens)', 'Load whites/lights only (full load, don’t overload)', 'Add detergent/pod, select normal wash cycle & press Start'],
+        xp: 75,
+        capType: 'weekly',
+        capMax: 2,
+        active: true
+      },
+      {
+        id: 'bj_wash_dark',
+        icon: '👖',
+        title: 'Dark Wash',
+        rule: 'Full load of darks sorted, loaded on right cycle & started',
+        steps: ['Check pockets are completely empty', 'Load darks/colours only (full load)', 'Add detergent/pod, select dark/mixed cycle & press Start'],
+        xp: 75,
+        capType: 'weekly',
+        capMax: 2,
+        active: true
+      },
+      {
+        id: 'bj_toilet',
+        icon: '🚽',
+        title: 'Toilet Room Clean',
+        rule: 'Toilet bowl scrubbed, seat/lid/flush/base wiped & floor mopped',
+        steps: ['Squirt toilet cleaner under rim & scrub bowl with brush', 'Wipe top & underside of seat, lid, flush button & outside base', 'Mop the toilet room floor cleanly'],
+        xp: 125,
+        capType: 'weekly',
+        capMax: 1,
+        active: true
+      },
+      {
+        id: 'bj_stairs',
+        icon: '🪜',
+        title: 'Stairs & Landing Hoover',
+        rule: 'Attachments used properly on treads, risers & edges; empty bin',
+        steps: ['Use stair/crevice attachment along carpet edges & corners', 'Hoover every step tread and riser from top to bottom', 'Empty the hoover dust bin when finished'],
+        xp: 125,
+        capType: 'weekly',
+        capMax: 2,
+        active: true
+      },
+      {
+        id: 'bj_mop_up',
+        icon: '🧽',
+        title: 'Upstairs Mop (incl. Bedrooms)',
+        rule: 'Upstairs landing and bedrooms mopped cleanly',
+        steps: ['Use clean warm water + floor cleaner', 'Mop upstairs landing and bedroom hard floors', 'Empty bucket & rinse mop head'],
+        xp: 150,
+        capType: 'weekly',
+        capMax: 1,
+        active: true
+      },
+      {
+        id: 'bj_tumble',
+        icon: '🧺',
+        title: 'Tumble Dry, Fold & Put Away',
+        rule: 'Lint filter cleared, dried completely, folded neatly & put away',
+        steps: ['Clean fluff out of the tumble dryer lint filter FIRST', 'Dry clothes completely on the right setting', 'Fold every item neatly (no dumping in a heap)', 'Put clothes away into drawers/wardrobes'],
+        xp: 175,
+        capType: 'weekly',
+        capMax: 3,
+        active: true
+      },
+      {
+        id: 'bj_bath',
+        icon: '🛁',
+        title: 'Bathroom Deep Clean',
+        rule: 'Bath/shower, sink, taps, mirrors/surfaces & floor mopped',
+        steps: ['Spray & scrub bath/shower tray and rinse clean', 'Clean sink basin, plug hole & polish taps', 'Wipe mirror & windowsill/surfaces', 'Mop bathroom floor & hang bath mat neatly'],
+        xp: 250,
+        capType: 'weekly',
+        capMax: 1,
+        active: true
+      }
     ],
-    // Claims: { id, jobId, jobTitle, xp, kidId, status: 'pending'|'approved'|'rejected', reason, createdAt, dateStr, cycleKey }
     claims: [],
-    // Cash redemptions: { id, kidId, cashAmount, xpCost, status: 'pending'|'paid', createdAt, paidAt }
     cashouts: [],
-    // Activity feed
     history: []
   };
 
   let state = loadState();
   let ui = {
-    profile: 'kayden',       // 'kayden' | 'connie'
-    kidTab: 'routine',       // 'routine' | 'jobs' | 'shop'
+    profile: 'kayden',
+    kidTab: 'routine',
+    showHelpGuide: false,
+    openInfoIds: {},         // taskId or jobId -> true
     adminOpen: false,
-    adminRole: null,         // 'parent' | 'kelly'
-    adminTab: 'inbox',       // 'inbox' | 'routines' | 'jobs' | 'wallet'
-    pendingAdminRole: null,  // role awaiting PIN check
+    adminRole: null,
+    adminTab: 'inbox',
+    pendingAdminRole: null,
     pinInput: '',
     pinError: '',
     rejectModalClaimId: null,
@@ -723,7 +1069,6 @@
     return isSchoolDay(dateObj) ? Number(state.rates.schoolDay) : Number(state.rates.weekendDay);
   }
 
-  // Get all 7 dates in the Sat -> Fri cycle ending on cycleKey (which is a Friday YYYY-MM-DD)
   function getCycleDates(cycleKey) {
     const [y, m, d] = cycleKey.split('-').map(Number);
     const friday = new Date(y, m - 1, d);
@@ -741,18 +1086,25 @@
     let earned = 0;
     let maxPossible = 0;
     let daysCompleted = 0;
-    dates.forEach(dt => {
+    const dayBreakdown = dates.map(dt => {
       const rate = getDayRate(dt);
       maxPossible += rate;
-      if (isDayEarned(kidId, dt)) {
+      const done = isDayEarned(kidId, dt);
+      if (done) {
         earned += rate;
         daysCompleted++;
       }
+      return {
+        shortLabel: dt.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, 2),
+        dateStr: dt.toISOString().slice(0, 10),
+        done
+      };
     });
     return {
       earned,
       maxPossible,
       daysCompleted,
+      dayBreakdown,
       paid: Boolean(state.kids[kidId].paidCycles && state.kids[kidId].paidCycles[cycleKey])
     };
   }
@@ -764,30 +1116,30 @@
 
     if (job.capType === 'oneoff') {
       const pending = activeClaims.find(c => c.status === 'pending');
-      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: 1, max: 1 };
-      return { available: true, label: 'One-off job (1×)', used: 0, max: 1 };
+      if (pending) return { available: false, label: `⏳ Claimed by ${state.kids[pending.kidId].name}`, used: 1, max: 1 };
+      return { available: true, label: '✨ One-off job (1×)', used: 0, max: 1 };
     }
 
     if (job.capType === 'unlimited') {
       const pending = activeClaims.find(c => c.status === 'pending');
-      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: 0, max: 0 };
-      return { available: true, label: 'As needed (household)', used: 0, max: 0 };
+      if (pending) return { available: false, label: `⏳ Claimed by ${state.kids[pending.kidId].name}`, used: 0, max: 0 };
+      return { available: true, label: '🔄 As needed', used: 0, max: 0 };
     }
 
     if (job.capType === 'daily') {
       const todayClaims = activeClaims.filter(c => c.dateStr === todayStr);
       const pending = todayClaims.find(c => c.status === 'pending');
-      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: todayClaims.length, max: job.capMax };
-      if (todayClaims.length >= job.capMax) return { available: false, label: `Done today (${todayClaims.length}/${job.capMax} household)`, used: todayClaims.length, max: job.capMax };
-      return { available: true, label: `${todayClaims.length}/${job.capMax} today (household)`, used: todayClaims.length, max: job.capMax };
+      if (pending) return { available: false, label: `⏳ Claimed by ${state.kids[pending.kidId].name}`, used: todayClaims.length, max: job.capMax };
+      if (todayClaims.length >= job.capMax) return { available: false, label: `✅ Done today (${todayClaims.length}/${job.capMax})`, used: todayClaims.length, max: job.capMax };
+      return { available: true, label: `📅 ${todayClaims.length}/${job.capMax} today`, used: todayClaims.length, max: job.capMax };
     }
 
     if (job.capType === 'weekly') {
       const weekClaims = activeClaims.filter(c => c.cycleKey === cycleKey);
       const pending = weekClaims.find(c => c.status === 'pending');
-      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: weekClaims.length, max: job.capMax };
-      if (weekClaims.length >= job.capMax) return { available: false, label: `Cap reached (${weekClaims.length}/${job.capMax} this week)`, used: weekClaims.length, max: job.capMax };
-      return { available: true, label: `${weekClaims.length}/${job.capMax} this week (household)`, used: weekClaims.length, max: job.capMax };
+      if (pending) return { available: false, label: `⏳ Claimed by ${state.kids[pending.kidId].name}`, used: weekClaims.length, max: job.capMax };
+      if (weekClaims.length >= job.capMax) return { available: false, label: `✅ Cap full (${weekClaims.length}/${job.capMax} wk)`, used: weekClaims.length, max: job.capMax };
+      return { available: true, label: `📆 ${weekClaims.length}/${job.capMax} this week`, used: weekClaims.length, max: job.capMax };
     }
 
     return { available: true, label: 'Available', used: 0, max: 0 };
@@ -813,7 +1165,7 @@
 
     saveState();
     if (task.sharedTeam && shouldCheck) {
-      showToast('Team Garden Patrol ticked off for both Kayden & Connie!');
+      showToast('🐕 Team Garden Patrol ticked off for both Kayden & Connie!');
     }
     render();
   }
@@ -840,7 +1192,7 @@
       cycleKey: getPayCycleKey()
     });
     saveState();
-    showToast(`Claimed "${job.title}" — sent to Mum / Admin!`);
+    showToast(`⚡ Claimed "${job.title}" — sent to Mum / Admin!`);
     render();
   }
 
@@ -865,7 +1217,7 @@
       time: formatDateNice()
     });
     saveState();
-    showToast(`£${cashAmount.toFixed(2)} cashout requested! Ready for Friday cash payout.`);
+    showToast(`💷 £${cashAmount.toFixed(2)} cashout requested! Ready for Friday cash payout.`);
     render();
   }
 
@@ -876,7 +1228,6 @@
     const kid = state.kids[claim.kidId];
     kid.xp += Number(claim.xp);
 
-    // If one-off job, remove/deactivate automatically once approved
     const job = state.bonusJobs.find(j => j.id === claim.jobId);
     if (job && job.capType === 'oneoff') {
       job.active = false;
@@ -1030,45 +1381,70 @@
     const cycleInfo = getCycleEarnings(activeKid.id, cycleKey);
     const kidRejected = state.claims.filter(c => c.kidId === activeKid.id && c.status === 'rejected');
 
-    // Kid view HTML
     let html = `
       <div class="app-shell">
         <div class="topbar">
           <div class="brand">
-            <div class="brand-badge">HQ</div>
+            <div class="brand-badge">🏠</div>
             <div>
               <h1>Daily HQ</h1>
-              <div class="sub">${formatDateNice(now)} · ${school ? 'School Day (£1.50)' : 'Weekend (£1.25)'}</div>
+              <div class="sub">${formatDateNice(now)} · ${school ? '🎒 School Day (£1.50)' : '🌤️ Weekend (£1.25)'}</div>
             </div>
           </div>
-          <span class="badge blue">100 XP = £1.00</span>
+          <div class="header-right">
+            <span class="badge blue">100 XP = £1</span>
+            <button class="help-glyph ${ui.showHelpGuide ? 'active' : ''}" title="How Daily HQ Works" onclick="window._act('toggleHelpGuide')">ⓘ</button>
+          </div>
         </div>
 
         <div class="profile-pills">
           <button class="profile-pill ${ui.profile === 'kayden' ? 'active' : ''}" onclick="window._act('setProfile','kayden')">
-            Kayden
+            👦 Kayden
           </button>
           <button class="profile-pill ${ui.profile === 'connie' ? 'active' : ''}" onclick="window._act('setProfile','connie')">
-            Connie
+            👧 Connie
           </button>
           <button class="profile-pill admin-pill" onclick="window._act('openAdmin','kelly')">
-            Kelly (Mum) ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
+            👩 Kelly ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
           <button class="profile-pill admin-pill" onclick="window._act('openAdmin','parent')">
-            Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
+            ⚙️ Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
         </div>
+
+        ${ui.showHelpGuide ? `
+          <div class="guide-box">
+            <div class="guide-title">
+              <span>ℹ️ How Daily HQ Works</span>
+              <button class="btn btn-sm" onclick="window._act('toggleHelpGuide')">Hide</button>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <span class="guide-ico">✓</span>
+                <div><strong>1. Daily Routine = Friday Cash (£10/wk):</strong> Tick off every daily task to unlock <strong>£1.50</strong> on school days (Mon–Fri) and <strong>£1.25</strong> on weekends (Sat–Sun). Paid in cash every Friday!</div>
+              </div>
+              <div class="guide-item">
+                <span class="guide-ico">⚡</span>
+                <div><strong>2. Bonus Jobs = Extra Cash XP:</strong> Tap <strong>ⓘ</strong> on any job to see the exact steps. Once done properly, tap <strong>Claim Done</strong> for Mum/Admin to approve.</div>
+              </div>
+              <div class="guide-item">
+                <span class="guide-ico">💷</span>
+                <div><strong>3. Cash Shop (100 XP = £1.00):</strong> Save your XP to cash out <strong>£5, £10, £20, or £50</strong> in real money on Friday.</div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
 
         ${fridayPayday ? `
           <div class="banner payday">
             <div class="banner-head">
-              <span>Friday Cash Payday!</span>
+              <span>💷 Friday Cash Payday!</span>
               <span class="badge amber">Due Today</span>
             </div>
             <p>Weekly base routine cash (Sat–Fri) and any requested XP cashouts can be settled today. Sat & Sun roll into next Friday.</p>
             <div class="banner-actions">
-              <button class="btn btn-sm btn-green" onclick="window._act('quickShare')">Remind Kelly / Share</button>
-              <button class="btn btn-sm" onclick="window._act('waShare')">WhatsApp Reminder</button>
+              <button class="btn btn-sm btn-green" onclick="window._act('quickShare')">📲 Remind Kelly / Share</button>
+              <button class="btn btn-sm" onclick="window._act('waShare')">💬 WhatsApp Reminder</button>
             </div>
           </div>
         ` : ''}
@@ -1076,7 +1452,7 @@
         ${kidRejected.map(rc => `
           <div class="banner feedback">
             <div class="banner-head">
-              <span>Sent Back: ${rc.jobTitle}</span>
+              <span>↩ Sent Back: ${rc.jobTitle}</span>
               <button class="btn btn-sm" onclick="window._act('dismissRejected','${rc.id}')">OK</button>
             </div>
             <p><strong>Reason:</strong> ${rc.reason} — job is open again to redo properly.</p>
@@ -1085,16 +1461,23 @@
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-label">Friday Base Cash</div>
+            <div class="stat-label">💷 Friday Base Cash</div>
             <div class="stat-val" style="color:#38bdf8;">${formatGBP(cycleInfo.earned)}</div>
             <div class="stat-sub">of ${formatGBP(cycleInfo.maxPossible)} (${cycleInfo.daysCompleted}/7 days)</div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.round((cycleInfo.earned / (cycleInfo.maxPossible || 1)) * 100))}%"></div></div>
+            <div class="day-pills">
+              ${cycleInfo.dayBreakdown.map(d => `
+                <div class="day-pill ${d.done ? 'earned' : ''} ${d.dateStr === todayStr ? 'today' : ''}">
+                  ${d.shortLabel}${d.done ? '✓' : ''}
+                </div>
+              `).join('')}
+            </div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Bonus XP Wallet</div>
+            <div class="stat-label">⚡ Bonus XP Wallet</div>
             <div class="stat-val" style="color:#4ade80;">${activeKid.xp} XP</div>
             <div class="stat-sub">Cash value: <strong>${xpToGBP(activeKid.xp)}</strong></div>
             <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.round((activeKid.xp / 500) * 100))}%"></div></div>
+            <div class="stat-sub" style="margin-top:5px;">${activeKid.xp >= 500 ? '🎉 Ready for £5+ cashout!' : `${500 - activeKid.xp} XP to £5 cashout`}</div>
           </div>
         </div>
     `;
@@ -1102,27 +1485,41 @@
     if (ui.kidTab === 'routine') {
       html += `
         <div class="section-title">
-          <span>${activeKid.name}'s Daily Routine (${completedCount}/${todayTasks.length})</span>
-          <span class="badge ${pct === 100 ? 'green' : 'blue'}">${todayRec.excused ? 'Excused Day' : (pct === 100 ? 'Unlocked!' : `${pct}%`)}</span>
+          <span>📋 ${activeKid.name}'s Daily Routine (${completedCount}/${todayTasks.length})</span>
+          <span class="badge ${pct === 100 ? 'green' : 'blue'}">${todayRec.excused ? '🩺 Excused Day' : (pct === 100 ? '🎉 Unlocked!' : `${pct}%`)}</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-          Complete all daily tasks to unlock today's <strong>${formatGBP(getDayRate(now))}</strong> towards Friday cash pocket money (0 XP).
+          Tick each box as you finish it. Tap <strong>ⓘ</strong> on any task for step-by-step instructions.
         </div>
       `;
 
       todayTasks.forEach(task => {
         const isDone = todayRec.excused || todayRec.completedIds.includes(task.id);
+        const infoOpen = Boolean(ui.openInfoIds[task.id]);
+        const steps = task.steps && task.steps.length ? task.steps : [task.desc];
         html += `
-          <div class="task-row ${isDone ? 'done' : ''}" onclick="window._act('toggleTask','${task.id}')">
-            <div class="check-circle">${isDone ? '✓' : ''}</div>
-            <div class="task-body">
-              <div class="task-title">
-                <span>${task.title}</span>
-                ${task.sharedTeam ? `<span class="badge purple">Shared Team</span>` : ''}
-                ${task.schoolOnly ? `<span class="badge amber">Mon–Fri</span>` : ''}
+          <div class="task-card ${isDone ? 'done' : ''}">
+            <div class="task-row" onclick="window._act('toggleTask','${task.id}')">
+              <div class="check-circle">${isDone ? '✓' : ''}</div>
+              <div class="glyph-box">${task.icon || '✅'}</div>
+              <div class="task-body">
+                <div class="task-title">
+                  <span class="task-title-text">${task.title}</span>
+                  ${task.sharedTeam ? `<span class="badge purple">🤝 Team</span>` : ''}
+                  ${task.schoolOnly ? `<span class="badge amber">🎒 Mon–Fri</span>` : ''}
+                </div>
+                <div class="task-desc">${task.desc}</div>
               </div>
-              <div class="task-desc">${task.desc}</div>
+              <button class="info-btn ${infoOpen ? 'open' : ''}" title="Show steps" onclick="event.stopPropagation(); window._act('toggleInfo','${task.id}')">ⓘ</button>
             </div>
+            ${infoOpen ? `
+              <div class="info-drawer">
+                <div class="info-drawer-head">ℹ️ How to do this properly:</div>
+                <ol class="step-list">
+                  ${steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+              </div>
+            ` : ''}
           </div>
         `;
       });
@@ -1132,29 +1529,49 @@
       const activeJobs = state.bonusJobs.filter(j => j.active);
       html += `
         <div class="section-title">
-          <span>Bonus Jobs (Earn Cash XP)</span>
-          <span class="badge green">Household Caps</span>
+          <span>⚡ Bonus Jobs (Earn Cash XP)</span>
+          <span class="badge green">🏠 Household Caps</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-          Tap <strong>Claim Done</strong> once finished properly. Mum / Admin approves to add XP to your wallet.
+          Tap <strong>ⓘ</strong> to check what's needed before starting, then tap <strong>Claim Done</strong> once finished.
         </div>
       `;
 
       activeJobs.forEach(job => {
         const status = getJobCapStatus(job);
+        const infoOpen = Boolean(ui.openInfoIds[job.id]);
+        const steps = job.steps && job.steps.length ? job.steps : [job.rule];
         html += `
           <div class="job-card">
-            <div class="job-top">
-              <div class="job-title">${job.title}</div>
-              <div class="job-xp">+${job.xp} XP (${xpToGBP(job.xp)})</div>
+            <div class="job-main">
+              <div class="job-top">
+                <div class="job-title-wrap">
+                  <div class="glyph-box">${job.icon || '⚡'}</div>
+                  <div>
+                    <div class="job-title">${job.title}</div>
+                    <div class="job-rule">${job.rule}</div>
+                  </div>
+                </div>
+                <div class="job-xp">+${job.xp} XP<br><span style="font-size:10.5px;opacity:0.9;">(${xpToGBP(job.xp)})</span></div>
+              </div>
+              <div class="job-meta">
+                <span class="badge ${status.available ? 'blue' : 'amber'}">${status.label}</span>
+                <div class="job-actions">
+                  <button class="info-btn ${infoOpen ? 'open' : ''}" title="How to do this properly" onclick="window._act('toggleInfo','${job.id}')">ⓘ</button>
+                  <button class="btn btn-sm ${status.available ? 'btn-primary' : ''}" ${status.available ? '' : 'disabled'} onclick="window._act('claimJob','${job.id}')">
+                    ${status.available ? '✓ Claim Done' : 'Locked'}
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="job-rule">${job.rule}</div>
-            <div class="job-meta">
-              <span class="badge ${status.available ? 'blue' : 'amber'}">${status.label}</span>
-              <button class="btn btn-sm ${status.available ? 'btn-primary' : ''}" ${status.available ? '' : 'disabled'} onclick="window._act('claimJob','${job.id}')">
-                ${status.available ? 'Claim Done' : 'Locked'}
-              </button>
-            </div>
+            ${infoOpen ? `
+              <div class="info-drawer">
+                <div class="info-drawer-head">ℹ️ Checklist to get approved:</div>
+                <ol class="step-list">
+                  ${steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+              </div>
+            ` : ''}
           </div>
         `;
       });
@@ -1162,30 +1579,31 @@
 
     if (ui.kidTab === 'shop') {
       const tiers = [
-        { cash: 5, xp: 500 },
-        { cash: 10, xp: 1000 },
-        { cash: 20, xp: 2000 },
-        { cash: 50, xp: 5000 }
+        { cash: 5, xp: 500, icon: '💷' },
+        { cash: 10, xp: 1000, icon: '💵' },
+        { cash: 20, xp: 2000, icon: '💰' },
+        { cash: 50, xp: 5000, icon: '🏆' }
       ];
       const myPendingCashouts = state.cashouts.filter(c => c.kidId === activeKid.id && c.status === 'pending');
 
       html += `
         <div class="section-title">
-          <span>Pure Cash Reward Shop</span>
+          <span>💷 Pure Cash Reward Shop</span>
           <span class="badge green">Balance: ${xpToGBP(activeKid.xp)}</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-          Redeem your earned XP for real cash (100 XP = £1.00). Paid in cash on Friday.
+          Redeem your earned XP for real cash (<strong>100 XP = £1.00</strong>). Paid in cash on Friday.
         </div>
         <div class="shop-grid">
           ${tiers.map(t => {
             const canAfford = activeKid.xp >= t.xp;
             return `
               <div class="shop-card">
+                <div class="shop-icon">${t.icon}</div>
                 <div class="shop-cash">£${t.cash}</div>
                 <div class="shop-cost">${t.xp.toLocaleString()} XP</div>
                 <button class="btn btn-sm btn-block ${canAfford ? 'btn-green' : ''}" ${canAfford ? '' : 'disabled'} onclick="window._act('redeemCash',${t.cash},${t.xp})">
-                  ${canAfford ? 'Cash Out' : `Need ${t.xp - activeKid.xp} XP`}
+                  ${canAfford ? '💷 Cash Out' : `Need ${t.xp - activeKid.xp} XP`}
                 </button>
               </div>
             `;
@@ -1193,11 +1611,11 @@
         </div>
 
         ${myPendingCashouts.length > 0 ? `
-          <div class="section-title"><span>Waiting for Cash Payout</span></div>
+          <div class="section-title"><span>⏳ Waiting for Friday Cash Payout</span></div>
           ${myPendingCashouts.map(co => `
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
               <div>
-                <strong>£${co.cashAmount.toFixed(2)} Cashout</strong>
+                <strong>💷 £${co.cashAmount.toFixed(2)} Cashout</strong>
                 <div style="font-size:12px;color:var(--muted);">Requested ${co.createdAt}</div>
               </div>
               <span class="badge amber">Pending Cash</span>
@@ -1212,7 +1630,7 @@
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <button class="nav-btn ${ui.kidTab === 'routine' ? 'active' : ''}" onclick="window._act('setKidTab','routine')">
-            <span class="nav-icon">✓</span>
+            <span class="nav-icon">📋</span>
             <span>Daily Routine</span>
           </button>
           <button class="nav-btn ${ui.kidTab === 'jobs' ? 'active' : ''}" onclick="window._act('setKidTab','jobs')">
@@ -1237,7 +1655,7 @@
       html += `
         <div class="modal-backdrop" onclick="window._act('closePin')">
           <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>${ui.pendingAdminRole === 'kelly' ? 'Kelly (Mum) Full Admin' : 'Admin Access'}</h3>
+            <h3>${ui.pendingAdminRole === 'kelly' ? '👩 Kelly (Mum) Full Admin' : '⚙️ Admin Access'}</h3>
             <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter 4-digit Admin PIN (default: 1234)</p>
             <div class="field">
               <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
@@ -1265,7 +1683,7 @@
       html += `
         <div class="modal-backdrop" onclick="window._act('closeReject')">
           <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>Send Back Bonus Job</h3>
+            <h3>↩ Send Back Bonus Job</h3>
             <p style="font-size:12.5px;color:var(--muted);margin:0;">Pick a quick reason. The job stays open so it can be redone properly.</p>
             <div class="reason-chips">
               ${reasons.map(r => `
@@ -1312,17 +1730,16 @@
         <div class="admin-inner">
           <div class="admin-header">
             <h2>
-              <span>${ui.adminRole === 'kelly' ? 'Kelly (Mum) Admin' : 'Admin HQ'}</span>
+              <span>${ui.adminRole === 'kelly' ? '👩 Kelly (Mum) Admin' : '⚙️ Admin HQ'}</span>
               <span class="badge purple">Full Access</span>
             </h2>
             <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit Admin</button>
           </div>
 
-          <!-- Compact Top Overview Strip -->
           <div class="overview-strip">
             <div class="ov-card">
               <div class="ov-head">
-                <span>Kayden</span>
+                <span>👦 Kayden</span>
                 <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kRec.excused ? 'Excused' : `${kDone}/${kTasks.length} today`}</span>
               </div>
               <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(kCycle.earned)} / ${formatGBP(kCycle.maxPossible)}</span></div>
@@ -1330,7 +1747,7 @@
             </div>
             <div class="ov-card">
               <div class="ov-head">
-                <span>Connie</span>
+                <span>👧 Connie</span>
                 <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cRec.excused ? 'Excused' : `${cDone}/${cTasks.length} today`}</span>
               </div>
               <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(cCycle.earned)} / ${formatGBP(cCycle.maxPossible)}</span></div>
@@ -1338,19 +1755,18 @@
             </div>
           </div>
 
-          <!-- 4 Full-Screen Navigation Tabs -->
           <div class="admin-tabs">
             <button class="admin-tab ${ui.adminTab === 'inbox' ? 'active' : ''}" onclick="window._act('setAdminTab','inbox')">
-              Inbox ${inboxBadge > 0 ? `<span class="tab-count">${inboxBadge}</span>` : ''}
+              📥 Inbox ${inboxBadge > 0 ? `<span class="tab-count">${inboxBadge}</span>` : ''}
             </button>
             <button class="admin-tab ${ui.adminTab === 'routines' ? 'active' : ''}" onclick="window._act('setAdminTab','routines')">
-              Routines
+              📋 Routines
             </button>
             <button class="admin-tab ${ui.adminTab === 'jobs' ? 'active' : ''}" onclick="window._act('setAdminTab','jobs')">
-              Bonus Jobs
+              ⚡ Bonus Jobs
             </button>
             <button class="admin-tab ${ui.adminTab === 'wallet' ? 'active' : ''}" onclick="window._act('setAdminTab','wallet')">
-              Wallet & Sync
+              💷 Wallet
             </button>
           </div>
     `;
@@ -1360,24 +1776,24 @@
       body += `
         <div class="banner ${fridayPayday ? 'payday' : ''}">
           <div class="banner-head">
-            <span>${fridayPayday ? 'Friday Cash Payday Due Today' : `Next Friday Cash Payday (${cycleKey})`}</span>
+            <span>${fridayPayday ? '💷 Friday Cash Payday Due Today' : `📅 Next Friday Cash Payday (${cycleKey})`}</span>
             <span class="badge ${fridayPayday ? 'amber' : 'blue'}">Cash Payout</span>
           </div>
           <p>Sat & Sun roll into next Friday's payout cycle. Share a quick reminder to WhatsApp, SMS or Messenger anytime.</p>
           <div class="banner-actions">
-            <button class="btn btn-sm btn-primary" onclick="window._act('quickShare')">Share / Copy Summary</button>
-            <button class="btn btn-sm btn-green" onclick="window._act('waShare')">WhatsApp Reminder</button>
+            <button class="btn btn-sm btn-primary" onclick="window._act('quickShare')">📲 Share / Copy Summary</button>
+            <button class="btn btn-sm btn-green" onclick="window._act('waShare')">💬 WhatsApp Reminder</button>
           </div>
         </div>
 
-        <div class="section-title"><span>Friday Base Pocket Money (Cash)</span></div>
+        <div class="section-title"><span>💷 Friday Base Pocket Money (Cash)</span></div>
         ${['kayden', 'connie'].map(kidId => {
           const info = getCycleEarnings(kidId, cycleKey);
           const name = state.kids[kidId].name;
           return `
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
               <div>
-                <strong>${name}: ${formatGBP(info.earned)}</strong> <span style="font-size:12px;color:var(--muted);">(${info.daysCompleted}/7 days)</span>
+                <strong>${kidId === 'kayden' ? '👦' : '👧'} ${name}: ${formatGBP(info.earned)}</strong> <span style="font-size:12px;color:var(--muted);">(${info.daysCompleted}/7 days)</span>
                 <div style="font-size:11.5px;color:var(--muted);">Cycle ending Fri ${cycleKey}</div>
               </div>
               ${info.paid
@@ -1389,7 +1805,7 @@
         }).join('')}
 
         <div class="section-title">
-          <span>Bonus Job Claims (${pendingClaims.length})</span>
+          <span>⚡ Bonus Job Claims (${pendingClaims.length})</span>
         </div>
         ${pendingClaims.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No bonus jobs waiting for approval right now.</div>` : ''}
         ${pendingClaims.map(cl => `
@@ -1407,7 +1823,7 @@
         `).join('')}
 
         <div class="section-title">
-          <span>Cash Shop Payout Requests (${pendingCashouts.length})</span>
+          <span>💰 Cash Shop Payout Requests (${pendingCashouts.length})</span>
         </div>
         ${pendingCashouts.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No pending XP cashouts.</div>` : ''}
         ${pendingCashouts.map(co => `
@@ -1420,7 +1836,7 @@
           </div>
         `).join('')}
 
-        <div class="section-title"><span>Recent Activity Log</span></div>
+        <div class="section-title"><span>📜 Recent Activity Log</span></div>
         <div class="card">
           ${state.history.length === 0 ? `<div style="font-size:12.5px;color:var(--muted);">No activity logged yet.</div>` : ''}
           ${state.history.slice(0, 12).map(h => `
@@ -1440,11 +1856,11 @@
       const inspectRec = ensureDayRecord(todayStr, inspectKid);
 
       body += `
-        <div class="section-title"><span>Today's Live Check-Off & Day Excuse</span></div>
+        <div class="section-title"><span>🩺 Today's Live Check-Off & Day Excuse</span></div>
         <div class="card">
           <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <button class="btn btn-sm ${inspectKid === 'kayden' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','kayden')">Kayden</button>
-            <button class="btn btn-sm ${inspectKid === 'connie' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','connie')">Connie</button>
+            <button class="btn btn-sm ${inspectKid === 'kayden' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','kayden')">👦 Kayden</button>
+            <button class="btn btn-sm ${inspectKid === 'connie' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','connie')">👧 Connie</button>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 10px;background:var(--surface-2);border-radius:9px;">
             <span style="font-size:12.5px;"><strong>Sick / Away Day Override:</strong> ${inspectRec.excused ? 'Excused (full day credited)' : 'Normal day'}</span>
@@ -1456,7 +1872,7 @@
             const done = inspectRec.excused || inspectRec.completedIds.includes(t.id);
             return `
               <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);">
-                <span style="font-size:13px;">${t.title} ${t.schoolOnly ? '<span class="badge amber">Mon–Fri</span>' : ''}</span>
+                <span style="font-size:13px;">${t.icon || '✅'} ${t.title} ${t.schoolOnly ? '<span class="badge amber">Mon–Fri</span>' : ''}</span>
                 <button class="btn btn-sm ${done ? 'btn-green' : ''}" onclick="window._act('adminToggleTask','${inspectKid}','${t.id}')">
                   ${done ? 'Done ✓' : 'Mark Done'}
                 </button>
@@ -1465,7 +1881,7 @@
           }).join('')}
         </div>
 
-        <div class="section-title"><span>Daily Allowance Rates (£10.00 / Week Default)</span></div>
+        <div class="section-title"><span>💷 Daily Allowance Rates (£10.00 / Week Default)</span></div>
         <div class="card">
           <div class="row-2">
             <div class="field">
@@ -1482,12 +1898,12 @@
           </div>
         </div>
 
-        <div class="section-title"><span>Edit Routine Task List</span></div>
+        <div class="section-title"><span>✏️ Edit Routine Task List</span></div>
         <div class="card">
           ${state.routineTasks.map(t => `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
               <div>
-                <div style="font-size:13px;font-weight:700;">${t.title}</div>
+                <div style="font-size:13px;font-weight:700;">${t.icon || '✅'} ${t.title}</div>
                 <div style="font-size:11.5px;color:var(--muted);">
                   ${t.schoolOnly ? 'School days (Mon–Fri)' : 'Every day (Mon–Sun)'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
                 </div>
@@ -1498,19 +1914,10 @@
 
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
             <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ Add Routine Task</div>
-            <div class="field">
-              <input type="text" id="newRtTitle" placeholder="Task title (e.g. Feed dogs)">
-            </div>
-            <div class="field">
-              <input type="text" id="newRtDesc" placeholder="Short description / standard">
-            </div>
             <div class="row-2">
               <div class="field">
-                <label>Days</label>
-                <select id="newRtSchool">
-                  <option value="false">Every Day (Mon–Sun)</option>
-                  <option value="true">School Days Only (Mon–Fri)</option>
-                </select>
+                <label>Icon Glyph</label>
+                <input type="text" id="newRtIcon" value="✅" maxlength="4">
               </div>
               <div class="field">
                 <label>Who</label>
@@ -1520,6 +1927,19 @@
                   <option value="connie">Connie Only</option>
                 </select>
               </div>
+            </div>
+            <div class="field">
+              <input type="text" id="newRtTitle" placeholder="Task title (e.g. Feed dogs)">
+            </div>
+            <div class="field">
+              <input type="text" id="newRtDesc" placeholder="Short description / standard">
+            </div>
+            <div class="field">
+              <label>Days</label>
+              <select id="newRtSchool">
+                <option value="false">Every Day (Mon–Sun)</option>
+                <option value="true">School Days Only (Mon–Fri)</option>
+              </select>
             </div>
             <button class="btn btn-primary btn-block" onclick="window._act('addRoutineTask')">Add to Routine</button>
           </div>
@@ -1532,19 +1952,25 @@
       body += `
         <div class="section-title"><span>+ Add Bonus Job or One-Off Task</span></div>
         <div class="card">
+          <div class="row-2">
+            <div class="field">
+              <label>Icon Glyph</label>
+              <input type="text" id="newJobIcon" value="✨" maxlength="4">
+            </div>
+            <div class="field">
+              <label>XP Value (100 XP = £1.00)</label>
+              <input type="number" step="5" id="newJobXp" value="75">
+            </div>
+          </div>
           <div class="field">
             <label>Job Title</label>
             <input type="text" id="newJobTitle" placeholder="e.g. Wipe Down Window Sills">
           </div>
           <div class="field">
-            <label>Completion Standard</label>
+            <label>Completion Standard (shown on card & ⓘ guide)</label>
             <input type="text" id="newJobRule" placeholder="e.g. All downstairs sills wiped with damp cloth">
           </div>
           <div class="row-2">
-            <div class="field">
-              <label>XP Value (100 XP = £1.00)</label>
-              <input type="number" step="5" id="newJobXp" value="75">
-            </div>
             <div class="field">
               <label>Household Cap Rule</label>
               <select id="newJobCapType">
@@ -1554,25 +1980,28 @@
                 <option value="unlimited">As Needed (no limit)</option>
               </select>
             </div>
-          </div>
-          <div class="field">
-            <label>Max Times Allowed (for Daily or Weekly Cap)</label>
-            <input type="number" min="1" max="14" id="newJobCapMax" value="1">
+            <div class="field">
+              <label>Max Times Allowed</label>
+              <input type="number" min="1" max="14" id="newJobCapMax" value="1">
+            </div>
           </div>
           <button class="btn btn-primary btn-block" onclick="window._act('addBonusJob')">Save Bonus Job</button>
         </div>
 
-        <div class="section-title"><span>Manage Bonus Jobs & Household Caps</span></div>
+        <div class="section-title"><span>⚡ Manage Bonus Jobs & Household Caps</span></div>
         ${state.bonusJobs.map(job => {
           const status = getJobCapStatus(job);
           const isEditing = ui.editingJobId === job.id;
           return `
             <div class="card">
               ${isEditing ? `
+                <div class="row-2">
+                  <div class="field"><label>Icon</label><input type="text" id="editIcon_${job.id}" value="${job.icon || '⚡'}"></div>
+                  <div class="field"><label>XP</label><input type="number" step="5" id="editXp_${job.id}" value="${job.xp}"></div>
+                </div>
                 <div class="field"><label>Title</label><input type="text" id="editTitle_${job.id}" value="${job.title}"></div>
                 <div class="field"><label>Rule</label><input type="text" id="editRule_${job.id}" value="${job.rule}"></div>
                 <div class="row-2">
-                  <div class="field"><label>XP</label><input type="number" step="5" id="editXp_${job.id}" value="${job.xp}"></div>
                   <div class="field">
                     <label>Cap Type</label>
                     <select id="editCapType_${job.id}">
@@ -1582,8 +2011,8 @@
                       <option value="oneoff" ${job.capType==='oneoff'?'selected':''}>One-Off</option>
                     </select>
                   </div>
+                  <div class="field"><label>Cap Max</label><input type="number" min="1" id="editCapMax_${job.id}" value="${job.capMax || 1}"></div>
                 </div>
-                <div class="field"><label>Cap Max</label><input type="number" min="1" id="editCapMax_${job.id}" value="${job.capMax || 1}"></div>
                 <div style="display:flex;gap:8px;">
                   <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('saveEditJob','${job.id}')">Save</button>
                   <button class="btn btn-sm" style="flex:1;" onclick="window._act('cancelEditJob')">Cancel</button>
@@ -1591,7 +2020,7 @@
               ` : `
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                   <div>
-                    <strong>${job.title}</strong> ${!job.active ? '<span class="badge red">Paused</span>' : ''}
+                    <strong>${job.icon || '⚡'} ${job.title}</strong> ${!job.active ? '<span class="badge red">Paused</span>' : ''}
                     <div style="font-size:12px;color:var(--muted);margin-top:2px;">${job.rule}</div>
                   </div>
                   <span class="badge green">+${job.xp} XP (${xpToGBP(job.xp)})</span>
@@ -1616,7 +2045,7 @@
     // TAB 4: WALLET, SYNC & SETTINGS
     if (ui.adminTab === 'wallet') {
       body += `
-        <div class="section-title"><span>Manual XP Adjustment</span></div>
+        <div class="section-title"><span>⚡ Manual XP Adjustment</span></div>
         <div class="card">
           <div class="row-2">
             <div class="field">
@@ -1638,7 +2067,7 @@
           <button class="btn btn-primary btn-block" onclick="window._act('applyManualXp')">Apply XP Adjustment</button>
         </div>
 
-        <div class="section-title"><span>Phone Sync & Backup Code</span></div>
+        <div class="section-title"><span>📲 Phone Sync & Backup Code</span></div>
         <div class="card">
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
             Copy your sync code to transfer balances, approvals & jobs between your phone, Kelly's phone, and the kids' devices.
@@ -1649,7 +2078,7 @@
           </div>
         </div>
 
-        <div class="section-title"><span>Admin PIN & Reset</span></div>
+        <div class="section-title"><span>🔐 Admin PIN & Reset</span></div>
         <div class="card">
           <div class="field">
             <label>Change Admin PIN (shared for you & Kelly)</label>
@@ -1672,10 +2101,11 @@
     return body;
   }
 
-  // Global event dispatcher
   window._act = function(action, a, b) {
     if (action === 'setProfile') { ui.profile = a; render(); }
     else if (action === 'setKidTab') { ui.kidTab = a; render(); }
+    else if (action === 'toggleHelpGuide') { ui.showHelpGuide = !ui.showHelpGuide; render(); }
+    else if (action === 'toggleInfo') { ui.openInfoIds[a] = !ui.openInfoIds[a]; render(); }
     else if (action === 'toggleTask') { toggleRoutineTask(ui.profile, a); }
     else if (action === 'claimJob') { claimBonusJob(ui.profile, a); }
     else if (action === 'redeemCash') { redeemCash(ui.profile, Number(a), Number(b)); }
@@ -1683,7 +2113,6 @@
     else if (action === 'quickShare') { triggerQuickShare(); }
     else if (action === 'waShare') { openWhatsAppShare(); }
 
-    // Admin entry & PIN
     else if (action === 'openAdmin') { openAdmin(a); }
     else if (action === 'closePin') { ui.pendingAdminRole = null; render(); }
     else if (action === 'pinType') { ui.pinInput = a; }
@@ -1691,7 +2120,6 @@
     else if (action === 'closeAdmin') { ui.adminOpen = false; render(); }
     else if (action === 'setAdminTab') { ui.adminTab = a; render(); }
 
-    // Tab 1: Inbox
     else if (action === 'approveClaim') { approveClaim(a); }
     else if (action === 'openReject') { openRejectModal(a); }
     else if (action === 'closeReject') { ui.rejectModalClaimId = null; render(); }
@@ -1701,7 +2129,6 @@
     else if (action === 'markCashoutPaid') { markCashoutPaid(a); }
     else if (action === 'markCyclePaid') { markCyclePaid(a); }
 
-    // Tab 2: Routines
     else if (action === 'setInspectKid') { ui.routineInspectKid = a; render(); }
     else if (action === 'toggleExcuse') {
       const rec = ensureDayRecord(getTodayStr(), a);
@@ -1721,6 +2148,7 @@
       render();
     }
     else if (action === 'addRoutineTask') {
+      const icon = document.getElementById('newRtIcon').value.trim() || '✅';
       const title = document.getElementById('newRtTitle').value.trim();
       const desc = document.getElementById('newRtDesc').value.trim() || 'Completed properly';
       const schoolOnly = document.getElementById('newRtSchool').value === 'true';
@@ -1728,15 +2156,15 @@
       if (!title) { showToast('Enter a task title first.'); return; }
       state.routineTasks.push({
         id: 'rt_' + Date.now(),
-        title, desc, schoolOnly, kid
+        icon, title, desc, steps: [desc], schoolOnly, kid
       });
       saveState();
       showToast('Routine task added!');
       render();
     }
 
-    // Tab 3: Bonus Jobs
     else if (action === 'addBonusJob') {
+      const icon = document.getElementById('newJobIcon').value.trim() || '✨';
       const title = document.getElementById('newJobTitle').value.trim();
       const rule = document.getElementById('newJobRule').value.trim() || 'Done properly & checked';
       const xp = Math.max(5, Number(document.getElementById('newJobXp').value) || 50);
@@ -1745,7 +2173,7 @@
       if (!title) { showToast('Enter a job title first.'); return; }
       state.bonusJobs.unshift({
         id: 'bj_' + Date.now(),
-        title, rule, xp, capType, capMax, active: true
+        icon, title, rule, steps: [rule], xp, capType, capMax, active: true
       });
       saveState();
       showToast('Bonus job added!');
@@ -1756,6 +2184,7 @@
     else if (action === 'saveEditJob') {
       const job = state.bonusJobs.find(j => j.id === a);
       if (job) {
+        job.icon = document.getElementById(`editIcon_${a}`).value.trim() || job.icon;
         job.title = document.getElementById(`editTitle_${a}`).value.trim() || job.title;
         job.rule = document.getElementById(`editRule_${a}`).value.trim() || job.rule;
         job.xp = Math.max(5, Number(document.getElementById(`editXp_${a}`).value) || job.xp);
@@ -1782,7 +2211,6 @@
       render();
     }
 
-    // Tab 4: Wallet & Sync
     else if (action === 'applyManualXp') {
       const kidId = document.getElementById('adjKid').value;
       const delta = Number(document.getElementById('adjXp').value) || 0;
