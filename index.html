@@ -642,10 +642,11 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.78);
-    display: grid;
-    place-items: center;
-    padding: 16px;
+    background: rgba(2, 6, 23, 0.82);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 44px 16px 16px;
     z-index: 200;
   }
   .modal-box {
@@ -1404,9 +1405,6 @@
           <button class="profile-pill ${ui.profile === 'connie' ? 'active' : ''}" onclick="window._act('setProfile','connie')">
             👧 Connie
           </button>
-          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','kelly')">
-            👩 Kelly ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
-          </button>
           <button class="profile-pill admin-pill" onclick="window._act('openAdmin','parent')">
             ⚙️ Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
           </button>
@@ -1655,8 +1653,8 @@
       html += `
         <div class="modal-backdrop" onclick="window._act('closePin')">
           <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>${ui.pendingAdminRole === 'kelly' ? '👩 Kelly (Mum) Full Admin' : '⚙️ Admin Access'}</h3>
-            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter your Admin PIN</p>
+            <h3>⚙️ Admin Access</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter Admin PIN to unlock</p>
             <div class="field">
               <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
             </div>
@@ -1704,10 +1702,7 @@
     }
 
     app.innerHTML = html;
-    if (ui.pendingAdminRole) {
-      const pf = document.getElementById('pinField');
-      if (pf) pf.focus();
-    }
+    
   }
 
   function renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, pendingClaimsCount, pendingCashoutsCount) {
@@ -1729,29 +1724,26 @@
       <div class="admin-fullscreen">
         <div class="admin-inner">
           <div class="admin-header">
-            <h2>
-              <span>${ui.adminRole === 'kelly' ? '👩 Kelly (Mum) Admin' : '⚙️ Admin HQ'}</span>
-              <span class="badge purple">Full Access</span>
-            </h2>
-            <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit Admin</button>
+            <h2>⚙️ Admin HQ</h2>
+            <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit</button>
           </div>
 
           <div class="overview-strip">
             <div class="ov-card">
               <div class="ov-head">
                 <span>👦 Kayden</span>
-                <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kRec.excused ? 'Excused' : `${kDone}/${kTasks.length} today`}</span>
+                <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kDone}/${kTasks.length}</span>
               </div>
-              <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(kCycle.earned)} / ${formatGBP(kCycle.maxPossible)}</span></div>
-              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.kayden.xp} XP (${xpToGBP(state.kids.kayden.xp)})</span></div>
+              <div class="ov-line"><span>Cash:</span><span>${formatGBP(kCycle.earned)}</span></div>
+              <div class="ov-line"><span>XP:</span><span>${state.kids.kayden.xp} (${xpToGBP(state.kids.kayden.xp)})</span></div>
             </div>
             <div class="ov-card">
               <div class="ov-head">
                 <span>👧 Connie</span>
-                <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cRec.excused ? 'Excused' : `${cDone}/${cTasks.length} today`}</span>
+                <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cDone}/${cTasks.length}</span>
               </div>
-              <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(cCycle.earned)} / ${formatGBP(cCycle.maxPossible)}</span></div>
-              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.connie.xp} XP (${xpToGBP(state.kids.connie.xp)})</span></div>
+              <div class="ov-line"><span>Cash:</span><span>${formatGBP(cCycle.earned)}</span></div>
+              <div class="ov-line"><span>XP:</span><span>${state.kids.connie.xp} (${xpToGBP(state.kids.connie.xp)})</span></div>
             </div>
           </div>
 
@@ -1774,18 +1766,6 @@
     // TAB 1: INBOX & FRIDAY PAYOUTS
     if (ui.adminTab === 'inbox') {
       body += `
-        <div class="banner ${fridayPayday ? 'payday' : ''}">
-          <div class="banner-head">
-            <span>${fridayPayday ? '💷 Friday Cash Payday Due Today' : `📅 Next Friday Cash Payday (${cycleKey})`}</span>
-            <span class="badge ${fridayPayday ? 'amber' : 'blue'}">Cash Payout</span>
-          </div>
-          <p>Sat & Sun roll into next Friday's payout cycle. Share a quick reminder to WhatsApp, SMS or Messenger anytime.</p>
-          <div class="banner-actions">
-            <button class="btn btn-sm btn-primary" onclick="window._act('quickShare')">📲 Share / Copy Summary</button>
-            <button class="btn btn-sm btn-green" onclick="window._act('waShare')">💬 WhatsApp Reminder</button>
-          </div>
-        </div>
-
         <div class="section-title"><span>💷 Friday Base Pocket Money (Cash)</span></div>
         ${['kayden', 'connie'].map(kidId => {
           const info = getCycleEarnings(kidId, cycleKey);
@@ -2070,7 +2050,7 @@
         <div class="section-title"><span>📲 Phone Sync & Backup Code</span></div>
         <div class="card">
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
-            Copy your sync code to transfer balances, approvals & jobs between your phone, Kelly's phone, and the kids' devices.
+            Copy your sync code to transfer balances, approvals & jobs between phones.
           </p>
           <div style="display:flex;gap:8px;margin-bottom:10px;">
             <button class="btn btn-sm btn-primary" style="flex:1;" onclick="window._act('exportCode')">Copy Sync Code</button>
@@ -2081,7 +2061,7 @@
         <div class="section-title"><span>🔐 Admin PIN & Reset</span></div>
         <div class="card">
           <div class="field">
-            <label>Change Admin PIN (shared for you & Kelly)</label>
+            <label>Change Admin PIN</label>
             <div style="display:flex;gap:8px;">
               <input type="text" id="newPinInput" maxlength="6" value="${state.pin}">
               <button class="btn btn-sm btn-purple" onclick="window._act('changePin')">Save PIN</button>
