@@ -918,6 +918,92 @@
     box-shadow: 0 6px 16px -3px rgba(37, 99, 235, 0.35);
   }
 
+  /* One-Tap Behaviour & XP Card */
+  .behav-kid-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    margin-bottom: 11px;
+  }
+  .behav-kid-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.22s var(--ease-fluid);
+  }
+  .behav-kid-btn.active {
+    background: var(--accent-grad);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  .behav-sublabel {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 8px 0 6px;
+  }
+  .behav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .behav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 11px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-fluid), box-shadow 0.16s ease;
+  }
+  .behav-btn:active { transform: scale(0.96); }
+  .behav-btn.reward {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(16, 185, 129, 0.26);
+    color: #065f46;
+  }
+  .behav-btn.penalty {
+    background: rgba(244, 63, 94, 0.10);
+    border-color: rgba(244, 63, 94, 0.24);
+    color: #9f1239;
+  }
+  .behav-xp-tag {
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .behav-btn.reward .behav-xp-tag {
+    background: rgba(16, 185, 129, 0.18);
+    color: #047857;
+  }
+  .behav-btn.penalty .behav-xp-tag {
+    background: rgba(244, 63, 94, 0.18);
+    color: #be123c;
+  }
+  .banner.behav-reward {
+    background: linear-gradient(135deg, rgba(209, 250, 229, 0.92), rgba(255, 255, 255, 0.90));
+    border-color: rgba(16, 185, 129, 0.30);
+  }
+
   .lightbox-img {
     max-width: 94vw;
     max-height: 82vh;
@@ -1258,6 +1344,17 @@
         active: true
       }
     ],
+    behaviorPresets: [
+      { id: 'bp_1', icon: '🌟', label: 'Great Attitude / Manners', xp: 25 },
+      { id: 'bp_2', icon: '🤝', label: 'Helped Without Being Asked', xp: 50 },
+      { id: 'bp_3', icon: '🐶', label: 'Looked After Dog', xp: 25 },
+      { id: 'bp_4', icon: '📚', label: 'Homework Done Early', xp: 25 },
+      { id: 'bp_5', icon: '🗣️', label: 'Backchat / Disrespect', xp: -25 },
+      { id: 'bp_6', icon: '📱', label: 'Ignored Screen / Bedtime Rule', xp: -50 },
+      { id: 'bp_7', icon: '🧦', label: 'Left Mess / Ignored Reminder', xp: -25 },
+      { id: 'bp_8', icon: '⚔️', label: 'Arguing / Fighting', xp: -50 }
+    ],
+    behaviorNotices: [], // { id, kidId, icon, label, xp, time }
     spotChecks: [], // { id, kidId, room, status: 'requested'|'submitted'|'passed', photos: [], note: '', requestedAt, submittedAt }
     claims: [],
     cashouts: [],
@@ -1290,6 +1387,9 @@
     rejectModalClaimId: null,
     rejectReason: 'Not done properly — please redo',
     rejectCustom: '',
+    // One-tap behaviour target & quick undo
+    behavTargetKid: 'kayden',
+    lastBehaviorAction: null,
     // Lightbox photo viewer
     lightboxSrc: null,
     editingJobId: null
@@ -1607,6 +1707,60 @@
     render();
   }
 
+  function applyBehaviorXp(kidId, delta, label, icon = '⭐') {
+    const kid = state.kids[kidId];
+    if (!kid || !delta) return;
+    const prevXp = kid.xp;
+    const nextXp = Math.max(0, prevXp + Number(delta));
+    const actualDelta = nextXp - prevXp;
+    kid.xp = nextXp;
+
+    const signStr = delta > 0 ? `+${delta}` : `${delta}`;
+    const timeStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const noticeId = 'bn_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const histId = 'h_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+    if (!Array.isArray(state.behaviorNotices)) state.behaviorNotices = [];
+    state.behaviorNotices.unshift({
+      id: noticeId,
+      kidId,
+      icon,
+      label,
+      xp: Number(delta),
+      time: timeStr
+    });
+
+    state.history.unshift({
+      id: histId,
+      text: `${icon} ${kid.name}: ${signStr} XP — ${label}`,
+      time: formatDateNice()
+    });
+
+    ui.lastBehaviorAction = {
+      kidId,
+      prevXp,
+      noticeId,
+      histId,
+      summary: `${kid.name} (${signStr} XP: ${label})`
+    };
+
+    saveState();
+    showToast(`${icon} ${kid.name}: ${signStr} XP (${label})`);
+    render();
+  }
+
+  function undoLastBehavior() {
+    const last = ui.lastBehaviorAction;
+    if (!last || !state.kids[last.kidId]) return;
+    state.kids[last.kidId].xp = last.prevXp;
+    state.behaviorNotices = (state.behaviorNotices || []).filter(n => n.id !== last.noticeId);
+    state.history = state.history.filter(h => h.id !== last.histId);
+    ui.lastBehaviorAction = null;
+    saveState();
+    showToast(`↩ Undid: ${last.summary}`);
+    render();
+  }
+
   function toggleRoutineTask(kidId, taskId) {
     const todayStr = getTodayStr();
     const task = state.routineTasks.find(t => t.id === taskId);
@@ -1847,6 +2001,7 @@
     const pct = todayTasks.length ? Math.round((completedCount / todayTasks.length) * 100) : 100;
     const cycleInfo = getCycleEarnings(activeKid.id, cycleKey);
     const kidRejected = state.claims.filter(c => c.kidId === activeKid.id && c.status === 'rejected');
+    const kidBehavNotices = (state.behaviorNotices || []).filter(n => n.kidId === activeKid.id);
     const kidSpotRequests = state.spotChecks.filter(s => s.kidId === activeKid.id && s.status === 'requested');
     const kidSubmittedSpots = state.spotChecks.filter(s => s.kidId === activeKid.id && s.status === 'submitted');
 
@@ -1964,6 +2119,16 @@
             </div>
           </div>
         ` : ''}
+
+        ${kidBehavNotices.map(bn => `
+          <div class="banner ${bn.xp > 0 ? 'behav-reward' : 'feedback'}">
+            <div class="banner-head">
+              <span>${bn.icon || (bn.xp > 0 ? '🌟' : '⚠️')} ${bn.xp > 0 ? `Behaviour Bonus: +${bn.xp} XP (${xpToGBP(bn.xp)})` : `XP Deduction: ${bn.xp} XP`}</span>
+              <button class="btn btn-sm" onclick="window._act('dismissBehavNotice','${bn.id}')">OK</button>
+            </div>
+            <p><strong>${bn.label}</strong> · Logged at ${bn.time}</p>
+          </div>
+        `).join('')}
 
         ${kidRejected.map(rc => `
           <div class="banner feedback">
@@ -2479,6 +2644,61 @@
         `;
       });
 
+      // 3.5 One-Tap Behaviour Rewards & Penalties
+      const presets = Array.isArray(state.behaviorPresets) ? state.behaviorPresets : [];
+      const rewardPresets = presets.filter(p => p.xp > 0);
+      const penaltyPresets = presets.filter(p => p.xp < 0);
+      const targetKidObj = state.kids[ui.behavTargetKid] || state.kids.kayden;
+
+      body += `
+        <div class="section-title">
+          <span>⭐ One-Tap Behaviour & XP</span>
+          ${ui.lastBehaviorAction
+            ? `<button class="btn btn-sm" onclick="window._act('undoBehavior')">↩ Undo Last</button>`
+            : `<span class="badge blue">Instant XP</span>`
+          }
+        </div>
+        <div class="card">
+          <div class="behav-kid-bar">
+            <button class="behav-kid-btn ${ui.behavTargetKid === 'kayden' ? 'active' : ''}" onclick="window._act('pickBehavKid','kayden')">
+              👦 Kayden (${state.kids.kayden.xp} XP)
+            </button>
+            <button class="behav-kid-btn ${ui.behavTargetKid === 'connie' ? 'active' : ''}" onclick="window._act('pickBehavKid','connie')">
+              👧 Connie (${state.kids.connie.xp} XP)
+            </button>
+          </div>
+
+          <div class="behav-sublabel" style="color:#047857;">＋ Quick Reward (${targetKidObj.name})</div>
+          <div class="behav-grid">
+            ${rewardPresets.map(p => `
+              <button class="behav-btn reward" onclick="window._act('tapBehavior','${p.id}')">
+                <span>${p.icon || '🌟'} ${p.label}</span>
+                <span class="behav-xp-tag">+${p.xp}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="behav-sublabel" style="color:#be123c;margin-top:11px;">－ Quick Deduction (${targetKidObj.name})</div>
+          <div class="behav-grid">
+            ${penaltyPresets.map(p => `
+              <button class="behav-btn penalty" onclick="window._act('tapBehavior','${p.id}')">
+                <span>${p.icon || '⚠️'} ${p.label}</span>
+                <span class="behav-xp-tag">${p.xp}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--hairline);">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="quickBehavNote" placeholder="Custom reason (optional)..." style="flex:1;padding:8px 10px;font-size:12.5px;">
+              <input type="number" id="quickBehavAmt" value="25" step="5" min="5" style="width:68px;padding:8px 8px;font-size:12.5px;text-align:center;">
+              <button class="btn btn-sm btn-green" onclick="window._act('quickCustomBehav', 1)">+XP</button>
+              <button class="btn btn-sm btn-red" onclick="window._act('quickCustomBehav', -1)">-XP</button>
+            </div>
+          </div>
+        </div>
+      `;
+
       // 4. Friday Base Payout Status
       body += `
         <div class="section-title">
@@ -2734,6 +2954,36 @@
           <button class="btn btn-primary btn-block" onclick="window._act('applyManualXp')">Apply XP Adjustment</button>
         </div>
 
+        <div class="section-title"><span>⭐ Edit One-Tap Behaviour Presets</span></div>
+        <div class="card">
+          ${(state.behaviorPresets || []).map(p => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--hairline);">
+              <div style="font-size:13px;font-weight:700;">
+                ${p.icon || '⭐'} ${p.label}
+                <span class="badge ${p.xp > 0 ? 'green' : 'red'}" style="margin-left:4px;">${p.xp > 0 ? `+${p.xp}` : p.xp} XP</span>
+              </div>
+              <button class="btn btn-sm btn-red" onclick="window._act('deleteBehavPreset','${p.id}')">Delete</button>
+            </div>
+          `).join('')}
+          <div style="margin-top:10px;">
+            <div class="row-2">
+              <div class="field">
+                <label>Icon</label>
+                <input type="text" id="newBpIcon" value="⭐" maxlength="4">
+              </div>
+              <div class="field">
+                <label>XP (+ or -)</label>
+                <input type="number" step="5" id="newBpXp" value="25">
+              </div>
+            </div>
+            <div class="field">
+              <label>Preset Label</label>
+              <input type="text" id="newBpLabel" placeholder="e.g. Tidied living room unasked or -25 Slamming doors">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="window._act('addBehavPreset')">+ Add Behaviour Button</button>
+          </div>
+        </div>
+
         <div class="section-title"><span>📲 Phone Sync & Backup Code</span></div>
         <div class="card">
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
@@ -2777,6 +3027,39 @@
     else if (action === 'claimJob') { claimBonusJob(ui.profile, a); }
     else if (action === 'redeemCash') { redeemCash(ui.profile, Number(a), Number(b)); }
     else if (action === 'dismissRejected') { dismissRejectedClaim(a); }
+    else if (action === 'dismissBehavNotice') {
+      state.behaviorNotices = (state.behaviorNotices || []).filter(n => n.id !== a);
+      saveState();
+      render();
+    }
+    else if (action === 'pickBehavKid') { ui.behavTargetKid = a; render(); }
+    else if (action === 'tapBehavior') {
+      const preset = (state.behaviorPresets || []).find(p => p.id === a);
+      if (preset) applyBehaviorXp(ui.behavTargetKid, preset.xp, preset.label, preset.icon || '⭐');
+    }
+    else if (action === 'quickCustomBehav') {
+      const amt = Math.max(5, Math.abs(Number(document.getElementById('quickBehavAmt').value) || 25));
+      const sign = Number(a) >= 0 ? 1 : -1;
+      const note = document.getElementById('quickBehavNote').value.trim() || (sign > 0 ? 'Good behaviour bonus' : 'Behaviour deduction');
+      applyBehaviorXp(ui.behavTargetKid, amt * sign, note, sign > 0 ? '🌟' : '⚠️');
+    }
+    else if (action === 'undoBehavior') { undoLastBehavior(); }
+    else if (action === 'deleteBehavPreset') {
+      state.behaviorPresets = (state.behaviorPresets || []).filter(p => p.id !== a);
+      saveState();
+      render();
+    }
+    else if (action === 'addBehavPreset') {
+      const icon = document.getElementById('newBpIcon').value.trim() || '⭐';
+      const xp = Number(document.getElementById('newBpXp').value) || 0;
+      const label = document.getElementById('newBpLabel').value.trim();
+      if (!label || xp === 0) { showToast('Enter a label and non-zero XP (+ or -).'); return; }
+      if (!Array.isArray(state.behaviorPresets)) state.behaviorPresets = [];
+      state.behaviorPresets.push({ id: 'bp_' + Date.now(), icon, label, xp });
+      saveState();
+      showToast('Behaviour button added!');
+      render();
+    }
     else if (action === 'quickShare') { triggerQuickShare(); }
     else if (action === 'waShare') { openWhatsAppShare(); }
 
