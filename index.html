@@ -1,1641 +1,839 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Daily HQ — Routines & Bounties</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Daily HQ — Routines, Bounties & Wind-Down</title>
+<!-- Fullscreen PWA & Home Screen App Capable -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Daily HQ" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0F172A" />
+<meta name="application-name" content="Daily HQ" />
 
-  <!-- Fullscreen PWA & Home Screen App Meta Tags -->
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Daily HQ" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#080e1a" />
-  <meta name="application-name" content="Daily HQ" />
-
-  <!-- Inline SVG App Icons for iOS & Android Home Screen -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23080e1a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='url(%23g)' stroke-width='20'/%3E%3Cpath d='M160 264l64 64 128-144' fill='none' stroke='url(%23g)' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23080e1a'/%3E%3Cpath d='M160 264l64 64 128-144' fill='none' stroke='url(%23g)' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link id="dynamic-manifest" rel="manifest" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
+<!-- Google Fonts (Space Grotesk & Inter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          slate: { 850: '#1E293B', 900: '#0F172A' },
+          cyan: { 450: '#22D3EE' },
+          emerald: { 450: '#10B981' }
+        },
+        fontFamily: {
+          heading: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif']
         }
       }
     }
-  </script>
-  <style>
-    /* Strict Portrait Mobile Containment */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      background-color: #080e1a;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #080e1a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-
-    /* Modern Slate-Navy Card Surface */
-    .hq-card {
-      background: linear-gradient(155deg, rgba(16, 25, 46, 0.96), rgba(10, 17, 32, 0.98));
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-    }
-    .hq-card-active {
-      background: linear-gradient(155deg, rgba(17, 32, 58, 0.98), rgba(11, 20, 38, 0.99));
-      border: 1px solid rgba(6, 182, 212, 0.45);
-      box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.25), inset 0 1px 0 0 rgba(56, 189, 248, 0.15);
-    }
-
-    /* Tactile Round Button Glow & Spring */
-    .tactile-pill {
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .tactile-pill:active {
-      transform: scale(0.95);
-    }
-    .glow-burst-cyan {
-      box-shadow: 0 0 22px rgba(6, 182, 212, 0.75), 0 0 42px rgba(6, 182, 212, 0.35) !important;
-      border-color: #22d3ee !important;
-      transform: scale(1.03);
-    }
-    .glow-burst-emerald {
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.75), 0 0 42px rgba(16, 185, 129, 0.35) !important;
-      border-color: #34d399 !important;
-      transform: scale(1.02);
-    }
-    .glow-burst-amber {
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.75), 0 0 42px rgba(245, 158, 11, 0.35) !important;
-      border-color: #fbbf24 !important;
-      transform: scale(1.03);
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.72; }
-    }
-    .animate-pulse-soft {
-      animation: pulseSoft 2.2s ease-in-out infinite;
-    }
-    @keyframes slideDown {
-      0% { transform: translateY(-18px) scale(0.96); opacity: 0; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
-    .toast-pop {
-      animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-  </style>
+  }
+</script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; overflow-x: hidden; }
+  h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+  .glow-cyan { box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
+  .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  .animate-pop:active { animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+</style>
 </head>
-<body class="min-h-screen w-full max-w-full overflow-x-hidden antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="min-h-screen pb-24 selection:bg-cyan-400 selection:text-slate-900">
 
-  <!-- Floating Toast Banner -->
-  <div id="toast-container" class="fixed top-3 left-0 right-0 z-50 flex flex-col items-center gap-2 px-3 pointer-events-none max-w-full"></div>
-
-  <!-- Main Portrait Container -->
-  <div class="w-full max-w-md mx-auto px-3.5 pt-3 pb-28 flex flex-col gap-3.5 overflow-x-hidden">
-
-    <!-- Top Header: App Title + Profile Switcher + Compact XP Trigger Pill -->
-    <header class="w-full flex flex-col gap-2.5">
-      <div class="w-full flex items-center justify-between gap-2">
-        <!-- App Identity -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-md">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 id="header-app-title" class="text-base font-black tracking-tight text-white truncate">Daily HQ</h1>
-              <span id="time-sim-badge" class="hidden text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Sim Time</span>
-            </div>
-            <p id="header-date-line" class="text-[11px] text-slate-400 font-medium truncate">Tuesday • Today's Plan</p>
-          </div>
-        </div>
-
-        <!-- Right Controls: Live Clock + Sound + Compact Glowing XP Pill Button -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <div class="px-2.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono font-bold text-slate-200 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="live-clock">16:05</span>
-          </div>
-
-          <!-- Interactive Round XP Trigger Pill (Glows & Vibrates on Tap -> Opens Trophies Drawer) -->
-          <button id="xp-pill-btn" onclick="handleXpPillPress(this)" class="tactile-pill px-3 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 border border-cyan-400/45 text-xs font-extrabold text-cyan-200 flex items-center gap-1.5 shadow-sm">
-            <span class="text-amber-300 text-xs">⚡</span>
-            <span id="header-xp-value" class="font-mono">650</span>
-            <span class="text-[10px] text-cyan-300/90 font-bold">XP</span>
-          </button>
-        </div>
+  <!-- TOP HEADER (Always Visible) -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-900/85 border-b border-white/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-2.5">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 shadow-md">
+        HQ
       </div>
-
-      <!-- Kid Profile Switcher (Hidden when phone is locked to one child) -->
-      <div id="top-profile-bar" class="w-full flex items-center justify-between gap-2">
-        <!-- Populated dynamically -->
+      <div>
+        <h1 class="font-heading font-bold text-sm tracking-wide text-white uppercase">Daily HQ</h1>
+        <p class="text-[11px] text-slate-400" id="headerSubtext">Tuesday • Kayden's Desk</p>
       </div>
-    </header>
+    </div>
 
-    <!-- Primary View Area (Chronological Timeline First!) -->
-    <main id="main-content" class="w-full flex flex-col gap-3.5 overflow-x-hidden">
-      <!-- Populated dynamically based on active bottom tab -->
-    </main>
+    <!-- Live Time & XP Pill -->
+    <div class="flex items-center space-x-2">
+      <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
+        16:28
+      </div>
+      <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-cyan-400/30 text-xs font-bold text-cyan-400 glow-cyan animate-pop">
+        <span>⚡</span>
+        <span id="headerXp">650 XP</span>
+      </button>
+    </div>
+  </header>
 
+  <!-- PROFILE SWITCHER TABS (Hidden when Device Lock is active) -->
+  <div id="profileSwitcher" class="px-4 py-2 bg-slate-900/50 border-b border-white/5 flex space-x-2">
+    <button onclick="switchUser('kayden')" id="tabKayden" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400">
+      Kayden <span id="streakKayden" class="text-[10px] ml-1 bg-cyan-400/20 px-1.5 py-0.5 rounded-full">5d</span>
+    </button>
+    <button onclick="switchUser('connie')" id="tabConnie" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white">
+      Connie <span id="streakConnie" class="text-[10px] ml-1 bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded-full">6d</span>
+    </button>
   </div>
 
-  <!-- Fixed Bottom Thumb-Zone Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/92 backdrop-blur-md border-t border-slate-800/90 px-2 pt-2 pb-safe">
-    <div class="w-full max-w-md mx-auto grid grid-cols-4 gap-1.5 pb-1.5">
-      <button id="nav-today" onclick="switchTab('today', this)" class="tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
-        </svg>
-        <span>Today</span>
-      </button>
+  <!-- MAIN CONTENT AREA -->
+  <main id="todaySection" class="max-w-md mx-auto px-4 pt-4 space-y-6">
 
-      <button id="nav-bounties" onclick="switchTab('bounties', this)" class="tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition relative">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-        <span>Bounties</span>
-        <span id="nav-bounty-dot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-emerald-400"></span>
-      </button>
+    <!-- DAILY PROGRESS SUMMARY -->
+    <section class="bg-slate-850/90 rounded-2xl p-4 border border-white/10 shadow-lg">
+      <div class="flex justify-between items-end mb-2">
+        <span class="text-xs font-heading uppercase text-slate-400 tracking-wider">Today's Progress</span>
+        <span class="text-sm font-bold text-white"><span id="habitsCompleted">2</span>/9 (<span id="habitsPercent">22%</span>)</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
+        <div id="habitsProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 22%;"></div>
+      </div>
+      <div class="flex justify-between items-center mt-3 pt-3 border-t border-white/5">
+        <span class="text-xs font-body text-slate-400">Weekly Target Running Total</span>
+        <span class="text-sm font-heading font-extrabold text-emerald-400" id="weeklySpend">£4.30 / £10.00</span>
+      </div>
+    </section>
 
-      <button id="nav-trophies" onclick="switchTab('trophies', this)" class="tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-        </svg>
-        <span>Trophies</span>
-      </button>
+    <!-- ACTIVE ROUTINE PHASES (Chronological Timeline) -->
+    <div id="routinesContainer" class="space-y-5">
+      <!-- Generated dynamically in JS -->
+    </div>
 
-      <button id="nav-admin" onclick="switchTab('admin', this)" class="tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/>
-        </svg>
-        <span>Admin</span>
+  </main>
+
+  <!-- COMPONENT: PHOTO PROOF BOUNTIES -->
+  <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
+        <span>🎯</span><span>Bonus Bounties</span>
+      </h2>
+      <span class="text-xs text-slate-400">Attach proof to verify</span>
+    </div>
+    <div id="bountiesList" class="space-y-3">
+      <!-- Bounties injected here -->
+    </div>
+  </section>
+
+  <!-- BOTTOM THUMB-ZONE NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto p-3 backdrop-blur-lg bg-slate-900/90 border-t border-white/10">
+    <div class="grid grid-cols-3 gap-2">
+      <button onclick="showSection('today')" id="navToday" class="flex flex-col items-center py-2 rounded-xl text-cyan-400 transition">
+        <span class="text-lg">☀️</span>
+        <span class="text-[11px] font-medium mt-0.5">Today</span>
+      </button>
+      <button onclick="showSection('bounties')" id="navBounties" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
+        <span class="text-lg">🎯</span>
+        <span class="text-[11px] font-medium mt-0.5">Bounties</span>
+      </button>
+      <button onclick="showSection('admin')" id="navAdmin" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
+        <span class="text-lg">⚙️</span>
+        <span class="text-[11px] font-medium mt-0.5">Admin</span>
       </button>
     </div>
   </nav>
 
-  <!-- XP & Trophies Quick Drawer Modal (Triggered when tapping the glowing XP button) -->
-  <div id="xp-drawer-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3">
-    <div id="xp-drawer-content" class="w-full max-w-md rounded-3xl hq-card p-5 flex flex-col gap-4 border border-cyan-400/40 max-h-[85vh] overflow-y-auto">
-      <!-- Populated dynamically -->
-    </div>
-  </div>
+  <!-- DRAWER: RANKS, TROPHIES & PROGRESSION -->
+  <div id="xpDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-end">
+    <div class="w-full max-w-md mx-auto bg-slate-850 rounded-t-3xl p-6 border-t border-white/10 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-heading font-bold text-lg text-white uppercase flex items-center space-x-2">
+          <span>🏆</span><span id="rankTitleTitle">Rookie</span>
+        </h3>
+        <button onclick="closeXpDrawer()" class="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white text-xs px-2.5 py-1">Close</button>
+      </div>
 
-  <!-- Admin PIN Gate Modal -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-xs rounded-3xl hq-card p-5 flex flex-col gap-4 border border-cyan-400/35">
-      <div class="text-center">
-        <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
-          </svg>
+      <div class="flex items-center space-x-4 bg-slate-900 p-4 rounded-2xl border border-white/5 mb-6">
+        <div class="text-4xl">🎮</div>
+        <div>
+          <p class="font-heading text-xl font-bold text-white" id="rankName">Rookie Gamer</p>
+          <p class="text-xs text-cyan-400 font-medium">Next Tier: 1,000 XP</p>
         </div>
-        <h3 class="text-base font-black text-white">Parent Admin PIN</h3>
-        <p class="text-xs text-slate-400 mt-0.5">Default PIN is <strong class="text-cyan-300">1234</strong></p>
       </div>
-      <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full text-center font-mono text-2xl tracking-[0.5em] py-3 rounded-full bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
-      <p id="pin-error" class="hidden text-xs text-rose-400 text-center font-bold">Incorrect PIN — try 1234</p>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closePinModal()" class="tactile-pill py-2.5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold">Cancel</button>
-        <button onclick="verifyPin()" class="tactile-pill py-2.5 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">Unlock</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- Bounty Photo Proof Modal -->
-  <div id="proof-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm rounded-3xl hq-card p-5 flex flex-col gap-4 border border-emerald-400/40">
+      <!-- Progression Bar -->
+      <div class="mb-6">
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-slate-400">Level Progress</span>
+          <span class="text-white font-mono" id="xpCounterText">650 / 1000 XP</span>
+        </div>
+        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
+          <div id="xpBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 65%;"></div>
+        </div>
+      </div>
+
+      <!-- Achievement Badges -->
       <div>
-        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Claim Bonus Job</span>
-        <h3 id="proof-modal-title" class="text-base font-black text-white mt-0.5">Bathroom Deep Clean</h3>
-        <p class="text-xs text-slate-400 mt-1">Snap a quick photo or confirm completion to send for parent approval (+200 XP).</p>
-      </div>
-
-      <label class="w-full p-4 rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-400/60 bg-slate-900/60 flex flex-col items-center justify-center gap-2 cursor-pointer transition">
-        <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-          <circle cx="12" cy="13" r="3"/>
-        </svg>
-        <span id="proof-file-text" class="text-xs font-bold text-slate-300 text-center">Tap to Take Photo Proof</span>
-        <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onProofFileChange(event)" />
-      </label>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeProofModal()" class="tactile-pill py-2.5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold">Cancel</button>
-        <button onclick="submitBountyProof()" class="tactile-pill py-2.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">Send to Parent</button>
+        <h4 class="text-xs font-heading text-slate-400 uppercase tracking-wider mb-3">Unlocked Trophies</h4>
+        <div id="trophiesGrid" class="grid grid-cols-2 gap-3">
+          <!-- Trophies generated in JS -->
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Fullscreen PWA Install Guide Modal -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm rounded-3xl hq-card p-5 flex flex-col gap-4 border border-cyan-400/40">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-white">Install Fullscreen App</h3>
-        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
-      </div>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Install <strong class="text-white" id="install-app-name">Daily HQ</strong> to each child's phone home screen so it launches <strong>fullscreen with zero browser address bar</strong>:
-      </p>
-      <div class="flex flex-col gap-2.5 text-xs">
-        <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-          <div class="font-extrabold text-cyan-300 mb-0.5">Android (Chrome / Samsung)</div>
-          <p class="text-slate-300">Tap the <strong>⋮ Menu</strong> in the top-right corner → tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-          <div class="font-extrabold text-emerald-300 mb-0.5">iPhone / iPad (Safari)</div>
-          <p class="text-slate-300">Tap the <strong>Share button</strong> (square with upward arrow) at the bottom → scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
-        </div>
-      </div>
-      <button onclick="closeInstallModal()" class="tactile-pill w-full py-3 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">Got It</button>
-    </div>
-  </div>
+  <!-- ADMIN / PIN ENTRY MODAL -->
+  <section id="adminSection" class="hidden max-w-md mx-auto p-4 space-y-6">
+    <h2 class="font-heading font-bold text-lg text-white uppercase tracking-wider flex items-center space-x-2 border-b border-white/10 pb-2">
+      <span>⚙️</span><span>Parent Controls (Admin)</span>
+    </h2>
 
+    <!-- PIN Authentication Card -->
+    <div id="adminPinGate" class="bg-slate-850 p-6 rounded-2xl border border-white/10 text-center space-y-4">
+      <p class="text-sm font-medium text-slate-300">Enter Admin PIN to manage settings</p>
+      <!-- PIN Dots -->
+      <div class="flex justify-center space-x-3 my-4" id="pinDots">
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
+      </div>
+      <div id="pinAlert" class="text-xs text-rose-500 font-semibold hidden">Incorrect PIN. Try 1234.</div>
+      <!-- Numpad -->
+      <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
+        <button onclick="pinInput(1)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">1</button>
+        <button onclick="pinInput(2)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">2</button>
+        <button onclick="pinInput(3)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">3</button>
+        <button onclick="pinInput(4)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">4</button>
+        <button onclick="pinInput(5)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">5</button>
+        <button onclick="pinInput(6)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">6</button>
+        <button onclick="pinInput(7)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">7</button>
+        <button onclick="pinInput(8)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">8</button>
+        <button onclick="pinInput(9)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">9</button>
+        <button onclick="pinClear()" class="py-3 rounded-xl bg-slate-900 border border-white/10 text-xs font-bold text-slate-400">Clear</button>
+        <button onclick="pinInput(0)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">0</button>
+        <button onclick="pinSubmit()" class="py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Unlock</button>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Board -->
+    <div id="adminBoard" class="hidden space-y-6">
+      
+      <!-- Device Profile Lock -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+            <span>🔒</span><span>Device Profile Lock</span>
+          </span>
+          <span class="text-xs text-slate-400">Current: <span id="currentLockText" class="text-cyan-400 font-semibold">Unlocked</span></span>
+        </div>
+        <p class="text-xs text-slate-400">Lock this phone to one child so it opens straight into their routine without a profile switcher.</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setProfileLock('kayden')" id="lockBtnKayden" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Kayden</button>
+          <button onclick="setProfileLock('connie')" id="lockBtnConnie" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Connie</button>
+          <button onclick="setProfileLock('none')" id="lockBtnNone" class="py-2.5 rounded-xl bg-slate-800 border border-white/20 text-xs font-heading uppercase text-white font-bold">Unlocked</button>
+        </div>
+      </div>
+
+      <!-- Time-of-Day Alert Preview -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+          <span>🔔</span><span>Time-of-Day Alert Preview</span>
+        </span>
+        <p class="text-xs text-slate-400">Test Kayden's 8:40 AM school prompt, after-school reset, or evening wind-down.</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="simulateAlert('08:30')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">08:30 AM</button>
+          <button onclick="simulateAlert('15:45')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">03:45 PM</button>
+          <button onclick="simulateAlert('21:35')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">09:35 PM</button>
+          <button onclick="initLiveClock()" id="liveClockToggle" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400">Live Clock</button>
+        </div>
+      </div>
+
+      <!-- Bounty Approvals -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
+            <span>✅</span><span>Bounty Approvals</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-mono font-bold" id="bountyCountBadge">0</span>
+        </div>
+        <div id="adminBountiesQueue" class="space-y-2">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- HARD RESET SECTION -->
+      <div class="bg-rose-950/20 p-5 rounded-2xl border border-rose-500/30 space-y-3">
+        <span class="font-heading text-sm font-bold text-rose-400 uppercase flex items-center space-x-2">
+          <span>⚠️</span><span>Hard Reset App</span>
+        </span>
+        <p class="text-xs text-rose-200/80">
+          Wipes all test progress, tasks, XP, streaks, and balances permanently, starting fresh from zero.
+        </p>
+        <button id="hardResetBtn" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-heading font-bold text-white uppercase tracking-wider transition shadow-lg">
+          Reset All Family Data & Start Fresh
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT & STATE PERSISTENCE -->
   <script>
-    // =========================================================
-    // 1. DYNAMIC PWA MANIFEST GENERATOR (Fullscreen Standalone)
-    // =========================================================
-    function updateWebManifest(appTitle) {
-      const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23080e1a'/><path d='M160 264l64 64 128-144' fill='none' stroke='%2306b6d4' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
-      const iconUrl = `data:image/svg+xml,${iconSvg}`;
-      const manifest = {
-        name: appTitle || 'Daily HQ',
-        short_name: appTitle || 'Daily HQ',
-        start_url: '.',
-        display: 'fullscreen',
-        orientation: 'portrait',
-        background_color: '#080e1a',
-        theme_color: '#080e1a',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+    /* =================================================================
+       DATA STRUCTURE & STATE ENGINE
+       ================================================================= */
+    const STORAGE_KEY = 'daily_hq_state_v3';
+    const FRESH_RESET_FLAG = 'daily_hq_fresh_start';
+    
+    // Clean Day-1 state after Hard Reset
+    function getCleanState() {
+      return {
+        activeTab: 'today',
+        activeUser: 'kayden',
+        deviceLock: 'none',
+        liveClockActive: false,
+        xp: 0,
+        pinInput: '',
+        profiles: {
+          kayden: {
+            name: 'Kayden',
+            streak: 0,
+            weeklyTarget: 10.00,
+            currentSpend: 0.00,
+            morningCompleted: 0,
+            tasks: {
+              wakeUp: false,
+              brushTeeth: false,
+              getDressed: false,
+              breakfast: false,
+              homework: false,
+              roomTidy: false,
+              ps5Off: false,
+              deviceFree: false,
+              inBed: false
+            }
+          },
+          connie: {
+            name: 'Connie',
+            streak: 0,
+            weeklyTarget: 10.00,
+            currentSpend: 0.00,
+            morningCompleted: 0,
+            tasks: {
+              wakeUp: false,
+              brushTeeth: false,
+              getDressed: false,
+              breakfast: false,
+              homework: false,
+              roomTidy: false,
+              phoneDown: false,
+              deviceFree: false,
+              inBed: false
+            }
+          }
+        },
+        bounties: [
+          {
+            id: 'bathroom',
+            title: 'Bathroom Deep Clean',
+            desc: 'Wipe sink, taps, toilet, mirror. Put fresh towel out.',
+            reward: 2.50,
+            claimed: false,
+            user: null,
+            photo: null
+          },
+          {
+            id: 'kitchen',
+            title: 'Full House Mop',
+            desc: 'Sweep crumbs first, then mop kitchen & hallway floors.',
+            reward: 3.00,
+            claimed: false,
+            user: null,
+            photo: null
+          }
+        ],
+        trophies: [
+          { id: 'defender', name: 'Daily Defender', desc: 'Hit a 5-day streak', unlocked: false, icon: '🛡️' },
+          { id: 'champion', name: 'Chore Champion', desc: 'Clear all daily items', unlocked: false, icon: '👑' },
+          { id: 'winddown', name: 'Wind-Down Pro', desc: 'Complete 3 evening routines', unlocked: false, icon: '🌙' }
         ]
       };
-      try {
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestURL = URL.createObjectURL(blob);
-        document.getElementById('dynamic-manifest').setAttribute('href', manifestURL);
-      } catch (e) {}
     }
 
-    // =========================================================
-    // 2. HAPTICS (VIBRATION), GLOW & WEB AUDIO CHIMES
-    // =========================================================
-    let audioCtx = null;
-
-    function triggerHaptic(pattern = 35) {
-      try {
-        if (typeof navigator !== 'undefined' && navigator.vibrate) {
-          navigator.vibrate(pattern);
-        }
-      } catch (e) {}
-    }
-
-    function triggerGlowBurst(el, color = 'cyan') {
-      if (!el) return;
-      const cls = `glow-burst-${color}`;
-      el.classList.add(cls);
-      setTimeout(() => {
-        el.classList.remove(cls);
-      }, 320);
-    }
-
-    function playTone(type = 'tap') {
-      if (!state.soundEnabled) return;
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === 'tap') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(580, now);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-          osc.start(now);
-          osc.stop(now + 0.13);
-        } else if (type === 'check') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-          osc.start(now);
-          osc.stop(now + 0.27);
-        } else if (type === 'trophy') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.09);
-          osc.frequency.setValueAtTime(783.99, now + 0.18);
-          osc.frequency.setValueAtTime(1046.5, now + 0.27);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-          osc.start(now);
-          osc.stop(now + 0.53);
-        }
-      } catch (e) {}
-    }
-
-    // =========================================================
-    // 3. STATE & CHRONOLOGICAL DAILY ROUTINE DATA
-    // =========================================================
-    const STORAGE_KEY = 'daily_hq_state_v3';
-    const DEVICE_LOCK_KEY = 'daily_hq_device_lock';
-    const ADMIN_PIN = '1234';
-
-    const RANKS = [
-      { level: 1, name: 'Rookie', minXp: 0 },
-      { level: 2, name: 'Grinder', minXp: 500 },
-      { level: 3, name: 'Pro', minXp: 1000 },
-      { level: 4, name: 'All-Star', minXp: 1500 },
-      { level: 5, name: 'Legend', minXp: 2000 }
-    ];
-
-    const DEFAULT_STATE = {
-      appTitle: 'Daily HQ',
-      activeKid: 'kayden',
+    // Default demo state on initial load
+    let state = {
       activeTab: 'today',
-      adminUnlocked: false,
-      soundEnabled: true,
-      simulatedTime: null, // null = real clock, or '08:25', '15:45', '21:35'
-      expandedBlocks: {
-        morning: true,
-        after: true,
-        evening: true
-      },
-      kids: {
+      activeUser: 'kayden',
+      deviceLock: 'none',
+      liveClockActive: false,
+      xp: 650,
+      pinInput: '',
+      profiles: {
         kayden: {
           name: 'Kayden',
-          departureTime: '08:40', // Kayden gets the 8:40 AM school departure prompt!
-          hasSchoolDepartureAlert: true,
           streak: 5,
-          xp: 650,
           weeklyTarget: 10.00,
-          habitsMoney: 2.80,
-          bountiesMoney: 1.50,
-          bountiesCompleted: 1,
-          unlockedBadges: [],
-          tasks: [
-            // Morning Routine
-            { id: 'm1', block: 'morning', title: 'Wake up & make bed', timeHint: '07:45', done: true, xp: 50, money: 0.35 },
-            { id: 'm2', block: 'morning', title: 'Brush teeth & wash face', timeHint: '08:00', done: true, xp: 50, money: 0.35 },
-            { id: 'm3', block: 'morning', title: 'Get dressed & pack school bag', timeHint: '08:20', done: false, xp: 50, money: 0.35 },
-            { id: 'm4', block: 'morning', title: 'Breakfast & shoes on for 8:40', timeHint: '08:35', done: false, xp: 50, money: 0.35 },
-            // After-School Reset
-            { id: 'a1', block: 'after', title: 'Shoes & coat away in drop-zone', timeHint: '15:30', done: false, xp: 50, money: 0.35 },
-            { id: 'a2', block: 'after', title: 'Empty lunchbox & school bag', timeHint: '15:40', done: false, xp: 50, money: 0.35 },
-            { id: 'a3', block: 'after', title: 'Homework / reading check-in', timeHint: '16:15', done: false, xp: 50, money: 0.35 },
-            { id: 'a4', block: 'after', title: 'Tidy bedroom floor', timeHint: '17:00', done: false, xp: 50, money: 0.35 },
-            // Evening Wind-Down
-            { id: 'e1', block: 'evening', title: 'Laundry in basket', timeHint: '21:15', done: false, xp: 50, money: 0.35 },
-            { id: 'e2', block: 'evening', title: 'Brush teeth & wash face', timeHint: '21:35', done: false, xp: 50, money: 0.35 },
-            { id: 'e3', block: 'evening', title: 'PS5 & devices on charge downstairs (9:50)', timeHint: '21:50', done: false, xp: 50, money: 0.40 },
-            { id: 'e4', block: 'evening', title: 'In bed by 10:00 PM (TV/YouTube allowed)', timeHint: '22:00', done: false, xp: 50, money: 0.40 }
-          ]
+          currentSpend: 4.30,
+          morningCompleted: 2,
+          tasks: {
+            wakeUp: true,
+            brushTeeth: true,
+            getDressed: false,
+            breakfast: false,
+            homework: false,
+            roomTidy: false,
+            ps5Off: false,
+            deviceFree: false,
+            inBed: false
+          }
         },
         connie: {
           name: 'Connie',
-          departureTime: 'Early', // Connie leaves early — no 8:40 AM alert!
-          hasSchoolDepartureAlert: false,
           streak: 6,
-          xp: 800,
           weeklyTarget: 10.00,
-          habitsMoney: 3.15,
-          bountiesMoney: 2.00,
-          bountiesCompleted: 2,
-          unlockedBadges: [],
-          tasks: [
-            // Morning Routine (Early start)
-            { id: 'm1', block: 'morning', title: 'Wake up & make bed', timeHint: 'Early', done: true, xp: 50, money: 0.35 },
-            { id: 'm2', block: 'morning', title: 'Brush teeth & wash face', timeHint: 'Early', done: true, xp: 50, money: 0.35 },
-            { id: 'm3', block: 'morning', title: 'Get dressed & pack bag', timeHint: 'Early', done: true, xp: 50, money: 0.35 },
-            { id: 'm4', block: 'morning', title: 'Breakfast before early departure', timeHint: 'Early', done: true, xp: 50, money: 0.35 },
-            // After-School Reset
-            { id: 'a1', block: 'after', title: 'Shoes & coat away in drop-zone', timeHint: '15:30', done: true, xp: 50, money: 0.35 },
-            { id: 'a2', block: 'after', title: 'Empty lunchbox & school bag', timeHint: '15:45', done: false, xp: 50, money: 0.35 },
-            { id: 'a3', block: 'after', title: 'Homework / reading check-in', timeHint: '16:15', done: false, xp: 50, money: 0.35 },
-            { id: 'a4', block: 'after', title: 'Tidy bedroom floor', timeHint: '17:00', done: false, xp: 50, money: 0.35 },
-            // Evening Wind-Down
-            { id: 'e1', block: 'evening', title: 'Laundry in basket', timeHint: '21:15', done: false, xp: 50, money: 0.35 },
-            { id: 'e2', block: 'evening', title: 'Brush teeth & wash face', timeHint: '21:35', done: false, xp: 50, money: 0.35 },
-            { id: 'e3', block: 'evening', title: 'Devices on charge downstairs (9:50)', timeHint: '21:50', done: false, xp: 50, money: 0.40 },
-            { id: 'e4', block: 'evening', title: 'In bed by 10:00 PM (TV/YouTube allowed)', timeHint: '22:00', done: false, xp: 50, money: 0.40 }
-          ]
+          currentSpend: 2.50,
+          morningCompleted: 4,
+          tasks: {
+            wakeUp: true,
+            brushTeeth: true,
+            getDressed: true,
+            breakfast: true,
+            homework: true,
+            roomTidy: false,
+            phoneDown: false,
+            deviceFree: false,
+            inBed: false
+          }
         }
       },
       bounties: [
         {
-          id: 'b1',
+          id: 'bathroom',
           title: 'Bathroom Deep Clean',
-          desc: 'Wipe sink, taps, toilet, and mirror. Put fresh towel out.',
-          money: 2.50,
-          xp: 200,
-          status: 'available',
-          claimedBy: null,
-          proofNote: ''
+          desc: 'Wipe sink, taps, toilet, mirror. Put fresh towel out.',
+          reward: 2.50,
+          claimed: false,
+          user: null,
+          photo: null
         },
         {
-          id: 'b2',
+          id: 'kitchen',
           title: 'Full House Mop',
-          desc: 'Sweep crumbs first, then mop kitchen and hallway floors.',
-          money: 3.00,
-          xp: 200,
-          status: 'pending',
-          claimedBy: 'connie',
-          proofNote: 'Photo proof attached'
-        },
-        {
-          id: 'b3',
-          title: 'Garden & Dog Waste Tidy',
-          desc: 'Clear patio area, bag waste, and top up water bowl.',
-          money: 2.00,
-          xp: 200,
-          status: 'available',
-          claimedBy: null,
-          proofNote: ''
+          desc: 'Sweep crumbs first, then mop kitchen & hallway floors.',
+          reward: 3.00,
+          claimed: true,
+          user: 'connie',
+          photo: true
         }
+      ],
+      trophies: [
+        { id: 'defender', name: 'Daily Defender', desc: 'Hit a 5-day streak', unlocked: true, icon: '🛡️' },
+        { id: 'champion', name: 'Chore Champion', desc: 'Clear all daily items', unlocked: false, icon: '👑' },
+        { id: 'winddown', name: 'Wind-Down Pro', desc: 'Complete 3 evening routines', unlocked: false, icon: '🌙' }
       ]
     };
 
-    let state = loadState();
-    let pendingProofBountyId = null;
-    let pendingProofFilename = '';
-
+    // Load persisted state if exists
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { state = Object.assign(state, JSON.parse(saved)); } catch (e) { console.error(e); }
+      }
+      applyDeviceLock();
+      render();
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getLockedKid() {
-      try {
-        return localStorage.getItem(DEVICE_LOCK_KEY);
-      } catch (e) {
-        return null;
+    /* =================================================================
+       CORE RENDERING PIPELINE
+       ================================================================= */
+    function render() {
+      updateHeader();
+      updateProfileButtons();
+      calculateProgress();
+      renderRoutines();
+      renderBounties();
+      renderAdminQueue();
+    }
+
+    function updateHeader() {
+      const user = state.profiles[state.activeUser];
+      document.getElementById('headerXp').textContent = `${state.xp} XP`;
+      document.getElementById('headerSubtext').textContent = `Tuesday • ${user.name}'s Desk`;
+      document.getElementById('streakKayden').textContent = `${state.profiles.kayden.streak}d`;
+      document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
+
+      let rankText = "Rookie Gamer";
+      if (state.xp >= 1000) rankText = "Grinder Pro";
+      if (state.xp >= 2500) rankText = "Elite Master";
+      if (state.xp >= 5000) rankText = "All-Star Legend";
+      document.getElementById('rankName').textContent = rankText;
+      document.getElementById('xpCounterText').textContent = `${state.xp} / 1000 XP`;
+      const xpPercent = Math.min((state.xp / 1000) * 100, 100);
+      document.getElementById('xpBar').style.width = `${xpPercent}%`;
+
+      const grid = document.getElementById('trophiesGrid');
+      grid.innerHTML = state.trophies.map(t => `
+        <div class="p-3 rounded-xl bg-slate-900 border ${t.unlocked ? 'border-cyan-400/40 opacity-100' : 'border-white/5 opacity-40'} flex items-center space-x-3">
+          <span class="text-xl">${t.icon}</span>
+          <div>
+            <p class="text-xs font-bold text-white">${t.name}</p>
+            <p class="text-[10px] text-slate-400">${t.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateProfileButtons() {
+      if (state.deviceLock !== 'none') return;
+      const kBtn = document.getElementById('tabKayden');
+      const cBtn = document.getElementById('tabConnie');
+      if (state.activeUser === 'kayden') {
+        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400';
+        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
+      } else {
+        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-amber-400/40 bg-amber-500/15 text-amber-400';
+        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
       }
     }
 
-    function setLockedKid(kidKey) {
-      try {
-        if (kidKey) {
-          localStorage.setItem(DEVICE_LOCK_KEY, kidKey);
-          state.activeKid = kidKey;
-          showToast(`Phone locked to ${state.kids[kidKey].name}'s profile!`, 'cyan');
-        } else {
-          localStorage.removeItem(DEVICE_LOCK_KEY);
-          showToast('Phone profile lock removed.', 'amber');
-        }
-        saveState();
-        renderAll();
-      } catch (e) {}
+    function calculateProgress() {
+      const user = state.profiles[state.activeUser];
+      const items = Object.values(user.tasks);
+      const completed = items.filter(i => i).length;
+      const total = items.length;
+      const pct = Math.round((completed / total) * 100);
+
+      document.getElementById('habitsCompleted').textContent = completed;
+      document.getElementById('habitsPercent').textContent = `${pct}%`;
+      document.getElementById('habitsProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('weeklySpend').textContent = `£${user.currentSpend.toFixed(2)} / £${user.weeklyTarget.toFixed(2)}`;
+      saveState();
     }
 
-    // =========================================================
-    // 4. TIME-OF-DAY ENGINE & KAYDEN'S 8:40 AM ALERT
-    // =========================================================
-    function getCurrentMinutesAndStr() {
-      if (state.simulatedTime) {
-        const [hh, mm] = state.simulatedTime.split(':').map(Number);
-        return { hours: hh, mins: mm, totalMins: hh * 60 + mm, str: state.simulatedTime };
-      }
-      const now = new Date();
-      const hh = now.getHours();
-      const mm = now.getMinutes();
-      return {
-        hours: hh,
-        mins: mm,
-        totalMins: hh * 60 + mm,
-        str: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`
-      };
+    function renderRoutines() {
+      const container = document.getElementById('routinesContainer');
+      const user = state.profiles[state.activeUser];
+      const isKayden = state.activeUser === 'kayden';
+
+      container.innerHTML = `
+        <!-- MORNING ROUTINE -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-4">
+          <div class="flex justify-between items-center border-b border-white/5 pb-3">
+            <div>
+              <h2 class="font-heading font-bold text-base text-white uppercase flex items-center space-x-2">
+                <span>🌅</span><span>Morning Routine</span>
+              </h2>
+              <p class="text-[11px] text-slate-400">Set up the day calmly before leaving</p>
+            </div>
+            
+            ${isKayden ? `
+              <div class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center space-x-1.5 animate-pulse">
+                <span class="text-base">⏰</span>
+                <span class="text-xs font-heading font-bold text-amber-400">LEAVE AT 8:40 AM</span>
+              </div>
+            ` : `
+              <span class="text-xs text-slate-400">Early Departure</span>
+            `}
+          </div>
+
+          <div class="space-y-3">
+            ${createRoutineItem('wakeUp', 'Wake up & make bed', '07:45', user.tasks.wakeUp)}
+            ${createRoutineItem('brushTeeth', 'Brush teeth & wash face', '08:00', user.tasks.brushTeeth)}
+            ${createRoutineItem('getDressed', 'Get dressed & pack school bag', '08:20', user.tasks.getDressed)}
+            ${createRoutineItem('breakfast', 'Breakfast & shoes on for school', '08:35', user.tasks.breakfast)}
+          </div>
+        </section>
+
+        <!-- AFTER-SCHOOL RESET -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex items-center space-x-2 border-b border-white/5 pb-3">
+            <span class="text-lg">🎒</span>
+            <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">After-School Reset</h2>
+          </div>
+          ${createRoutineItem('homework', 'Homework & quiet check-in', '15:15', user.tasks.homework)}
+          ${createRoutineItem('roomTidy', 'Drop-zone reset: shoes & bag tidy', '16:30', user.tasks.roomTidy)}
+        </section>
+
+        <!-- EVENING WIND-DOWN -->
+        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
+          <div class="flex items-center space-x-2 border-b border-white/5 pb-3">
+            <span class="text-lg">🌙</span>
+            <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">Evening Wind-Down</h2>
+          </div>
+          ${isKayden ? createRoutineItem('ps5Off', 'PS5 Off & Controller Docked', '21:50', user.tasks.ps5Off) : createRoutineItem('phoneDown', 'Mobile Phone on Charge', '21:50', user.tasks.phoneDown)}
+          ${createRoutineItem('deviceFree', 'Device-free prep & brush teeth', '22:00', user.tasks.deviceFree)}
+          ${createRoutineItem('inBed', 'In bed by 10:00 PM (TV/film allowed)', '22:30', user.tasks.inBed)}
+        </section>
+      `;
     }
 
-    function getActiveTimeBlock() {
-      const { totalMins } = getCurrentMinutesAndStr();
-      // Morning: 05:00 (300) to 11:59 (719)
-      // After-School: 12:00 (720) to 19:29 (1169)
-      // Evening Wind-Down: 19:30 (1170) onwards or before 05:00
-      if (totalMins >= 300 && totalMins < 720) return 'morning';
-      if (totalMins >= 720 && totalMins < 1170) return 'after';
-      return 'evening';
-    }
-
-    function getKaydenMorningAlertHtml() {
-      const { totalMins } = getCurrentMinutesAndStr();
-      const targetMins = 8 * 60 + 40; // 8:40 AM = 520 mins
-      const diff = targetMins - totalMins;
-
-      // Show prominent morning alert during morning hours (06:30 to 09:15) OR whenever morning block is viewed
-      const isMorningWindow = totalMins >= 390 && totalMins <= 555;
-      let statusLine = 'Leave house at 8:40 AM sharp';
-      let badgeText = '8:40 AM School Run';
-      let urgentStyle = 'border-amber-400/50 bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-slate-900/90';
-
-      if (diff > 0 && diff <= 60) {
-        statusLine = `Leave in ${diff} min${diff === 1 ? '' : 's'} — bag, teeth & shoes ready!`;
-        badgeText = diff <= 15 ? `LEAVE IN ${diff}M!` : '8:40 AM DEPARTURE';
-        if (diff <= 15) {
-          urgentStyle = 'border-rose-400/70 bg-gradient-to-r from-rose-500/25 via-amber-500/20 to-slate-900/95 animate-pulse-soft';
-        }
-      } else if (diff <= 0 && diff >= -25) {
-        statusLine = '8:40 AM departure time! Head out the door now.';
-        badgeText = 'OUT THE DOOR!';
-        urgentStyle = 'border-rose-400/70 bg-gradient-to-r from-rose-500/25 via-amber-500/20 to-slate-900/95';
-      }
-
+    function createRoutineItem(id, taskName, timestamp, isDone) {
       return `
-        <div class="w-full p-3 rounded-2xl border ${urgentStyle} flex items-center justify-between gap-2.5 mb-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-md">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
+        <div onclick="toggleTask('${id}')" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${isDone ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/5'} transition cursor-pointer">
+          <div class="flex items-center space-x-3">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center ${isDone ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
+              ${isDone ? '✓' : ''}
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">${badgeText}</span>
-                ${isMorningWindow ? '<span class="text-[10px] font-bold text-amber-300">Active Prompt</span>' : ''}
-              </div>
-              <p class="text-xs font-extrabold text-white mt-1 leading-snug">${statusLine}</p>
+            <div>
+              <p class="text-sm font-medium ${isDone ? 'line-through text-slate-500' : 'text-white'}">${taskName}</p>
+              <p class="text-[11px] font-mono text-slate-400">${timestamp}</p>
             </div>
           </div>
+          <span class="text-xs font-mono font-bold text-cyan-400">+50 XP</span>
         </div>
       `;
     }
 
-    // =========================================================
-    // 5. RANKS, TROPHIES & TOASTS
-    // =========================================================
-    function getRankInfo(xp) {
-      let current = RANKS[0];
-      let next = RANKS[1];
-      for (let i = 0; i < RANKS.length; i++) {
-        if (xp >= RANKS[i].minXp) {
-          current = RANKS[i];
-          next = RANKS[i + 1] || { level: current.level + 1, name: 'Mythic', minXp: current.minXp + 500 };
-        }
-      }
-      const progress = xp - current.minXp;
-      const span = next.minXp - current.minXp;
-      const pct = Math.min(100, Math.round((progress / span) * 100));
-      return { current, next, progress, span, pct };
-    }
-
-    function getKidTrophies(kid) {
-      const doneCount = kid.tasks.filter(t => t.done).length;
-      const totalCount = kid.tasks.length;
-      const morningTeeth = kid.tasks.find(t => t.id === 'm2')?.done;
-      const eveningTeeth = kid.tasks.find(t => t.id === 'e2')?.done;
-
-      return [
-        {
-          id: 'daily_defender',
-          name: 'Daily Defender',
-          desc: 'Hit a 7-day routine streak',
-          status: `${Math.min(kid.streak, 7)}/7 Days`,
-          unlocked: kid.streak >= 7,
-          icon: '🛡️'
-        },
-        {
-          id: 'chore_champion',
-          name: 'Chore Champion',
-          desc: 'Complete 100% of daily habits',
-          status: `${doneCount}/${totalCount} Done`,
-          unlocked: doneCount === totalCount,
-          icon: '🏆'
-        },
-        {
-          id: 'bounty_hunter',
-          name: 'Bounty Hunter',
-          desc: 'Complete a paid bonus bounty',
-          status: `${kid.bountiesCompleted} Claimed`,
-          unlocked: kid.bountiesCompleted >= 1,
-          icon: '🎯'
-        },
-        {
-          id: 'minty_fresh',
-          name: 'Minty Fresh',
-          desc: 'Brush teeth morning & evening',
-          status: `${(morningTeeth ? 1 : 0) + (eveningTeeth ? 1 : 0)}/2 Today`,
-          unlocked: Boolean(morningTeeth && eveningTeeth),
-          icon: '✨'
-        }
-      ];
-    }
-
-    function evaluateBadges(kidKey) {
-      const kid = state.kids[kidKey];
-      const trophies = getKidTrophies(kid);
-      if (!kid.unlockedBadges) kid.unlockedBadges = [];
-
-      trophies.forEach(t => {
-        if (t.unlocked && !kid.unlockedBadges.includes(t.id)) {
-          kid.unlockedBadges.push(t.id);
-          triggerHaptic([45, 50, 75]);
-          playTone('trophy');
-          showToast(`${t.icon} Trophy Unlocked: ${t.name}!`, 'amber');
-        }
-      });
-    }
-
-    function showToast(text, accent = 'cyan') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        cyan: 'border-cyan-400/70 bg-slate-900/95 text-cyan-200',
-        emerald: 'border-emerald-400/70 bg-slate-900/95 text-emerald-200',
-        amber: 'border-amber-400/80 bg-slate-900/95 text-amber-200'
-      };
-      toast.className = `toast-pop w-full max-w-sm px-4 py-2.5 rounded-full border shadow-2xl flex items-center justify-between gap-2 text-xs font-extrabold ${styles[accent] || styles.cyan}`;
-      toast.innerHTML = `<span class="truncate">${text}</span><span class="text-[10px] uppercase opacity-70 shrink-0">${state.appTitle}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-10px)';
-        toast.style.transition = 'all 0.22s ease';
-        setTimeout(() => toast.remove(), 240);
-      }, 2800);
-    }
-
-    // =========================================================
-    // 6. TACTILE INTERACTIONS (Tasks, XP Pill, Nav, Bounties)
-    // =========================================================
-    function toggleTask(kidKey, taskId, btnEl) {
-      const kid = state.kids[kidKey];
-      const task = kid.tasks.find(t => t.id === taskId);
-      if (!task) return;
-
-      const prevLvl = getRankInfo(kid.xp).current.level;
-      task.done = !task.done;
-
-      triggerHaptic(35);
-      if (task.done) {
-        kid.xp += task.xp;
-        kid.habitsMoney = Number((kid.habitsMoney + task.money).toFixed(2));
-        triggerGlowBurst(btnEl, 'emerald');
-        playTone('check');
-        showToast(`+${task.xp} XP • +£${task.money.toFixed(2)} unlocked!`, 'emerald');
-
-        const newLvl = getRankInfo(kid.xp).current.level;
-        if (newLvl > prevLvl) {
-          setTimeout(() => {
-            triggerHaptic([50, 40, 80]);
-            playTone('trophy');
-            showToast(`⚡ Rank Up! Level ${newLvl} ${getRankInfo(kid.xp).current.name}!`, 'amber');
-          }, 350);
-        }
-        evaluateBadges(kidKey);
+    function toggleTask(id) {
+      triggerHaptic();
+      const user = state.profiles[state.activeUser];
+      user.tasks[id] = !user.tasks[id];
+      if (user.tasks[id]) {
+        state.xp += 50;
       } else {
-        kid.xp = Math.max(0, kid.xp - task.xp);
-        kid.habitsMoney = Math.max(0, Number((kid.habitsMoney - task.money).toFixed(2)));
-        playTone('tap');
+        state.xp = Math.max(0, state.xp - 50);
       }
-
       saveState();
-      // Slight delay so the tactile glow & spring animation is visibly felt before re-render
-      setTimeout(() => renderAll(), 170);
+      render();
     }
 
-    function toggleBlockCollapse(blockKey, btnEl) {
-      triggerHaptic(20);
-      triggerGlowBurst(btnEl, 'cyan');
-      playTone('tap');
-      state.expandedBlocks[blockKey] = !state.expandedBlocks[blockKey];
-      saveState();
-      setTimeout(() => renderAll(), 120);
-    }
-
-    function handleXpPillPress(btnEl) {
-      triggerHaptic(35);
-      triggerGlowBurst(btnEl, 'cyan');
-      playTone('tap');
-      setTimeout(() => openXpDrawer(), 140);
-    }
-
-    function switchTab(tabName, btnEl) {
-      triggerHaptic(30);
-      if (btnEl) triggerGlowBurst(btnEl, 'cyan');
-      playTone('tap');
-
-      if (tabName === 'admin' && !state.adminUnlocked) {
-        openPinModal();
-        return;
-      }
-
-      state.activeTab = tabName;
-      saveState();
-      setTimeout(() => renderAll(), 120);
-    }
-
-    function switchKid(kidKey, btnEl) {
-      const locked = getLockedKid();
-      if (locked && locked !== kidKey) {
-        showToast(`Phone is locked to ${state.kids[locked].name}.`, 'amber');
-        return;
-      }
-      triggerHaptic(30);
-      if (btnEl) triggerGlowBurst(btnEl, 'cyan');
-      playTone('tap');
-      state.activeKid = kidKey;
-      saveState();
-      setTimeout(() => renderAll(), 120);
-    }
-
-    // XP Drawer Modal
-    function openXpDrawer() {
-      const kid = state.kids[state.activeKid];
-      const rank = getRankInfo(kid.xp);
-      const trophies = getKidTrophies(kid);
-      const drawer = document.getElementById('xp-drawer-modal');
-      const content = document.getElementById('xp-drawer-content');
-
-      content.innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-black text-xs">
-              LVL ${rank.current.level} • ${rank.current.name}
+    function renderBounties() {
+      const container = document.getElementById('bountiesList');
+      container.innerHTML = state.bounties.map(b => `
+        <div class="p-4 rounded-2xl bg-slate-850 border border-white/10 space-y-3">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-heading font-bold text-sm text-white">${b.title}</h3>
+              <p class="text-xs text-slate-400 mt-0.5">${b.desc}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-heading font-bold">
+              +£${b.reward.toFixed(2)}
             </span>
-            <span class="text-sm font-mono font-extrabold text-cyan-300">${kid.xp} XP</span>
           </div>
-          <button onclick="closeXpDrawer()" class="tactile-pill w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold">✕</button>
-        </div>
 
-        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2">
-          <div class="flex justify-between text-xs font-bold">
-            <span class="text-slate-300">${kid.name}'s Progress to ${rank.next.name}</span>
-            <span class="text-cyan-300">${rank.progress} / ${rank.span} XP</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-slate-950 p-0.5 border border-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: ${rank.pct}%"></div>
-          </div>
-          <div class="text-[11px] text-slate-400 flex justify-between">
-            <span>Daily task: <strong class="text-emerald-400">+50 XP</strong></span>
-            <span>Bonus bounty: <strong class="text-amber-300">+200 XP</strong></span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          ${trophies.map(t => `
-            <div class="p-3 rounded-2xl border ${t.unlocked ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900/70 border-slate-800 opacity-70'} flex flex-col gap-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xl">${t.icon}</span>
-                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${t.unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-                  ${t.unlocked ? 'Unlocked' : t.status}
-                </span>
-              </div>
-              <div class="text-xs font-extrabold text-white">${t.name}</div>
-              <div class="text-[10px] text-slate-400 leading-tight">${t.desc}</div>
+          ${b.claimed ? `
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs text-amber-300">
+              <span>Status: Pending Parent Approval</span>
+              <span class="capitalize font-bold">by ${b.user}</span>
             </div>
-          `).join('')}
+          ` : `
+            <button onclick="claimBounty('${b.id}')" class="w-full py-2.5 rounded-xl bg-cyan-400 text-slate-900 font-heading font-bold text-xs uppercase tracking-wider glow-cyan animate-pop">
+              Mark Complete & Attach Proof
+            </button>
+          `}
         </div>
-
-        <button onclick="closeXpDrawer(); switchTab('trophies');" class="tactile-pill w-full py-3 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">
-          Open Full Trophies & Sibling League
-        </button>
-      `;
-
-      drawer.classList.remove('hidden');
-      drawer.classList.add('flex');
+      `).join('');
     }
 
-    function closeXpDrawer() {
-      const drawer = document.getElementById('xp-drawer-modal');
-      drawer.classList.add('hidden');
-      drawer.classList.remove('flex');
-    }
-
-    // Bounty Proof Modal
-    function openProofModal(bountyId, btnEl) {
-      triggerHaptic(35);
-      if (btnEl) triggerGlowBurst(btnEl, 'emerald');
-      const bounty = state.bounties.find(b => b.id === bountyId);
-      if (!bounty || bounty.status !== 'available') return;
-      pendingProofBountyId = bountyId;
-      pendingProofFilename = '';
-      document.getElementById('proof-modal-title').textContent = `${bounty.title} (+£${bounty.money.toFixed(2)} • +${bounty.xp} XP)`;
-      document.getElementById('proof-file-text').textContent = 'Tap to Take Photo Proof';
-      const m = document.getElementById('proof-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeProofModal() {
-      const m = document.getElementById('proof-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-      pendingProofBountyId = null;
-    }
-
-    function onProofFileChange(e) {
-      const file = e.target.files?.[0];
-      if (file) {
-        pendingProofFilename = file.name;
-        document.getElementById('proof-file-text').textContent = `📸 Attached: ${file.name}`;
-      }
-    }
-
-    function submitBountyProof() {
-      if (!pendingProofBountyId) return;
-      const bounty = state.bounties.find(b => b.id === pendingProofBountyId);
-      if (!bounty) return;
-      bounty.status = 'pending';
-      bounty.claimedBy = state.activeKid;
-      bounty.proofNote = pendingProofFilename ? `Photo: ${pendingProofFilename}` : 'Completed on device';
-      triggerHaptic(40);
-      playTone('check');
-      showToast('Sent to Parent for approval!', 'emerald');
-      closeProofModal();
-      saveState();
-      renderAll();
-    }
-
-    // Admin Actions
-    function openPinModal() {
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-error').classList.add('hidden');
-      const m = document.getElementById('pin-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      setTimeout(() => document.getElementById('pin-input').focus(), 100);
-    }
-
-    function closePinModal() {
-      const m = document.getElementById('pin-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function verifyPin() {
-      const val = document.getElementById('pin-input').value.trim();
-      if (val === ADMIN_PIN) {
-        state.adminUnlocked = true;
-        state.activeTab = 'admin';
-        closePinModal();
-        triggerHaptic(40);
-        playTone('check');
+    function claimBounty(id) {
+      triggerHaptic();
+      const b = state.bounties.find(x => x.id === id);
+      if (b) {
+        b.claimed = true;
+        b.user = state.activeUser;
+        state.xp += 200;
         saveState();
-        renderAll();
-      } else {
-        triggerHaptic([40, 40, 40]);
-        document.getElementById('pin-error').classList.remove('hidden');
+        render();
       }
+    }
+
+    function renderAdminQueue() {
+      const queue = document.getElementById('adminBountiesQueue');
+      const pending = state.bounties.filter(b => b.claimed);
+      document.getElementById('bountyCountBadge').textContent = pending.length;
+
+      if (pending.length === 0) {
+        queue.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No proofs awaiting review.</p>`;
+        return;
+      }
+
+      queue.innerHTML = pending.map(b => `
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-white">${b.title}</p>
+            <p class="text-[10px] text-slate-400">Claimed by ${b.user}</p>
+          </div>
+          <div class="space-x-1">
+            <button onclick="approveBounty('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Approve</button>
+            <button onclick="rejectBounty('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Reject</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function approveBounty(id) {
+      triggerHaptic();
       const b = state.bounties.find(x => x.id === id);
-      if (!b || b.status !== 'pending') return;
-      const kidKey = b.claimedBy || 'kayden';
-      const kid = state.kids[kidKey];
-      b.status = 'approved';
-      kid.bountiesMoney = Number((kid.bountiesMoney + b.money).toFixed(2));
-      kid.bountiesCompleted += 1;
-      kid.xp += b.xp;
-      triggerHaptic([40, 40, 70]);
-      playTone('trophy');
-      showToast(`Approved! ${kid.name} got +£${b.money.toFixed(2)} & +${b.xp} XP`, 'emerald');
-      evaluateBadges(kidKey);
-      saveState();
-      renderAll();
+      if (b) {
+        const owner = state.profiles[b.user];
+        if (owner) owner.currentSpend += b.reward;
+        b.claimed = false;
+        b.user = null;
+        saveState();
+        render();
+      }
     }
 
     function rejectBounty(id) {
+      triggerHaptic();
       const b = state.bounties.find(x => x.id === id);
-      if (!b) return;
-      b.status = 'available';
-      b.claimedBy = null;
-      b.proofNote = '';
-      showToast('Returned bounty to Available pool.', 'amber');
-      saveState();
-      renderAll();
+      if (b) {
+        b.claimed = false;
+        b.user = null;
+        saveState();
+        render();
+      }
     }
 
-    function updateAppTitle(e) {
-      e.preventDefault();
-      const val = document.getElementById('admin-app-title').value.trim();
-      if (!val) return;
-      state.appTitle = val;
-      document.title = `${val} — Routines & Bounties`;
-      updateWebManifest(val);
-      showToast(`App renamed to "${val}"!`, 'cyan');
-      saveState();
-      renderAll();
-    }
-
-    function setSimulatedTime(timeStr) {
-      triggerHaptic(25);
-      state.simulatedTime = timeStr;
-      if (timeStr === '08:30') state.expandedBlocks.morning = true;
-      if (timeStr === '15:45') state.expandedBlocks.after = true;
-      if (timeStr === '21:35') state.expandedBlocks.evening = true;
-      saveState();
-      renderAll();
-      showToast(timeStr ? `Previewing clock at ${timeStr}` : 'Switched back to live clock', 'amber');
-    }
-
-    function addCustomTask(e) {
-      e.preventDefault();
-      const kidKey = document.getElementById('new-task-kid').value;
-      const block = document.getElementById('new-task-block').value;
-      const title = document.getElementById('new-task-title').value.trim();
-      const timeHint = document.getElementById('new-task-time').value.trim() || 'Daily';
-      if (!title) return;
-
-      const targets = kidKey === 'both' ? ['kayden', 'connie'] : [kidKey];
-      targets.forEach(k => {
-        state.kids[k].tasks.push({
-          id: 't_' + Date.now() + '_' + k,
-          block,
-          title,
-          timeHint,
-          done: false,
-          xp: 50,
-          money: 0.35
-        });
+    /* =================================================================
+       NAVIGATION & UI TRIGGERS
+       ================================================================= */
+    function showSection(sec) {
+      triggerHaptic();
+      document.getElementById('profileSwitcher').style.display = (state.deviceLock === 'none' && sec !== 'admin') ? 'flex' : 'none';
+      
+      const views = ['today', 'bounties', 'admin'];
+      views.forEach(v => {
+        document.getElementById(`${v}Section`).classList.add('hidden');
+        document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-slate-400 transition';
       });
 
-      document.getElementById('new-task-title').value = '';
-      playTone('check');
-      showToast(`Added "${title}" to ${block} routine!`, 'cyan');
+      document.getElementById(`${sec}Section`).classList.remove('hidden');
+      document.getElementById(`nav${sec.charAt(0).toUpperCase() + sec.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-cyan-400 transition';
+    }
+
+    function switchUser(userKey) {
+      triggerHaptic();
+      state.activeUser = userKey;
       saveState();
-      renderAll();
+      render();
     }
 
-    function removeTask(kidKey, taskId) {
-      state.kids[kidKey].tasks = state.kids[kidKey].tasks.filter(t => t.id !== taskId);
-      saveState();
-      renderAll();
+    function triggerHaptic() {
+      if ('vibrate' in navigator) navigator.vibrate(15);
     }
 
-    function addNewBounty(e) {
-      e.preventDefault();
-      const title = document.getElementById('admin-bounty-title').value.trim();
-      const desc = document.getElementById('admin-bounty-desc').value.trim() || 'Complete task and attach photo proof.';
-      const money = parseFloat(document.getElementById('admin-bounty-money').value) || 2.00;
-      if (!title) return;
-
-      state.bounties.unshift({
-        id: 'b_' + Date.now(),
-        title,
-        desc,
-        money,
-        xp: 200,
-        status: 'available',
-        claimedBy: null,
-        proofNote: ''
-      });
-
-      document.getElementById('admin-bounty-title').value = '';
-      document.getElementById('admin-bounty-desc').value = '';
-      playTone('check');
-      showToast(`Created bounty "${title}" (+£${money.toFixed(2)})`, 'emerald');
-      saveState();
-      renderAll();
-    }
-
-    function resetKidDay(kidKey) {
-      state.kids[kidKey].tasks.forEach(t => t.done = false);
-      showToast(`Reset daily checklist for ${state.kids[kidKey].name}.`, 'cyan');
-      saveState();
-      renderAll();
-    }
-
-    function addKidStreak(kidKey) {
-      state.kids[kidKey].streak += 1;
-      evaluateBadges(kidKey);
-      showToast(`${state.kids[kidKey].name} streak: ${state.kids[kidKey].streak} days!`, 'amber');
-      saveState();
-      renderAll();
-    }
-
-    function copySyncCode() {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-      const input = document.getElementById('sync-code-box');
-      input.value = code;
-      input.select();
-      try {
-        document.execCommand('copy');
-        showToast('Sync code copied! Paste on other device.', 'emerald');
-      } catch (e) {
-        showToast('Select and copy the code in the box.', 'cyan');
-      }
-    }
-
-    function importSyncCode() {
-      const raw = document.getElementById('sync-code-box').value.trim();
-      if (!raw) return;
-      try {
-        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (decoded && decoded.kids) {
-          state = decoded;
-          saveState();
-          renderAll();
-          showToast('Family data synced successfully!', 'emerald');
-        }
-      } catch (e) {
-        showToast('Invalid sync code.', 'amber');
-      }
-    }
-
-    function openInstallModal() {
-      document.getElementById('install-app-name').textContent = state.appTitle;
-      const m = document.getElementById('install-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeInstallModal() {
-      const m = document.getElementById('install-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    // =========================================================
-    // 7. RENDERING VIEWS (Chronological Today First!)
-    // =========================================================
-    function renderHeaderAndNav() {
-      const locked = getLockedKid();
-      if (locked && state.activeKid !== locked) {
-        state.activeKid = locked;
-      }
-
-      const kid = state.kids[state.activeKid];
-      const timeInfo = getCurrentMinutesAndStr();
-
-      document.getElementById('header-app-title').textContent = state.appTitle;
-      document.getElementById('live-clock').textContent = timeInfo.str;
-      document.getElementById('header-xp-value').textContent = kid.xp;
-      document.getElementById('time-sim-badge').classList.toggle('hidden', !state.simulatedTime);
-
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const todayName = days[new Date().getDay()];
-      document.getElementById('header-date-line').textContent = `${todayName} • ${kid.name}'s Daily Plan`;
-
-      // Top Profile Switcher Bar
-      const topBar = document.getElementById('top-profile-bar');
-      if (locked) {
-        topBar.innerHTML = `
-          <div class="w-full px-3.5 py-2 rounded-full bg-slate-900/90 border border-cyan-500/30 flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2 font-extrabold text-cyan-300">
-              <span>📱</span>
-              <span>${kid.name}'s Phone</span>
-            </div>
-            <div class="flex items-center gap-2 text-[11px] font-bold text-slate-300">
-              <span class="text-amber-300">🔥 ${kid.streak}d streak</span>
-              <span>•</span>
-              <span class="text-emerald-400">£${(kid.habitsMoney + kid.bountiesMoney).toFixed(2)}</span>
-            </div>
-          </div>
-        `;
-      } else {
-        topBar.innerHTML = `
-          <div class="w-full p-1 rounded-full bg-slate-900/95 border border-slate-800 grid grid-cols-2 gap-1.5">
-            ${['kayden', 'connie'].map(k => {
-              const active = state.activeKid === k;
-              const kObj = state.kids[k];
-              return `
-                <button onclick="switchKid('${k}', this)" class="tactile-pill py-2 px-3 rounded-full text-xs font-extrabold flex items-center justify-between gap-1.5 transition ${active ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25' : 'text-slate-300 hover:bg-slate-800/70'}">
-                  <span class="truncate">${kObj.name}</span>
-                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full ${active ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-amber-300'}">
-                    🔥${kObj.streak}d
-                  </span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      // Bottom Thumb Navigation Active Styling
-      const tabs = ['today', 'bounties', 'trophies', 'admin'];
-      tabs.forEach(t => {
-        const btn = document.getElementById(`nav-${t}`);
-        if (!btn) return;
-        if (state.activeTab === t) {
-          btn.className = 'tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-black bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25';
-        } else {
-          btn.className = 'tactile-pill py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-slate-200';
-        }
-      });
-
-      const hasAvailBounty = state.bounties.some(b => b.status === 'available');
-      document.getElementById('nav-bounty-dot').classList.toggle('hidden', !hasAvailBounty);
-    }
-
-    function renderTodayView() {
-      const kidKey = state.activeKid;
-      const kid = state.kids[kidKey];
-      const activeBlock = getActiveTimeBlock();
-
-      const totalTasks = kid.tasks.length;
-      const doneTasks = kid.tasks.filter(t => t.done).length;
-      const pctDone = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-      const totalEarned = Number((kid.habitsMoney + kid.bountiesMoney).toFixed(2));
-
-      const blocks = [
-        {
-          key: 'morning',
-          title: 'Morning Routine',
-          timeWindow: kid.hasSchoolDepartureAlert ? 'Leave at 8:40 AM' : 'Early Departure',
-          icon: '☀️',
-          accent: 'amber',
-          bannerHtml: kid.hasSchoolDepartureAlert ? getKaydenMorningAlertHtml() : ''
-        },
-        {
-          key: 'after',
-          title: 'After-School Reset',
-          timeWindow: '3:30 PM – 6:00 PM',
-          icon: '🎒',
-          accent: 'cyan',
-          bannerHtml: ''
-        },
-        {
-          key: 'evening',
-          title: 'Evening Wind-Down',
-          timeWindow: 'Screens off 9:50 • Bed 10:00',
-          icon: '🌙',
-          accent: 'indigo',
-          bannerHtml: ''
-        }
-      ];
-
-      return `
-        <!-- Compact Day Progress & Allowance Summary Bar -->
-        <section class="w-full rounded-3xl hq-card p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-black text-white truncate">Today's Progress</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-extrabold">
-                ${doneTasks}/${totalTasks} (${pctDone}%)
-              </span>
-            </div>
-            <div class="text-xs font-extrabold text-slate-300 shrink-0">
-              <span class="text-white font-black">£${totalEarned.toFixed(2)}</span> / £${kid.weeklyTarget.toFixed(2)}
-            </div>
-          </div>
-
-          <div class="w-full h-2.5 rounded-full bg-slate-950 p-0.5 border border-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: ${pctDone}%"></div>
-          </div>
-        </section>
-
-        <!-- Chronological Daily Blocks (Morning -> After-School -> Evening) -->
-        ${blocks.map(b => {
-          const tasks = kid.tasks.filter(t => t.block === b.key);
-          const blockDone = tasks.filter(t => t.done).length;
-          const isCurrentPhase = activeBlock === b.key;
-          const isExpanded = state.expandedBlocks[b.key];
-
-          return `
-            <section class="w-full rounded-3xl p-4 flex flex-col gap-3 transition ${isCurrentPhase ? 'hq-card-active' : 'hq-card'}">
-              <!-- Block Header (Tap round toggle button to collapse/expand) -->
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700/80 flex items-center justify-center text-lg shrink-0">
-                    ${b.icon}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <h2 class="text-sm font-black text-white truncate">${b.title}</h2>
-                      ${isCurrentPhase ? `
-                        <span class="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 text-[9px] font-black uppercase tracking-wider">
-                          Now
-                        </span>
-                      ` : ''}
-                    </div>
-                    <p class="text-[11px] text-slate-400 font-medium truncate">${b.timeWindow}</p>
-                  </div>
-                </div>
-
-                <button onclick="toggleBlockCollapse('${b.key}', this)" class="tactile-pill px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-extrabold text-slate-200 flex items-center gap-1.5 shrink-0">
-                  <span class="${blockDone === tasks.length && tasks.length > 0 ? 'text-emerald-400' : 'text-cyan-300'}">${blockDone}/${tasks.length}</span>
-                  <svg class="w-3.5 h-3.5 text-slate-400 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </button>
-              </div>
-
-              ${isExpanded ? `
-                <div class="flex flex-col gap-2">
-                  ${b.bannerHtml}
-                  ${tasks.map(t => `
-                    <button onclick="toggleTask('${kidKey}', '${t.id}', this)" class="tactile-pill w-full text-left p-3 rounded-full border flex items-center justify-between gap-3 ${t.done ? 'bg-emerald-950/40 border-emerald-500/50' : 'bg-slate-900/85 border-slate-800 hover:border-slate-700'}">
-                      <div class="flex items-center gap-3 min-w-0">
-                        <!-- Circular Tactile Check Button -->
-                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emerald-400 border-emerald-300 text-slate-950 shadow-md shadow-emerald-500/30' : 'bg-slate-950 border-slate-600 text-transparent'}">
-                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                          </svg>
-                        </div>
-                        <div class="min-w-0">
-                          <div class="text-xs sm:text-sm font-bold leading-snug truncate ${t.done ? 'line-through text-emerald-200/80' : 'text-slate-100'}">${t.title}</div>
-                          <div class="text-[10px] text-slate-400 font-medium">${t.timeHint}</div>
-                        </div>
-                      </div>
-
-                      <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${t.done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-cyan-300'}">
-                        +${t.xp} XP
-                      </span>
-                    </button>
-                  `).join('')}
-                </div>
-              ` : ''}
-            </section>
-          `;
-        }).join('')}
-      `;
-    }
-
-    function renderBountiesView() {
-      const kid = state.kids[state.activeKid];
-      return `
-        <section class="w-full rounded-3xl hq-card p-4 flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-black text-white">Up-for-Grabs Bounties</h2>
-            <p class="text-xs text-slate-400">Extra jobs for bonus pocket money + 200 XP</p>
-          </div>
-          <div class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-black shrink-0">
-            +£${kid.bountiesMoney.toFixed(2)} Earned
-          </div>
-        </section>
-
-        <div class="flex flex-col gap-3">
-          ${state.bounties.map(b => {
-            let statusPill = '';
-            let btnHtml = '';
-
-            if (b.status === 'available') {
-              statusPill = `<span class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-extrabold shrink-0">Available</span>`;
-              btnHtml = `
-                <button onclick="openProofModal('${b.id}', this)" class="tactile-pill w-full py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
-                  <span>📸</span>
-                  <span>Claim & Send Photo Proof</span>
-                </button>
-              `;
-            } else if (b.status === 'pending') {
-              const who = b.claimedBy ? state.kids[b.claimedBy].name : 'Kid';
-              statusPill = `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold shrink-0">Pending (${who})</span>`;
-              btnHtml = `
-                <div class="w-full py-2.5 px-4 rounded-full bg-slate-900 border border-slate-800 text-center text-xs font-bold text-slate-400">
-                  Waiting for Parent Approval
-                </div>
-              `;
-            } else {
-              const who = b.claimedBy ? state.kids[b.claimedBy].name : 'Kid';
-              statusPill = `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold shrink-0">Approved (${who})</span>`;
-              btnHtml = `
-                <div class="w-full py-2.5 px-4 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-center text-xs font-extrabold text-emerald-300">
-                  ✓ Paid +£${b.money.toFixed(2)} & +${b.xp} XP
-                </div>
-              `;
-            }
-
-            return `
-              <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <h3 class="text-sm font-black text-white">${b.title}</h3>
-                    <div class="flex items-center gap-2 mt-1">
-                      <span class="text-sm font-black text-emerald-400">+£${b.money.toFixed(2)}</span>
-                      <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[10px] font-extrabold">+${b.xp} XP</span>
-                    </div>
-                  </div>
-                  ${statusPill}
-                </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${b.desc}</p>
-                ${btnHtml}
-              </section>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderTrophiesView() {
-      const kid = state.kids[state.activeKid];
-      const rank = getRankInfo(kid.xp);
-      const trophies = getKidTrophies(kid);
-
-      const k = state.kids.kayden;
-      const c = state.kids.connie;
-      const kPct = Math.round((k.tasks.filter(t => t.done).length / k.tasks.length) * 100);
-      const cPct = Math.round((c.tasks.filter(t => t.done).length / c.tasks.length) * 100);
-      const leader = k.xp > c.xp ? 'kayden' : c.xp > k.xp ? 'connie' : 'tie';
-
-      return `
-        <!-- Rank & XP Card -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">${kid.name}'s Rank</span>
-              <h2 class="text-lg font-black text-white">Level ${rank.current.level} ${rank.current.name}</h2>
-            </div>
-            <div class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 font-mono text-sm font-black text-cyan-300">
-              ${kid.xp} XP
-            </div>
-          </div>
-
-          <div class="w-full h-3 rounded-full bg-slate-950 p-0.5 border border-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: ${rank.pct}%"></div>
-          </div>
-          <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
-            <span>${rank.progress} / ${rank.span} XP to ${rank.next.name}</span>
-            <span>🔥 ${kid.streak}-Day Streak</span>
-          </div>
-        </section>
-
-        <!-- Sibling Face-Off Leaderboard -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-black text-white">⚔️ Sibling League Face-Off</h3>
-            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Live Standings</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-2xl bg-slate-900/90 border ${leader === 'kayden' ? 'border-amber-400/60' : 'border-slate-800'} flex flex-col gap-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-white">Kayden</span>
-                ${leader === 'kayden' ? '<span class="text-xs">👑</span>' : ''}
-              </div>
-              <div class="text-base font-mono font-black text-cyan-300">${k.xp} XP</div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Today:</span><strong class="text-white">${kPct}%</strong></div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Streak:</span><strong class="text-amber-300">🔥 ${k.streak}d</strong></div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Trophies:</span><strong class="text-emerald-300">${getKidTrophies(k).filter(t => t.unlocked).length}/4</strong></div>
-            </div>
-
-            <div class="p-3 rounded-2xl bg-slate-900/90 border ${leader === 'connie' ? 'border-amber-400/60' : 'border-slate-800'} flex flex-col gap-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-white">Connie</span>
-                ${leader === 'connie' ? '<span class="text-xs">👑</span>' : ''}
-              </div>
-              <div class="text-base font-mono font-black text-cyan-300">${c.xp} XP</div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Today:</span><strong class="text-white">${cPct}%</strong></div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Streak:</span><strong class="text-amber-300">🔥 ${c.streak}d</strong></div>
-              <div class="text-[11px] text-slate-400 flex justify-between"><span>Trophies:</span><strong class="text-emerald-300">${getKidTrophies(c).filter(t => t.unlocked).length}/4</strong></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Achievement Trophies Grid -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-black text-white">🏆 Achievement Trophies</h3>
-            <span class="text-xs font-extrabold text-amber-300">${trophies.filter(t => t.unlocked).length}/${trophies.length}</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            ${trophies.map(t => `
-              <div class="p-3 rounded-2xl border flex flex-col justify-between gap-2 ${t.unlocked ? 'bg-gradient-to-br from-amber-500/20 to-slate-900 border-amber-400/50' : 'bg-slate-900/60 border-slate-800 opacity-75'}">
-                <div class="flex items-center justify-between">
-                  <span class="text-2xl">${t.icon}</span>
-                  <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${t.unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-                    ${t.unlocked ? 'Unlocked' : t.status}
-                  </span>
-                </div>
-                <div>
-                  <div class="text-xs font-extrabold text-white">${t.name}</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5 leading-snug">${t.desc}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    function renderAdminView() {
-      const locked = getLockedKid();
-      const pendingBounties = state.bounties.filter(b => b.status === 'pending');
-
-      return `
-        <!-- Admin Top Bar -->
-        <section class="w-full rounded-3xl hq-card p-4 flex items-center justify-between gap-2 border-cyan-400/40">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">Parent Controls (PIN: 1234)</span>
-            <h2 class="text-base font-black text-white">Admin & Setup</h2>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="openInstallModal()" class="tactile-pill px-3 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold">
-              📲 Install App
-            </button>
-            <button onclick="state.adminUnlocked = false; switchTab('today');" class="tactile-pill px-3 py-2 rounded-full bg-slate-800 text-slate-200 text-xs font-bold">
-              Lock
-            </button>
-          </div>
-        </section>
-
-        <!-- Device Profile Lock ("Lock to My Phone") -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div>
-            <h3 class="text-sm font-black text-white">📱 Device Profile Lock</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Lock this phone to one child so it opens straight into their routine without a profile switcher.</p>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="setLockedKid('kayden')" class="tactile-pill py-2.5 px-2 rounded-full text-xs font-extrabold border ${locked === 'kayden' ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">
-              Kayden
-            </button>
-            <button onclick="setLockedKid('connie')" class="tactile-pill py-2.5 px-2 rounded-full text-xs font-extrabold border ${locked === 'connie' ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">
-              Connie
-            </button>
-            <button onclick="setLockedKid(null)" class="tactile-pill py-2.5 px-2 rounded-full text-xs font-extrabold border ${!locked ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">
-              Unlocked
-            </button>
-          </div>
-        </section>
-
-        <!-- Time-of-Day & 8:40 AM Alert Simulator -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div>
-            <h3 class="text-sm font-black text-white">⏰ Time-of-Day Alert Preview</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Test Kayden's 8:40 AM school prompt, after-school reset, or evening wind-down.</p>
-          </div>
-          <div class="grid grid-cols-4 gap-1.5">
-            <button onclick="setSimulatedTime('08:30')" class="tactile-pill py-2 px-1 rounded-full text-[11px] font-extrabold border ${state.simulatedTime === '08:30' ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-900 text-slate-300 border-slate-800'}">
-              08:30 AM
-            </button>
-            <button onclick="setSimulatedTime('15:45')" class="tactile-pill py-2 px-1 rounded-full text-[11px] font-extrabold border ${state.simulatedTime === '15:45' ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-800'}">
-              03:45 PM
-            </button>
-            <button onclick="setSimulatedTime('21:35')" class="tactile-pill py-2 px-1 rounded-full text-[11px] font-extrabold border ${state.simulatedTime === '21:35' ? 'bg-indigo-400 text-slate-950 border-indigo-300' : 'bg-slate-900 text-slate-300 border-slate-800'}">
-              09:35 PM
-            </button>
-            <button onclick="setSimulatedTime(null)" class="tactile-pill py-2 px-1 rounded-full text-[11px] font-extrabold border ${!state.simulatedTime ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-900 text-slate-300 border-slate-800'}">
-              Live Clock
-            </button>
-          </div>
-        </section>
-
-        <!-- Pending Bounty Approvals -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-black text-white">✅ Bounty Approvals</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">${pendingBounties.length}</span>
-          </div>
-          ${pendingBounties.length === 0 ? `
-            <p class="text-xs text-slate-400 text-center py-2.5 bg-slate-900/60 rounded-2xl border border-slate-800">No bounties waiting for review.</p>
-          ` : pendingBounties.map(b => {
-            const who = b.claimedBy ? state.kids[b.claimedBy].name : 'Kid';
-            return `
-              <div class="p-3 rounded-2xl bg-slate-900/90 border border-amber-400/40 flex flex-col gap-2">
-                <div class="text-xs font-extrabold text-white">${b.title} — <span class="text-amber-300">${who}</span></div>
-                <div class="text-[11px] text-slate-400">+£${b.money.toFixed(2)} • +${b.xp} XP • ${b.proofNote}</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button onclick="rejectBounty('${b.id}')" class="tactile-pill py-2 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">Reject</button>
-                  <button onclick="approveBounty('${b.id}')" class="tactile-pill py-2 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">Approve</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </section>
-
-        <!-- Streak & Daily Checklist Controls -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <h3 class="text-sm font-black text-white">🔄 Daily Reset & Streaks</h3>
-          ${['kayden', 'connie'].map(k => {
-            const kid = state.kids[k];
-            return `
-              <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-extrabold text-white">${kid.name} (🔥 ${kid.streak}d)</div>
-                  <div class="text-[11px] text-slate-400">${kid.xp} XP • £${(kid.habitsMoney + kid.bountiesMoney).toFixed(2)}</div>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="addKidStreak('${k}')" class="tactile-pill px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold">+1 Streak</button>
-                  <button onclick="resetKidDay('${k}')" class="tactile-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-bold">Reset Day</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </section>
-
-        <!-- Add Routine Task -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <h3 class="text-sm font-black text-white">➕ Add Routine Step</h3>
-          <form onsubmit="addCustomTask(event)" class="flex flex-col gap-2">
-            <div class="grid grid-cols-2 gap-2">
-              <select id="new-task-kid" class="px-3 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white font-semibold">
-                <option value="both">Both Kids</option>
-                <option value="kayden">Kayden Only</option>
-                <option value="connie">Connie Only</option>
-              </select>
-              <select id="new-task-block" class="px-3 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white font-semibold">
-                <option value="morning">Morning Routine</option>
-                <option value="after">After-School Reset</option>
-                <option value="evening">Evening Wind-Down</option>
-              </select>
-            </div>
-            <input id="new-task-title" type="text" required placeholder="Task name (e.g. Pack PE kit)" class="w-full px-3.5 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white" />
-            <div class="flex gap-2">
-              <input id="new-task-time" type="text" placeholder="Time (e.g. 08:15)" class="w-28 px-3.5 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white" />
-              <button type="submit" class="tactile-pill flex-1 py-2.5 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">Add Step (+50 XP)</button>
-            </div>
-          </form>
-        </section>
-
-        <!-- Create New Bounty -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <h3 class="text-sm font-black text-white">💰 Create Bonus Bounty</h3>
-          <form onsubmit="addNewBounty(event)" class="flex flex-col gap-2">
-            <input id="admin-bounty-title" type="text" required placeholder="Bounty title (e.g. Vacuum Stairs)" class="w-full px-3.5 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white" />
-            <input id="admin-bounty-desc" type="text" placeholder="Short instructions..." class="w-full px-3.5 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs text-white" />
-            <div class="flex gap-2">
-              <input id="admin-bounty-money" type="number" step="0.25" min="0.50" value="2.00" class="w-28 px-3.5 py-2.5 rounded-full bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-400" />
-              <button type="submit" class="tactile-pill flex-1 py-2.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">Post Bounty (+200 XP)</button>
-            </div>
-          </form>
-        </section>
-
-        <!-- App Title & Cross-Device Sync -->
-        <section class="w-full rounded-3xl hq-card p-4 flex flex-col gap-3">
-          <h3 class="text-sm font-black text-white">🏷️ App Name & Device Sync</h3>
-          <form onsubmit="updateAppTitle(event)" class="flex gap-2">
-            <input id="admin-app-title" type="text" value="${state.appTitle}" class="flex-1 px-3.5 py-2 rounded-full bg-slate-950 border border-slate-800 text-xs text-white font-bold" />
-            <button type="submit" class="tactile-pill px-4 py-2 rounded-full bg-slate-800 text-cyan-300 text-xs font-extrabold border border-slate-700">Rename</button>
-          </form>
-
-          <div class="pt-2 border-t border-slate-800 flex flex-col gap-2">
-            <p class="text-[11px] text-slate-400">Copy sync code to share updates between Kayden's, Connie's, and Parent's phones:</p>
-            <input id="sync-code-box" type="text" placeholder="Tap Copy Sync Code or paste code here..." class="w-full px-3.5 py-2 rounded-full bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300" />
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="copySyncCode()" class="tactile-pill py-2 rounded-full bg-slate-800 text-slate-200 text-xs font-extrabold">Copy Sync Code</button>
-              <button onclick="importSyncCode()" class="tactile-pill py-2 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold">Load Sync Code</button>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    function renderAll() {
-      renderHeaderAndNav();
-      const main = document.getElementById('main-content');
-      if (state.activeTab === 'bounties') {
-        main.innerHTML = renderBountiesView();
-      } else if (state.activeTab === 'trophies') {
-        main.innerHTML = renderTrophiesView();
-      } else if (state.activeTab === 'admin' && state.adminUnlocked) {
-        main.innerHTML = renderAdminView();
-      } else {
-        main.innerHTML = renderTodayView();
-      }
-    }
-
-    // Initialize App
-    window.addEventListener('DOMContentLoaded', () => {
-      updateWebManifest(state.appTitle);
-      renderAll();
-      setInterval(() => {
-        if (!state.simulatedTime) {
-          renderHeaderAndNav();
-        }
-      }, 15000);
+    /* =================================================================
+       XP DRAWER CONTROLS
+       ================================================================= */
+    document.getElementById('xpPillBtn').addEventListener('click', () => {
+      triggerHaptic();
+      document.getElementById('xpDrawer').classList.remove('hidden');
     });
+
+    function closeXpDrawer() {
+      document.getElementById('xpDrawer').classList.add('hidden');
+    }
+
+    /* =================================================================
+       PARENT ADMIN SECURITY & LOCK
+       ================================================================= */
+    function pinInput(num) {
+      triggerHaptic();
+      if (state.pinInput.length < 4) {
+        state.pinInput += num;
+        updatePinDots();
+      }
+    }
+
+    function pinClear() {
+      triggerHaptic();
+      state.pinInput = '';
+      updatePinDots();
+      document.getElementById('pinAlert').classList.add('hidden');
+    }
+
+    function updatePinDots() {
+      const dots = document.getElementById('pinDots').children;
+      for (let i = 0; i < 4; i++) {
+        dots[i].style.backgroundColor = i < state.pinInput.length ? '#22D3EE' : '#1E293B';
+      }
+    }
+
+    function pinSubmit() {
+      triggerHaptic();
+      if (state.pinInput === '1234') {
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminBoard').classList.remove('hidden');
+        pinClear();
+      } else {
+        document.getElementById('pinAlert').classList.remove('hidden');
+        pinClear();
+      }
+    }
+
+    function setProfileLock(key) {
+      triggerHaptic();
+      state.deviceLock = key;
+      document.getElementById('currentLockText').textContent = key.toUpperCase();
+      applyDeviceLock();
+      saveState();
+      render();
+    }
+
+    function applyDeviceLock() {
+      if (state.deviceLock === 'none') {
+        document.getElementById('profileSwitcher').style.display = 'flex';
+      } else {
+        document.getElementById('profileSwitcher').style.display = 'none';
+        state.activeUser = state.deviceLock;
+      }
+    }
+
+    /* =================================================================
+       TIME-OF-DAY ALERT SIMULATOR
+       ================================================================= */
+    function simulateAlert(timeStr) {
+      triggerHaptic();
+      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]\nDaily HQ: Time for your next transition! Check off your tasks in the app.`);
+    }
+
+    let clockInterval = null;
+    function initLiveClock() {
+      triggerHaptic();
+      const clockBtn = document.getElementById('liveClockToggle');
+      state.liveClockActive = !state.liveClockActive;
+      
+      if (state.liveClockActive) {
+        clockBtn.className = 'py-2 rounded-xl bg-slate-800 border border-white/20 text-[11px] font-heading text-slate-400';
+        clockBtn.textContent = 'Stop Clock';
+        const update = () => {
+          const now = new Date();
+          document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 5);
+        };
+        update();
+        clockInterval = setInterval(update, 1000);
+      } else {
+        clearInterval(clockInterval);
+        clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
+        clockBtn.textContent = 'Live Clock';
+        document.getElementById('liveClock').textContent = '16:28';
+      }
+    }
+
+    /* =================================================================
+       HARD RESET TRIGGER
+       ================================================================= */
+    document.getElementById('hardResetBtn').addEventListener('click', () => {
+      triggerHaptic();
+      if (confirm('Are you sure? This will reset all tasks, XP, streaks, and balances back to zero so you can start fresh.')) {
+        state = getCleanState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        window.location.reload();
+      }
+    });
+
+    /* =================================================================
+       INITIALIZE ON LAUNCH
+       ================================================================= */
+    window.onload = function() {
+      loadState();
+    };
   </script>
 </body>
 </html>
