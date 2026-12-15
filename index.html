@@ -1,1939 +1,1847 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Daily HQ — Routines, Bonus Jobs & Reward Shop</title>
-<!-- Fullscreen PWA & Home Screen App Capable -->
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Daily HQ" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#0F172A" />
-<meta name="application-name" content="Daily HQ" />
-
-<!-- Google Fonts (Space Grotesk & Inter) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<!-- Tailwind CSS via CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          slate: { 850: '#1E293B', 900: '#0F172A' },
-          cyan: { 450: '#22D3EE' },
-          emerald: { 450: '#10B981' }
-        },
-        fontFamily: {
-          heading: ['"Space Grotesk"', 'sans-serif'],
-          body: ['"Inter"', 'sans-serif']
-        }
-      }
-    }
-  }
-</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Daily HQ — Family Routine & Cash XP</title>
 <style>
-  * { -webkit-tap-highlight-color: transparent; }
-  body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; overflow-x: hidden; }
-  h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
-  .glow-cyan { box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
-  .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-  .glow-amber { box-shadow: 0 0 15px rgba(251, 191, 36, 0.35); }
-  .glow-purple { box-shadow: 0 0 15px rgba(168, 85, 247, 0.35); }
-  @keyframes pop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-    100% { transform: scale(1); }
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --surface-3: #334155;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.16);
+    --radius: 16px;
+    --radius-sm: 11px;
   }
-  .animate-pop:active { animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 14px 14px 88px;
+  }
+
+  /* Header & Profile Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand-badge {
+    width: 36px; height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 14px rgba(56,189,248,0.28);
+  }
+  .brand h1 {
+    margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .brand .sub {
+    font-size: 11.5px; color: var(--muted);
+  }
+
+  .profile-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .profile-pill {
+    flex: 1 1 auto;
+    min-width: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.15s ease;
+  }
+  .profile-pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .profile-pill.admin-pill.active {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+  .pill-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  /* Banner Alerts */
+  .banner {
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .banner.payday {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(34, 197, 94, 0.14));
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+  .banner.feedback {
+    background: var(--red-soft);
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  .banner-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 800; font-size: 13.5px; margin-bottom: 4px;
+  }
+  .banner p {
+    margin: 0; font-size: 12.5px; color: #e2e8f0;
+  }
+  .banner-actions {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px;
+  }
+
+  /* Summary Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .stat-label {
+    font-size: 11.5px; color: var(--muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .stat-val {
+    font-size: 22px; font-weight: 800; margin: 2px 0;
+    letter-spacing: -0.02em;
+  }
+  .stat-sub {
+    font-size: 11.5px; color: var(--muted);
+  }
+  .progress-bar {
+    height: 7px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 7px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Section & Cards */
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .badge.green { background: var(--green-soft); color: #4ade80; }
+  .badge.amber { background: var(--amber-soft); color: #fbbf24; }
+  .badge.blue { background: var(--accent-soft); color: #7dd3fc; }
+  .badge.red { background: var(--red-soft); color: #f87171; }
+  .badge.purple { background: var(--purple-soft); color: #d8b4fe; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 9px;
+  }
+
+  /* Routine Items */
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .task-row.done {
+    opacity: 0.72;
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.07);
+  }
+  .check-circle {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--muted);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px; font-weight: 900;
+    color: #fff;
+  }
+  .task-row.done .check-circle {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .task-body { flex: 1; min-width: 0; }
+  .task-title {
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .task-row.done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .task-desc {
+    font-size: 12px; color: var(--muted); margin-top: 2px;
+  }
+
+  /* Bonus Jobs */
+  .job-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 9px;
+  }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .job-title {
+    font-weight: 800; font-size: 14.5px;
+  }
+  .job-xp {
+    font-weight: 800;
+    font-size: 13px;
+    color: #4ade80;
+    background: var(--green-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .job-rule {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin: 5px 0 8px;
+  }
+  .job-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.15s ease;
+    color: #fff;
+    background: var(--surface-3);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: #0284c7; }
+  .btn-green { background: #16a34a; }
+  .btn-amber { background: #d97706; }
+  .btn-red { background: #dc2626; }
+  .btn-purple { background: #7e22ce; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-block { width: 100%; }
+
+  /* Cash Shop Grid */
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .shop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .shop-cash {
+    font-size: 26px; font-weight: 900; color: #4ade80;
+  }
+  .shop-cost {
+    font-size: 12.5px; color: var(--muted); font-weight: 700; margin: 2px 0 10px;
+  }
+
+  /* Bottom Kid Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    z-index: 40;
+  }
+  .bottom-nav-inner {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+  }
+  .nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 10px 6px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .nav-btn.active { color: var(--accent); }
+  .nav-icon { font-size: 17px; }
+
+  /* FULL-SCREEN ADMIN OVERLAY */
+  .admin-fullscreen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .admin-inner {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px 14px 90px;
+    flex: 1;
+  }
+  .admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .admin-header h2 {
+    margin: 0; font-size: 17px; font-weight: 800;
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* Compact Top Overview Strip inside Admin */
+  .overview-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ov-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+  }
+  .ov-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 13px; margin-bottom: 4px;
+  }
+  .ov-line {
+    font-size: 11.5px; color: #cbd5e1;
+    display: flex; justify-content: space-between;
+    margin-top: 2px;
+  }
+  .ov-line span:last-child { font-weight: 700; color: #fff; }
+
+  /* Admin Tabs */
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 6px 0;
+    z-index: 10;
+  }
+  .admin-tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+  }
+  .admin-tab.active {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+    color: #fff;
+  }
+  .tab-count {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    margin-left: 3px;
+  }
+
+  /* Forms */
+  .field { margin-bottom: 9px; }
+  .field label {
+    display: block; font-size: 11.5px; font-weight: 700;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Modal (PIN & Reject Reasons) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    z-index: 200;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 16px; }
+  .reason-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.selected {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: #fca5a5;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 74px; left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    z-index: 300;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .hidden { display: none !important; }
 </style>
 </head>
-<body class="min-h-screen pb-24 selection:bg-cyan-400 selection:text-slate-900">
+<body>
+<div id="app"></div>
+<div id="toast" class="toast hidden"></div>
 
-  <!-- TOP HEADER (Always Visible) -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-900/85 border-b border-white/10 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center space-x-2.5">
-      <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 shadow-md">
-        HQ
-      </div>
-      <div>
-        <h1 class="font-heading font-bold text-sm tracking-wide text-white uppercase">Daily HQ</h1>
-        <p class="text-[11px] text-slate-400" id="headerSubtext">Today • Kayden's Desk</p>
-      </div>
-    </div>
+<script>
+(function() {
+  const STORAGE_KEY = 'daily_hq_v3_state';
 
-    <!-- Live Time & Active Child's XP Pill -->
-    <div class="flex items-center space-x-2">
-      <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
-        19:55
-      </div>
-      <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-purple-400/40 text-xs font-bold text-purple-300 glow-purple animate-pop">
-        <span>⚡</span>
-        <span id="headerXp">0 XP</span>
-      </button>
-    </div>
-  </header>
+  function getTodayStr(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return d.toISOString().slice(0, 10);
+  }
 
-  <!-- PROFILE SWITCHER TABS (Hidden when Device Lock is active) -->
-  <div id="profileSwitcher" class="px-4 py-2 bg-slate-900/50 border-b border-white/5 flex space-x-2">
-    <button onclick="switchUser('kayden')" id="tabKayden" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400">
-      Kayden <span id="streakKayden" class="text-[10px] ml-1 bg-cyan-400/20 px-1.5 py-0.5 rounded-full">0d</span>
-    </button>
-    <button onclick="switchUser('connie')" id="tabConnie" class="flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white">
-      Connie <span id="streakConnie" class="text-[10px] ml-1 bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded-full">0d</span>
-    </button>
-  </div>
+  // Pay cycle runs Sat -> Fri (Friday is Cash Payday; Sat & Sun roll into next Friday's payout)
+  function getPayCycleKey(dateObj = new Date()) {
+    const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const day = d.getDay(); // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
+    // Days until upcoming Friday (0 if Friday, 6 if Saturday, 5 if Sunday, etc.)
+    const daysToFriday = (5 - day + 7) % 7;
+    const friday = new Date(d);
+    friday.setDate(d.getDate() + daysToFriday);
+    return friday.toISOString().slice(0, 10);
+  }
 
-  <!-- MAIN CONTENT AREA (TODAY TAB) -->
-  <main id="todaySection" class="max-w-md mx-auto px-4 pt-4 space-y-6">
+  function isSchoolDay(dateObj = new Date()) {
+    const day = dateObj.getDay();
+    return day >= 1 && day <= 5;
+  }
 
-    <!-- DAILY & WEEKLY ALLOWANCE + XP SUMMARY -->
-    <section class="bg-slate-850/90 rounded-2xl p-4 border border-white/10 shadow-lg space-y-3">
-      <div class="flex justify-between items-end">
-        <div>
-          <span class="text-xs font-heading uppercase text-slate-400 tracking-wider block">Today's Routine Progress</span>
-          <span class="text-[11px] text-emerald-400 font-medium" id="todayEarnedText">Earned today: £0.00 / £1.43</span>
-        </div>
-        <span class="text-sm font-bold text-white"><span id="habitsCompleted">0</span>/<span id="habitsTotal">11</span> (<span id="habitsPercent">0%</span>)</span>
-      </div>
-      <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
-        <div id="habitsProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
-      </div>
+  function isFriday(dateObj = new Date()) {
+    return dateObj.getDay() === 5;
+  }
 
-      <!-- 7-Day Weekly Cash Base + Spendable XP Balance -->
-      <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/5">
-        <div class="p-2.5 rounded-xl bg-slate-900/90 border border-white/5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-heading uppercase text-slate-400">7-Day Base Pot</span>
-            <span id="basePotStatusPill" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ACTIVE</span>
-          </div>
-          <span class="text-sm font-heading font-extrabold text-emerald-400 block mt-0.5" id="weeklyBasePot">£0.00 / £10.00</span>
-          <span class="text-[10px] text-slate-500 block">~£1.43/day for routines</span>
-        </div>
-        <button onclick="openRewardShopDirect()" class="p-2.5 rounded-xl bg-slate-900/90 border border-purple-400/25 hover:border-purple-400/50 text-left transition">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-heading uppercase text-purple-300">Reward Shop XP</span>
-            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">SPEND →</span>
-          </div>
-          <span class="text-sm font-heading font-extrabold text-purple-300 block mt-0.5" id="todayXpPot">0 XP</span>
-          <span class="text-[10px] text-slate-500 block">Boosted via Bonus Jobs</span>
-        </button>
-      </div>
-    </section>
+  function formatDateNice(dateObj = new Date()) {
+    return dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
 
-    <!-- OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION BANNER (Visible when toggled ON in Admin) -->
-    <div id="spotCheckBanner"></div>
+  const DEFAULT_STATE = {
+    pin: '1234',
+    rates: {
+      schoolDay: 1.50,   // Mon-Fri (£7.50 total)
+      weekendDay: 1.25   // Sat-Sun (£2.50 total) -> Full week = £10.00
+    },
+    kids: {
+      kayden: {
+        id: 'kayden',
+        name: 'Kayden',
+        xp: 0,
+        paidCycles: {} // cycleKey -> true
+      },
+      connie: {
+        id: 'connie',
+        name: 'Connie',
+        xp: 0,
+        paidCycles: {}
+      }
+    },
+    // Routine tasks: shared baseline + optional child-specific
+    routineTasks: [
+      { id: 'rt_wake', title: 'Up on time & dressed', desc: 'Ready for the morning without needing multiple reminders', schoolOnly: true, kid: 'all' },
+      { id: 'rt_bag', title: 'School bag & essentials packed', desc: 'Bag, charger/books & shoes ready before leaving', schoolOnly: true, kid: 'all' },
+      { id: 'rt_leave_connie', title: 'Out the door by 8:20 AM', desc: 'On time for school departure', schoolOnly: true, kid: 'connie' },
+      { id: 'rt_leave_kayden', title: 'Out the door by 8:45 AM', desc: 'On time for school departure', schoolOnly: true, kid: 'kayden' },
+      { id: 'rt_clothes', title: 'Dirty clothes in laundry basket', desc: 'No clothes left on bedroom floor, bed, or chair', schoolOnly: false, kid: 'all' },
+      { id: 'rt_rubbish', title: 'Room rubbish & dishes cleared', desc: 'Cups, plates & wrappers brought down to the kitchen', schoolOnly: false, kid: 'all' },
+      { id: 'rt_kitchen', title: 'Kitchen tidy after eating', desc: 'Wipe spills, rinse/stack dishes & put food wrappers in bin', schoolOnly: false, kid: 'all' },
+      { id: 'rt_hygiene', title: 'Basic daily hygiene', desc: 'Teeth brushed morning & night, wash/shower & deodorant', schoolOnly: false, kid: 'all' },
+      { id: 'rt_garden', title: 'Team Garden Patrol (Dog Poo Scooper)', desc: 'Shared job: once done by either Kayden or Connie, it ticks off for both', schoolOnly: false, kid: 'all', sharedTeam: true },
+      { id: 'rt_winddown', title: '10:00 PM wind-down & 10:30 PM lights-out', desc: 'Devices/PS5 off on time for a proper night sleep', schoolOnly: true, kid: 'all' }
+    ],
+    // dailyProgress[dateStr][kidId] = { completedIds: [], excused: false }
+    dailyProgress: {},
+    bonusJobs: [
+      { id: 'bj_hoover_down', title: 'Downstairs Hard-Floor Hoover', rule: 'Quick sweep of all downstairs hard floors for dog hair & grit; leave bin empty', xp: 40, capType: 'daily', capMax: 1, active: true },
+      { id: 'bj_hoover_up', title: 'Upstairs Hard-Floor Hoover (incl. Bedrooms)', rule: 'Upstairs landing and bedrooms hoovered; leave bin empty', xp: 40, capType: 'daily', capMax: 1, active: true },
+      { id: 'bj_bin_black', title: 'Black Bin Run', rule: 'Full bag tied, taken to wheelie bin & fresh black liner fitted', xp: 50, capType: 'unlimited', capMax: 0, active: true },
+      { id: 'bj_bin_recycle', title: 'Recycling Bin Run', rule: 'Full recycling emptied properly into outdoor recycling bin/box', xp: 50, capType: 'unlimited', capMax: 0, active: true },
+      { id: 'bj_mop_down', title: 'Downstairs Mop (Clean Water & Bleach)', rule: 'Fresh mop water with bleach; all downstairs hard floors mopped properly', xp: 50, capType: 'weekly', capMax: 3, active: true },
+      { id: 'bj_wash_light', title: 'Light Wash', rule: 'Full load of lights sorted, loaded on right cycle & started', xp: 75, capType: 'weekly', capMax: 2, active: true },
+      { id: 'bj_wash_dark', title: 'Dark Wash', rule: 'Full load of darks sorted, loaded on right cycle & started', xp: 75, capType: 'weekly', capMax: 2, active: true },
+      { id: 'bj_toilet', title: 'Toilet Room Clean', rule: 'Toilet bowl scrubbed, seat/lid/flush/base wiped & floor mopped', xp: 125, capType: 'weekly', capMax: 1, active: true },
+      { id: 'bj_stairs', title: 'Stairs & Landing Hoover', rule: 'Attachments used properly on treads, risers & edges; empty bin', xp: 125, capType: 'weekly', capMax: 2, active: true },
+      { id: 'bj_mop_up', title: 'Upstairs Mop (incl. Bedrooms)', rule: 'Upstairs landing and bedrooms mopped cleanly', xp: 150, capType: 'weekly', capMax: 1, active: true },
+      { id: 'bj_tumble', title: 'Tumble Dry, Fold & Put Away', rule: 'Lint filter cleared, dried completely, folded neatly & put away', xp: 175, capType: 'weekly', capMax: 3, active: true },
+      { id: 'bj_bath', title: 'Bathroom Deep Clean', rule: 'Bath/shower, sink, taps, mirrors/surfaces & floor mopped', xp: 250, capType: 'weekly', capMax: 1, active: true }
+    ],
+    // Claims: { id, jobId, jobTitle, xp, kidId, status: 'pending'|'approved'|'rejected', reason, createdAt, dateStr, cycleKey }
+    claims: [],
+    // Cash redemptions: { id, kidId, cashAmount, xpCost, status: 'pending'|'paid', createdAt, paidAt }
+    cashouts: [],
+    // Activity feed
+    history: []
+  };
 
-    <!-- ACTIVE ROUTINE PHASES (Chronological Timeline) -->
-    <div id="routinesContainer" class="space-y-5">
-      <!-- Generated dynamically in JS -->
-    </div>
+  let state = loadState();
+  let ui = {
+    profile: 'kayden',       // 'kayden' | 'connie'
+    kidTab: 'routine',       // 'routine' | 'jobs' | 'shop'
+    adminOpen: false,
+    adminRole: null,         // 'parent' | 'kelly'
+    adminTab: 'inbox',       // 'inbox' | 'routines' | 'jobs' | 'wallet'
+    pendingAdminRole: null,  // role awaiting PIN check
+    pinInput: '',
+    pinError: '',
+    rejectModalClaimId: null,
+    rejectReason: 'Not done properly — please redo',
+    rejectCustom: '',
+    routineInspectKid: 'kayden',
+    editingJobId: null
+  };
 
-  </main>
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const parsed = JSON.parse(raw);
+      return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+  }
 
-  <!-- COMPONENT: BONUS JOBS & REWARD SHOP -->
-  <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-6">
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
 
-    <!-- Sub-view Switcher inside Bonus & Shop -->
-    <div class="grid grid-cols-2 gap-2 bg-slate-900/80 p-1.5 rounded-2xl border border-white/10">
-      <button onclick="switchExtrasSubtab('jobs')" id="subtabJobs" class="py-2 rounded-xl text-xs font-heading font-bold uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 transition">
-        Bonus Jobs (⚡)
-      </button>
-      <button onclick="switchExtrasSubtab('xpShop')" id="subtabXpShop" class="py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition">
-        Reward Shop (🎁)
-      </button>
-    </div>
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
 
-    <!-- SUBTAB 1: BONUS JOBS (XP REWARDS LINKED TO REWARD SHOP) -->
-    <div id="communalJobsPane" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
-            <span>⚡</span><span>Bonus Jobs</span>
-          </h2>
-          <p class="text-[11px] text-slate-400">Extra household jobs earn big XP for the Reward Shop • Photo proof</p>
-        </div>
-        <button onclick="switchExtrasSubtab('xpShop')" class="px-2.5 py-1.5 rounded-xl bg-purple-500/15 border border-purple-400/35 text-[11px] font-heading font-bold text-purple-300">
-          Shop →
-        </button>
-      </div>
-      <div id="bountiesList" class="space-y-3">
-        <!-- Bonus jobs injected here -->
-      </div>
-    </div>
+  function formatGBP(amount) {
+    return '£' + Number(amount || 0).toFixed(2);
+  }
 
-    <!-- SUBTAB 2: MEANINGFUL XP REWARD SHOP -->
-    <div id="xpShopPane" class="hidden space-y-4">
-      <div class="bg-slate-850 p-4 rounded-2xl border border-purple-400/30 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-heading uppercase text-purple-300 tracking-wider block" id="xpShopOwnerLabel">Kayden's Spendable XP</span>
-          <span class="text-xl font-heading font-extrabold text-white" id="xpShopBalance">0 XP</span>
-        </div>
-        <button onclick="openXpShopWhyModal()" class="w-7 h-7 rounded-full bg-slate-900 border border-white/15 text-cyan-400 flex items-center justify-center text-xs font-bold">i</button>
-      </div>
+  function xpToGBP(xp) {
+    return formatGBP((xp || 0) / 100);
+  }
 
-      <div>
-        <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
-          <span>🎁</span><span>Reward Shop</span>
-        </h2>
-        <p class="text-[11px] text-slate-400">Trade XP from your daily routine and Bonus Jobs for real treats, shop runs & privileges.</p>
-      </div>
+  function getTasksForKidAndDate(kidId, dateObj = new Date()) {
+    const school = isSchoolDay(dateObj);
+    return state.routineTasks.filter(t => {
+      if (t.kid !== 'all' && t.kid !== kidId) return false;
+      if (t.schoolOnly && !school) return false;
+      return true;
+    });
+  }
 
-      <div id="xpRewardsList" class="space-y-3">
-        <!-- XP perks injected here -->
-      </div>
+  function ensureDayRecord(dateStr, kidId) {
+    if (!state.dailyProgress[dateStr]) state.dailyProgress[dateStr] = {};
+    if (!state.dailyProgress[dateStr][kidId]) {
+      state.dailyProgress[dateStr][kidId] = { completedIds: [], excused: false };
+    }
+    return state.dailyProgress[dateStr][kidId];
+  }
 
-      <div id="myRedeemedPerksBox" class="space-y-2">
-        <!-- Active / Pending / Fulfilled perks for active child -->
-      </div>
-    </div>
+  function isDayEarned(kidId, dateObj) {
+    const dateStr = dateObj.toISOString().slice(0, 10);
+    const rec = state.dailyProgress[dateStr] && state.dailyProgress[dateStr][kidId];
+    if (!rec) return false;
+    if (rec.excused) return true;
+    const tasks = getTasksForKidAndDate(kidId, dateObj);
+    if (tasks.length === 0) return true;
+    return tasks.every(t => rec.completedIds.includes(t.id));
+  }
 
-    <!-- Hidden File Input for Camera Capture (used by both Spot Check & Bonus Jobs) -->
-    <input type="file" id="bountyCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleBountyPhoto(event)" />
-  </section>
+  function getDayRate(dateObj) {
+    return isSchoolDay(dateObj) ? Number(state.rates.schoolDay) : Number(state.rates.weekendDay);
+  }
 
-  <!-- BOTTOM THUMB-ZONE NAVIGATION -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto p-3 backdrop-blur-lg bg-slate-900/90 border-t border-white/10">
-    <div class="grid grid-cols-3 gap-2">
-      <button onclick="showSection('today')" id="navToday" class="flex flex-col items-center py-2 rounded-xl text-cyan-400 transition">
-        <span class="text-lg">☀️</span>
-        <span class="text-[11px] font-medium mt-0.5">Today</span>
-      </button>
-      <button onclick="showSection('bounties')" id="navBounties" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
-        <span class="text-lg">🎁</span>
-        <span class="text-[11px] font-medium mt-0.5">Bonus & Shop</span>
-      </button>
-      <button onclick="showSection('admin')" id="navAdmin" class="flex flex-col items-center py-2 rounded-xl text-slate-400 hover:text-white transition">
-        <span class="text-lg">⚙️</span>
-        <span class="text-[11px] font-medium mt-0.5">Admin</span>
-      </button>
-    </div>
-  </nav>
+  // Get all 7 dates in the Sat -> Fri cycle ending on cycleKey (which is a Friday YYYY-MM-DD)
+  function getCycleDates(cycleKey) {
+    const [y, m, d] = cycleKey.split('-').map(Number);
+    const friday = new Date(y, m - 1, d);
+    const dates = [];
+    for (let i = 6; i >= 0; i--) {
+      const dt = new Date(friday);
+      dt.setDate(friday.getDate() - i);
+      dates.push(dt);
+    }
+    return dates; // [Sat, Sun, Mon, Tue, Wed, Thu, Fri]
+  }
 
-  <!-- DRAWER: RANKS, TROPHIES & PROGRESSION -->
-  <div id="xpDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-end">
-    <div class="w-full max-w-md mx-auto bg-slate-850 rounded-t-3xl p-6 border-t border-white/10 max-h-[85vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-heading font-bold text-lg text-white uppercase flex items-center space-x-2">
-          <span>🏆</span><span id="rankTitleTitle">Household Standing</span>
-        </h3>
-        <button onclick="closeXpDrawer()" class="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white text-xs px-2.5 py-1">Close</button>
-      </div>
-
-      <div class="flex items-center space-x-4 bg-slate-900 p-4 rounded-2xl border border-white/5 mb-6">
-        <div class="text-4xl">🏰</div>
-        <div>
-          <p class="font-heading text-xl font-bold text-amber-300" id="rankName">Household Apprentice</p>
-          <p class="text-xs text-purple-300 font-medium" id="rankSubtitle">Spendable balance: 0 XP • Next Tier: 500 XP</p>
-        </div>
-      </div>
-
-      <!-- Progression Bar -->
-      <div class="mb-6">
-        <div class="flex justify-between text-xs mb-1.5">
-          <span class="text-slate-400">Progress to Next Title</span>
-          <span class="text-white font-mono" id="xpCounterText">0 / 500 XP</span>
-        </div>
-        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/5">
-          <div id="xpBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Quick Jump to Reward Shop -->
-      <button onclick="closeXpDrawer(); openRewardShopDirect();" class="w-full mb-6 py-3 rounded-xl bg-purple-500/20 border border-purple-400/40 text-xs font-heading font-bold text-purple-300 uppercase tracking-wider">
-        🎁 Open Reward Shop to Spend XP
-      </button>
-
-      <!-- Achievement Badges -->
-      <div>
-        <h4 class="text-xs font-heading text-slate-400 uppercase tracking-wider mb-3">Unlocked Household Honors</h4>
-        <div id="trophiesGrid" class="grid grid-cols-2 gap-3">
-          <!-- Trophies generated in JS -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: WHY THIS MATTERS (EDUCATIONAL INFO GLYPH) -->
-  <div id="whyModal" class="hidden fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWhyModal(event)">
-    <div class="bg-slate-850 p-5 rounded-2xl border border-cyan-400/30 w-full max-w-sm shadow-2xl space-y-3" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2">
-        <div class="flex items-center space-x-2">
-          <span class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-400 flex items-center justify-center text-xs font-bold">i</span>
-          <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wide" id="whyModalTitle">Why This Matters</h4>
-        </div>
-        <button onclick="closeWhyModal()" class="text-xs text-slate-400 hover:text-white px-2 py-1">✕</button>
-      </div>
-      <p class="text-sm text-slate-200 leading-relaxed" id="whyModalBody"></p>
-      <div class="p-3 rounded-xl bg-slate-900/90 border border-white/5">
-        <p class="text-[11px] font-heading uppercase text-emerald-400 tracking-wider mb-0.5">Real-World Life Skill</p>
-        <p class="text-xs text-slate-300" id="whyModalSkill"></p>
-      </div>
-      <button onclick="closeWhyModal()" class="w-full py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-heading font-bold text-cyan-400 uppercase">Got It</button>
-    </div>
-  </div>
-
-  <!-- MODAL: MULTI-PHOTO PROOF GALLERY PREVIEW -->
-  <div id="photoPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal(event)">
-    <div class="bg-slate-850 p-5 rounded-2xl border border-white/15 w-full max-w-sm shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2">
-        <h4 class="font-heading font-bold text-sm text-white uppercase" id="photoModalTitle">Proof Photos</h4>
-        <button onclick="closePhotoModal()" class="text-xs text-slate-400 hover:text-white px-2 py-1">✕</button>
-      </div>
-      <div id="photoModalGallery" class="space-y-3">
-        <!-- Multiple photos injected here -->
-      </div>
-      <p class="text-xs text-slate-400 text-center" id="photoModalCaption"></p>
-      <button onclick="closePhotoModal()" class="w-full py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Close Gallery</button>
-    </div>
-  </div>
-
-  <!-- ADMIN / PIN ENTRY MODAL -->
-  <section id="adminSection" class="hidden max-w-md mx-auto p-4 space-y-6">
-    <h2 class="font-heading font-bold text-lg text-white uppercase tracking-wider flex items-center space-x-2 border-b border-white/10 pb-2">
-      <span>⚙️</span><span>Parent Controls (Admin)</span>
-    </h2>
-
-    <!-- PIN Authentication Card -->
-    <div id="adminPinGate" class="bg-slate-850 p-6 rounded-2xl border border-white/10 text-center space-y-4">
-      <p class="text-sm font-medium text-slate-300">Enter Admin PIN (auto-unlocks on 4th digit)</p>
-      <!-- PIN Dots -->
-      <div class="flex justify-center space-x-3 my-4" id="pinDots">
-        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
-        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
-        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
-        <div class="w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition"></div>
-      </div>
-      <div id="pinAlert" class="text-xs text-rose-500 font-semibold hidden">Incorrect PIN. Try 1234.</div>
-      <!-- Numpad -->
-      <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
-        <button onclick="pinInput(1)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">1</button>
-        <button onclick="pinInput(2)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">2</button>
-        <button onclick="pinInput(3)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">3</button>
-        <button onclick="pinInput(4)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">4</button>
-        <button onclick="pinInput(5)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">5</button>
-        <button onclick="pinInput(6)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">6</button>
-        <button onclick="pinInput(7)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">7</button>
-        <button onclick="pinInput(8)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">8</button>
-        <button onclick="pinInput(9)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">9</button>
-        <button onclick="pinClear()" class="py-3 rounded-xl bg-slate-900 border border-white/10 text-xs font-bold text-slate-400">Clear</button>
-        <button onclick="pinInput(0)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-lg font-bold">0</button>
-        <button onclick="pinSubmit()" class="py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Unlock</button>
-      </div>
-    </div>
-
-    <!-- Authenticated Admin Board -->
-    <div id="adminBoard" class="hidden space-y-6">
-
-      <!-- XP PERK REDEMPTION APPROVALS -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-purple-400/30 space-y-3">
-        <div class="flex justify-between items-center border-b border-white/5 pb-2">
-          <span class="font-heading text-sm font-bold text-purple-300 uppercase flex items-center space-x-2">
-            <span>🎁</span><span>Reward Shop Requests</span>
-          </span>
-          <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-mono font-bold" id="xpRequestBadge">0</span>
-        </div>
-        <p class="text-xs text-slate-400">Approve or mark redeemed perks (such as Roblox cards, £2 shop runs for sweets/crisps, or weekend passes) as given.</p>
-        <div id="adminXpRequestsQueue" class="space-y-2">
-          <!-- Injected dynamically -->
-        </div>
-      </div>
-
-      <!-- Photo Proof Approvals Queue (Spot Checks + Bonus Jobs) -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-        <div class="flex justify-between items-center border-b border-white/5 pb-2">
-          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
-            <span>✅</span><span>Photo Proof Approvals</span>
-          </span>
-          <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-mono font-bold" id="bountyCountBadge">0</span>
-        </div>
-        <p class="text-xs text-slate-400">Approving a Bonus Job awards its XP directly into the child's Reward Shop balance.</p>
-        <div id="adminBountiesQueue" class="space-y-2">
-          <!-- Injected dynamically -->
-        </div>
-      </div>
-
-      <!-- WEEKLY / SPOT-CHECK ROOM INSPECTION TOGGLE -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-amber-400/30 space-y-3">
-        <div class="flex justify-between items-center border-b border-white/5 pb-2">
-          <span class="font-heading text-sm font-bold text-amber-300 uppercase flex items-center space-x-2">
-            <span>📸</span><span>Weekly / Spot-Check Room Inspection</span>
-          </span>
-        </div>
-        <p class="text-xs text-slate-400">
-          Request a 2–3 angle room check (Floor/Desk, Windowsill/Bin, Under-Bed/Wardrobe) to verify their <strong class="text-white">£10.00 weekly base pot</strong>—no daily photo fatigue and £0 extra cash paid for basic bedroom upkeep.
-        </p>
-        <div class="grid grid-cols-2 gap-2.5" id="spotCheckAdminControls">
-          <!-- Dynamically rendered toggles for Kayden & Connie -->
-        </div>
-      </div>
-      
-      <!-- Device Profile Lock -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-        <div class="flex justify-between items-center border-b border-white/5 pb-2">
-          <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
-            <span>🔒</span><span>Device Profile Lock</span>
-          </span>
-          <span class="text-xs text-slate-400">Current: <span id="currentLockText" class="text-cyan-400 font-semibold">Unlocked</span></span>
-        </div>
-        <p class="text-xs text-slate-400">Lock this phone to one child so it opens straight into their routine without a profile switcher.</p>
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="setProfileLock('kayden')" id="lockBtnKayden" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Kayden</button>
-          <button onclick="setProfileLock('connie')" id="lockBtnConnie" class="py-2.5 rounded-xl border border-white/10 text-xs font-heading uppercase text-slate-300">Connie</button>
-          <button onclick="setProfileLock('none')" id="lockBtnNone" class="py-2.5 rounded-xl bg-slate-800 border border-white/20 text-xs font-heading uppercase text-white font-bold">Unlocked</button>
-        </div>
-      </div>
-
-      <!-- Daily & Weekly Allowance Controls -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
-          <span>💷</span><span>Daily Bank & New Week Reset</span>
-        </span>
-        <p class="text-xs text-slate-400">Lock in today's completed routine earnings into their 7-day £10.00 pot and clear today's checkboxes for tomorrow—or start a fresh week.</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="bankTodayAndStartTomorrow()" class="py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-400">Bank Today & Next Day</button>
-          <button onclick="startNewWeek()" class="py-2.5 rounded-xl bg-slate-800 border border-white/15 text-xs font-bold text-white">Start New Week (£0)</button>
-        </div>
-      </div>
-
-      <!-- Routine & Task Editor -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
-          <span>✏️</span><span>Add & Edit Tasks</span>
-        </span>
-        <p class="text-xs text-slate-400">Add new tasks, edit existing names/times/reasons, or remove items for Kayden or Connie.</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="openRoutineModal('kayden')" class="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-400">Edit Kayden's Tasks</button>
-          <button onclick="openRoutineModal('connie')" class="py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-400">Edit Connie's Tasks</button>
-        </div>
-      </div>
-
-      <!-- Time-of-Day Alert Preview -->
-      <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-        <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
-          <span>🔔</span><span>Time-of-Day Alert Preview</span>
-        </span>
-        <p class="text-xs text-slate-400">Test morning departure prompts (8:20 AM Connie / 8:45 AM Kayden), after-school drop-zone reset, or the 10:00 / 10:30 PM wind-down.</p>
-        <div class="grid grid-cols-4 gap-2">
-          <button onclick="simulateAlert('08:15')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">08:15 AM</button>
-          <button onclick="simulateAlert('15:30')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">03:30 PM</button>
-          <button onclick="simulateAlert('22:00')" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-mono text-cyan-400">10:00 PM</button>
-          <button onclick="initLiveClock()" id="liveClockToggle" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400">Live Clock</button>
-        </div>
-      </div>
-
-      <!-- HARD RESET SECTION -->
-      <div class="bg-rose-950/20 p-5 rounded-2xl border border-rose-500/30 space-y-3">
-        <span class="font-heading text-sm font-bold text-rose-400 uppercase flex items-center space-x-2">
-          <span>⚠️</span><span>Hard Reset App</span>
-        </span>
-        <p class="text-xs text-rose-200/80">
-          Wipes all test progress, tasks, XP, streaks, and balances permanently, starting fresh from zero.
-        </p>
-        <button id="hardResetBtn" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-heading font-bold text-white uppercase tracking-wider transition shadow-lg">
-          Reset All Family Data & Start Fresh
-        </button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- JAVASCRIPT & STATE PERSISTENCE -->
-  <script>
-    /* =================================================================
-       DATA STRUCTURE & STATE ENGINE
-       ================================================================= */
-    const STORAGE_KEY = 'daily_hq_state_v11';
-    const DAILY_MAX_ALLOWANCE = 10.00 / 7; // £1.42857... per day across 7 days
-    const TEAM_GARDEN_TASK_ID = 'teamGardenScoop';
-    const ROUTINE_TASK_XP = 5;
-    const TEAM_GARDEN_XP = 15;
-
-    const TEAM_GARDEN_TASK_TEMPLATE = {
-      id: TEAM_GARDEN_TASK_ID,
-      phase: 'afterSchool',
-      isTeamTask: true,
-      xpValue: TEAM_GARDEN_XP,
-      label: 'Team Garden Patrol: Clear dog poo with Argos scooper',
-      time: '16:30',
-      done: false,
-      why: 'Now that we’ve done the big clean-slate clear-up together, doing a quick team sweep with the £10 Argos scooper keeps the garden safe and clean for Cally’s two dogs—and when either of you ticks it off, you both get the credit and +15 XP each.',
-      skill: 'Teamwork, shared responsibility & keeping outdoor spaces hygienic.'
+  function getCycleEarnings(kidId, cycleKey = getPayCycleKey()) {
+    const dates = getCycleDates(cycleKey);
+    let earned = 0;
+    let maxPossible = 0;
+    let daysCompleted = 0;
+    dates.forEach(dt => {
+      const rate = getDayRate(dt);
+      maxPossible += rate;
+      if (isDayEarned(kidId, dt)) {
+        earned += rate;
+        daysCompleted++;
+      }
+    });
+    return {
+      earned,
+      maxPossible,
+      daysCompleted,
+      paid: Boolean(state.kids[kidId].paidCycles && state.kids[kidId].paidCycles[cycleKey])
     };
+  }
 
-    const DEFAULT_TASK_LIST_KAYDEN = [
-      {
-        id: 'wake730', phase: 'morning', label: 'Wake up at 7:30 AM (No PS5 before school)', time: '07:30', done: false,
-        why: 'Switching the PS5 on at 7:30 AM makes time vanish and turns 8:45 AM into a panic. Keeping the console off until after school keeps your morning calm and predictable.',
-        skill: 'Impulse control, time awareness & morning self-regulation.'
-      },
-      {
-        id: 'hygiene', phase: 'morning', label: 'Brush teeth, wash face & deodorant', time: '07:45', done: false,
-        why: 'Doing hygiene right after getting out of bed means it becomes automatic—never forgotten when rushing out the door.',
-        skill: 'Personal health, hygiene & self-care independence.'
-      },
-      {
-        id: 'dressBag', phase: 'morning', label: 'Get dressed & pack school bag (keys/phone)', time: '08:05', done: false,
-        why: 'Checking your own bag, keys, and phone before breakfast means you never leave essential items behind.',
-        skill: 'Forward planning & personal accountability.'
-      },
-      {
-        id: 'leave845', phase: 'morning', label: 'Eat breakfast, shoes on & out the door by 8:45 AM', time: '08:45', done: false,
-        why: 'Eating properly fuels focus for morning lessons, and being ready by 8:45 AM gets you to school on time without stress.',
-        skill: 'Punctuality & meeting real-world deadlines.'
-      },
-      {
-        id: 'dropZone', phase: 'afterSchool', label: 'No dumping in kitchen: bag & coat straight upstairs', time: '15:20', done: false,
-        why: 'Leaving bags and coats in the kitchen clutters shared family space and causes lost items. Taking them straight upstairs and hanging them up takes 20 seconds.',
-        skill: 'Respect for shared spaces & transition routines.'
-      },
-      {
-        id: 'platesDown', phase: 'afterSchool', label: 'Bring all plates, mugs & empty 2L bottles to kitchen', time: '16:00', done: false,
-        why: 'Dirty plates on the windowsill and empty Dr. Pepper bottles build up fast. Clearing them right after school prevents smells, stains, and two-hour cleanups.',
-        skill: 'Daily household maintenance & kitchen hygiene.'
-      },
-      {
-        id: 'rubbishSweep', phase: 'afterSchool', label: 'Room rubbish sweep: bin lollipop sticks & sweet wrappers', time: '16:15', done: false,
-        why: 'Check the floor, desk, windowsill, and under the bed/mattress edge for lollipop sticks, crisp packets, and Reese’s wrappers so rubbish never piles up.',
-        skill: 'Keeping personal living spaces clean & pest-free.'
-      },
-      JSON.parse(JSON.stringify(TEAM_GARDEN_TASK_TEMPLATE)),
-      {
-        id: 'eveningSweep', phase: 'evening', label: '9:30 PM Last Call: final bin & windowsill check + PJs', time: '21:30', done: false,
-        why: 'Doing a 2-minute wrapper/bottle check and getting into nightwear at 9:30 PM prevents a frantic rush later on.',
-        skill: 'Evening wind-down preparation.'
-      },
-      {
-        id: 'ps5Off10', phase: 'evening', label: '10:00 PM: PS5 off & controller docked (TV/film ok)', time: '22:00', done: false,
-        why: 'High-focus gaming keeps adrenaline pumping. Docking the controller at 10:00 PM lets your brain step down into a calmer pace before sleep.',
-        skill: 'Digital boundaries & looking after gaming equipment.'
-      },
-      {
-        id: 'bed1030', phase: 'evening', label: '10:30 PM: Brush teeth, lights dim & in bed', time: '22:30', done: false,
-        why: 'Hitting 10:30 PM protects your energy for a 7:30 AM wake-up—and secures your full £1.43 daily share toward your £10.00 weekly pot.',
-        skill: 'Sleep discipline & sustainable energy management.'
+  function getJobCapStatus(job) {
+    const todayStr = getTodayStr();
+    const cycleKey = getPayCycleKey();
+    const activeClaims = state.claims.filter(c => c.jobId === job.id && (c.status === 'pending' || c.status === 'approved'));
+
+    if (job.capType === 'oneoff') {
+      const pending = activeClaims.find(c => c.status === 'pending');
+      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: 1, max: 1 };
+      return { available: true, label: 'One-off job (1×)', used: 0, max: 1 };
+    }
+
+    if (job.capType === 'unlimited') {
+      const pending = activeClaims.find(c => c.status === 'pending');
+      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: 0, max: 0 };
+      return { available: true, label: 'As needed (household)', used: 0, max: 0 };
+    }
+
+    if (job.capType === 'daily') {
+      const todayClaims = activeClaims.filter(c => c.dateStr === todayStr);
+      const pending = todayClaims.find(c => c.status === 'pending');
+      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: todayClaims.length, max: job.capMax };
+      if (todayClaims.length >= job.capMax) return { available: false, label: `Done today (${todayClaims.length}/${job.capMax} household)`, used: todayClaims.length, max: job.capMax };
+      return { available: true, label: `${todayClaims.length}/${job.capMax} today (household)`, used: todayClaims.length, max: job.capMax };
+    }
+
+    if (job.capType === 'weekly') {
+      const weekClaims = activeClaims.filter(c => c.cycleKey === cycleKey);
+      const pending = weekClaims.find(c => c.status === 'pending');
+      if (pending) return { available: false, label: `Claimed by ${state.kids[pending.kidId].name} (awaiting approval)`, used: weekClaims.length, max: job.capMax };
+      if (weekClaims.length >= job.capMax) return { available: false, label: `Cap reached (${weekClaims.length}/${job.capMax} this week)`, used: weekClaims.length, max: job.capMax };
+      return { available: true, label: `${weekClaims.length}/${job.capMax} this week (household)`, used: weekClaims.length, max: job.capMax };
+    }
+
+    return { available: true, label: 'Available', used: 0, max: 0 };
+  }
+
+  function toggleRoutineTask(kidId, taskId) {
+    const todayStr = getTodayStr();
+    const task = state.routineTasks.find(t => t.id === taskId);
+    if (!task) return;
+
+    const targetKids = task.sharedTeam ? ['kayden', 'connie'] : [kidId];
+    const currentRec = ensureDayRecord(todayStr, kidId);
+    const shouldCheck = !currentRec.completedIds.includes(taskId);
+
+    targetKids.forEach(k => {
+      const rec = ensureDayRecord(todayStr, k);
+      if (shouldCheck) {
+        if (!rec.completedIds.includes(taskId)) rec.completedIds.push(taskId);
+      } else {
+        rec.completedIds = rec.completedIds.filter(id => id !== taskId);
       }
+    });
+
+    saveState();
+    if (task.sharedTeam && shouldCheck) {
+      showToast('Team Garden Patrol ticked off for both Kayden & Connie!');
+    }
+    render();
+  }
+
+  function claimBonusJob(kidId, jobId) {
+    const job = state.bonusJobs.find(j => j.id === jobId);
+    if (!job || !job.active) return;
+    const status = getJobCapStatus(job);
+    if (!status.available) {
+      showToast('This job is already claimed or at its household cap.');
+      return;
+    }
+
+    state.claims.unshift({
+      id: 'cl_' + Date.now(),
+      jobId: job.id,
+      jobTitle: job.title,
+      xp: Number(job.xp),
+      kidId,
+      status: 'pending',
+      reason: '',
+      createdAt: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      dateStr: getTodayStr(),
+      cycleKey: getPayCycleKey()
+    });
+    saveState();
+    showToast(`Claimed "${job.title}" — sent to Mum / Admin!`);
+    render();
+  }
+
+  function redeemCash(kidId, cashAmount, xpCost) {
+    const kid = state.kids[kidId];
+    if (kid.xp < xpCost) {
+      showToast(`Need ${xpCost} XP (${xpToGBP(xpCost)}) for this cashout.`);
+      return;
+    }
+    kid.xp -= xpCost;
+    state.cashouts.unshift({
+      id: 'co_' + Date.now(),
+      kidId,
+      cashAmount,
+      xpCost,
+      status: 'pending',
+      createdAt: formatDateNice() + ' ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    });
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `${kid.name} requested £${cashAmount.toFixed(2)} cashout (-${xpCost} XP)`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`£${cashAmount.toFixed(2)} cashout requested! Ready for Friday cash payout.`);
+    render();
+  }
+
+  function approveClaim(claimId) {
+    const claim = state.claims.find(c => c.id === claimId);
+    if (!claim || claim.status !== 'pending') return;
+    claim.status = 'approved';
+    const kid = state.kids[claim.kidId];
+    kid.xp += Number(claim.xp);
+
+    // If one-off job, remove/deactivate automatically once approved
+    const job = state.bonusJobs.find(j => j.id === claim.jobId);
+    if (job && job.capType === 'oneoff') {
+      job.active = false;
+    }
+
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Approved ${kid.name}: ${claim.jobTitle} (+${claim.xp} XP / ${xpToGBP(claim.xp)})`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`Approved +${claim.xp} XP for ${kid.name}`);
+    render();
+  }
+
+  function openRejectModal(claimId) {
+    ui.rejectModalClaimId = claimId;
+    ui.rejectReason = 'Not done properly — please redo';
+    ui.rejectCustom = '';
+    render();
+  }
+
+  function confirmRejectClaim() {
+    const claim = state.claims.find(c => c.id === ui.rejectModalClaimId);
+    if (!claim) return;
+    const finalReason = ui.rejectCustom.trim() || ui.rejectReason;
+    claim.status = 'rejected';
+    claim.reason = finalReason;
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Sent back ${state.kids[claim.kidId].name}'s "${claim.jobTitle}": ${finalReason}`,
+      time: formatDateNice()
+    });
+    ui.rejectModalClaimId = null;
+    saveState();
+    showToast('Sent back with reason — job reopened.');
+    render();
+  }
+
+  function dismissRejectedClaim(claimId) {
+    state.claims = state.claims.filter(c => c.id !== claimId);
+    saveState();
+    render();
+  }
+
+  function markCashoutPaid(cashoutId) {
+    const co = state.cashouts.find(c => c.id === cashoutId);
+    if (!co) return;
+    co.status = 'paid';
+    co.paidAt = formatDateNice();
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Paid £${co.cashAmount.toFixed(2)} cash to ${state.kids[co.kidId].name}`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`Marked £${co.cashAmount.toFixed(2)} cash paid!`);
+    render();
+  }
+
+  function markCyclePaid(kidId) {
+    const cycleKey = getPayCycleKey();
+    const earnings = getCycleEarnings(kidId, cycleKey);
+    state.kids[kidId].paidCycles[cycleKey] = true;
+    state.history.unshift({
+      id: 'h_' + Date.now(),
+      text: `Friday Cash Paid to ${state.kids[kidId].name}: ${formatGBP(earnings.earned)} base allowance`,
+      time: formatDateNice()
+    });
+    saveState();
+    showToast(`Friday base cash (${formatGBP(earnings.earned)}) marked paid for ${state.kids[kidId].name}!`);
+    render();
+  }
+
+  function buildPayoutShareText() {
+    const cycleKey = getPayCycleKey();
+    const kEarn = getCycleEarnings('kayden', cycleKey);
+    const cEarn = getCycleEarnings('connie', cycleKey);
+    const kCashouts = state.cashouts.filter(c => c.kidId === 'kayden' && c.status === 'pending').reduce((s, c) => s + c.cashAmount, 0);
+    const cCashouts = state.cashouts.filter(c => c.kidId === 'connie' && c.status === 'pending').reduce((s, c) => s + c.cashAmount, 0);
+    const pendingJobs = state.claims.filter(c => c.status === 'pending').length;
+
+    let lines = [
+      `Daily HQ — Friday Cash Payout Summary`,
+      `• Kayden: ${formatGBP(kEarn.earned)} base${kCashouts > 0 ? ` + ${formatGBP(kCashouts)} XP cashout` : ''} (${kEarn.paid ? 'Paid' : 'Due'})`,
+      `• Connie: ${formatGBP(cEarn.earned)} base${cCashouts > 0 ? ` + ${formatGBP(cCashouts)} XP cashout` : ''} (${cEarn.paid ? 'Paid' : 'Due'})`
     ];
-
-    const DEFAULT_TASK_LIST_CONNIE = [
-      {
-        id: 'wakePrep', phase: 'morning', label: 'Up on time, brush teeth & wash face', time: '07:30', done: false,
-        why: 'Starting with a calm, consistent morning wash sets you up comfortably without any last-minute rush.',
-        skill: 'Personal health & self-care habits.'
-      },
-      {
-        id: 'dressBag', phase: 'morning', label: 'Get dressed & check school bag (keys/phone/lunch)', time: '07:50', done: false,
-        why: 'Double-checking your bag before heading downstairs ensures nothing gets left behind when you head out solo.',
-        skill: 'Forward planning & personal accountability.'
-      },
-      {
-        id: 'leave820', phase: 'morning', label: 'Breakfast, shoes on & leave on time by 8:20 AM', time: '08:20', done: false,
-        why: 'Leaving at 8:20 AM on your own takes real independence—having breakfast and shoes sorted by 8:15 AM keeps your walk calm and punctual.',
-        skill: 'Independent time management & punctuality.'
-      },
-      {
-        id: 'dropZone', phase: 'afterSchool', label: 'No dumping in kitchen: bag & coat straight upstairs hung up', time: '15:20', done: false,
-        why: 'Dropping bags and school gear in the kitchen clogs up the workspace for everyone. Taking everything straight to your room and hanging it up keeps both spaces tidy.',
-        skill: 'Respect for shared spaces & transition routines.'
-      },
-      {
-        id: 'platesRubbish', phase: 'afterSchool', label: 'Clear mugs/plates to kitchen & bin bedroom rubbish', time: '16:15', done: false,
-        why: 'A quick 2-minute check for mugs, plates, and wrappers keeps your room fresh and avoids big weekend clear-outs.',
-        skill: 'Daily personal space upkeep.'
-      },
-      JSON.parse(JSON.stringify(TEAM_GARDEN_TASK_TEMPLATE)),
-      {
-        id: 'homework', phase: 'afterSchool', label: 'Homework / school check-in & laundry in basket', time: '17:00', done: false,
-        why: 'Getting school tasks and dirty clothes sorted early leaves your evening completely free to relax.',
-        skill: 'Prioritizing responsibilities before leisure.'
-      },
-      {
-        id: 'eveningPrep', phase: 'evening', label: '9:30 PM Last Call: room check, wash & pyjamas', time: '21:30', done: false,
-        why: 'Getting ready for bed at 9:30 PM means you can unwind comfortably without feeling rushed later.',
-        skill: 'Evening wind-down preparation.'
-      },
-      {
-        id: 'phoneOff10', phase: 'evening', label: '10:00 PM: Phone on charge (calm TV/film allowed)', time: '22:00', done: false,
-        why: 'Messages and social feeds keep your brain wired late at night. Putting your phone on charge at 10:00 PM gives your mind space to switch off.',
-        skill: 'Digital boundaries & healthy phone habits.'
-      },
-      {
-        id: 'bed1030', phase: 'evening', label: '10:30 PM: Brush teeth, lights dim & in bed', time: '22:30', done: false,
-        why: 'Getting to bed by 10:30 PM makes waking up for your 8:20 AM solo departure much easier—and locks in your full £1.43 daily share.',
-        skill: 'Sleep discipline & sustainable daily routines.'
-      }
-    ];
-
-    function getCleanState() {
-      return {
-        activeTab: 'today',
-        extrasSubtab: 'jobs',
-        activeUser: 'kayden',
-        deviceLock: 'none',
-        liveClockActive: false,
-        pinInput: '',
-        pendingPhotoTarget: null,
-        profiles: {
-          kayden: {
-            name: 'Kayden',
-            xp: 0,
-            lifetimeXp: 0,
-            streak: 0,
-            weeklyTarget: 10.00,
-            bankedWeeklyBase: 0.00,
-            spotCheck: {
-              active: false,
-              submitted: false,
-              verified: false,
-              photos: []
-            },
-            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_KAYDEN))
-          },
-          connie: {
-            name: 'Connie',
-            xp: 0,
-            lifetimeXp: 0,
-            streak: 0,
-            weeklyTarget: 10.00,
-            bankedWeeklyBase: 0.00,
-            spotCheck: {
-              active: false,
-              submitted: false,
-              verified: false,
-              photos: []
-            },
-            taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_CONNIE))
-          }
-        },
-        xpRewards: [
-          {
-            id: 'shopRun2Pound',
-            title: '£2 Shop Run (Sweets, Crisps & Stuff)',
-            desc: 'Trade XP for a £2 shop trip (~4 full routine days, or 2 days + 1 Bonus Job).',
-            cost: 250,
-            icon: '🛍️',
-            forUser: 'kayden'
-          },
-          {
-            id: 'lateWeekendPass',
-            title: 'Weekend +45m Wind-Down Pass',
-            desc: 'Push the 10:00 PM PS5 / phone cutoff to 10:45 PM on a Friday or Saturday.',
-            cost: 300,
-            icon: '🌙',
-            forUser: 'both'
-          },
-          {
-            id: 'skipNonHygiene',
-            title: 'Skip One Non-Hygiene Task Pass',
-            desc: 'Skip one non-hygiene routine task once and still keep that day’s £1.43 share.',
-            cost: 350,
-            icon: '🎟️',
-            forUser: 'both'
-          },
-          {
-            id: 'robloxCard',
-            title: 'Roblox Gift Card Treat',
-            desc: 'Save up XP across routines and Bonus Jobs for a Roblox card top-up.',
-            cost: 450,
-            icon: '🎮',
-            forUser: 'connie'
-          },
-          {
-            id: 'weekendOuting',
-            title: 'Football / Outing Treat',
-            desc: 'Trade saved XP for a special treat toward football or a weekend outing.',
-            cost: 600,
-            icon: '⚽',
-            forUser: 'both'
-          }
-        ],
-        redeemedPerks: [], // { id, userKey, rewardTitle, cost, status: 'pending' | 'fulfilled' }
-        bounties: [
-          {
-            id: 'bathroom',
-            title: 'Bathroom Deep Clean',
-            desc: 'Wipe sink, taps, toilet, mirror. Put fresh towel out.',
-            why: 'Shared bathrooms stay hygienic and pleasant for the whole family when deep-cleaned regularly—and earns a big XP boost toward the Reward Shop.',
-            xpReward: 120,
-            claimed: false,
-            user: null,
-            photos: []
-          },
-          {
-            id: 'kitchen',
-            title: 'Full House Mop',
-            desc: 'Sweep crumbs first, then mop kitchen & hallway floors.',
-            why: 'Sweeping before mopping prevents dirt from turning into streaks—learning the right order saves time and earns big Reward Shop XP.',
-            xpReward: 150,
-            claimed: false,
-            user: null,
-            photos: []
-          },
-          {
-            id: 'vacuum',
-            title: 'Landing & Stairs Vacuum',
-            desc: 'Vacuum upstairs landing, stairs, and shared hallway/living areas.',
-            why: 'Keeping shared stairs and landings hoovered keeps dirt off the floor while your own bedroom stays part of your daily routine.',
-            xpReward: 120,
-            claimed: false,
-            user: null,
-            photos: []
-          },
-          {
-            id: 'garden',
-            title: 'Garden & Patio Tidy',
-            desc: 'Sweep patio, clear leaves/clutter, and stack outdoor items neatly.',
-            why: 'Taking care of outdoor spaces protects garden gear from weather damage and stacks up XP for your next Reward Shop treat.',
-            xpReward: 150,
-            claimed: false,
-            user: null,
-            photos: []
-          }
-        ],
-        trophies: [
-          { id: 'kingHouse', name: 'King / Queen of the House', desc: 'Maintain a 7-day routine streak', unlocked: false, icon: '🏰' },
-          { id: 'vacChamp', name: 'Vacuuming Champion', desc: 'Complete landing & stairs vacuum', unlocked: false, icon: '🧹' },
-          { id: 'mopChamp', name: 'Mopping Champion', desc: 'Keep kitchen & hallway spotless', unlocked: false, icon: '🪣' },
-          { id: 'kingGarden', name: 'King / Queen of the Garden', desc: 'Complete outdoor & garden tidy tasks', unlocked: false, icon: '🌿' }
-        ]
-      };
+    if (pendingJobs > 0) {
+      lines.push(`• ${pendingJobs} bonus job claim(s) waiting for approval.`);
     }
+    return lines.join('\n');
+  }
 
-    let state = getCleanState();
+  function triggerQuickShare() {
+    const text = buildPayoutShareText();
+    if (navigator.share) {
+      navigator.share({ title: 'Daily HQ Payout Reminder', text }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Payout summary copied — paste into WhatsApp, SMS or Messenger!');
+      }).catch(() => {
+        prompt('Copy payout reminder:', text);
+      });
+    } else {
+      prompt('Copy payout reminder:', text);
+    }
+  }
 
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          state = Object.assign(state, parsed);
-          ['kayden', 'connie'].forEach(k => {
-            if (!state.profiles[k].spotCheck) {
-              state.profiles[k].spotCheck = { active: false, submitted: false, verified: false, photos: [] };
-            }
-            if (typeof state.profiles[k].xp !== 'number') state.profiles[k].xp = 0;
-            if (typeof state.profiles[k].lifetimeXp !== 'number') state.profiles[k].lifetimeXp = state.profiles[k].xp;
-          });
-          if (!Array.isArray(state.redeemedPerks)) state.redeemedPerks = [];
-          if (!Array.isArray(state.xpRewards)) state.xpRewards = getCleanState().xpRewards;
-        } catch (e) { console.error(e); }
-      }
-      applyDeviceLock();
+  function openWhatsAppShare() {
+    const text = encodeURIComponent(buildPayoutShareText());
+    window.open(`https://wa.me/?text=${text}`, '_blank');
+  }
+
+  function openAdmin(role) {
+    ui.pendingAdminRole = role;
+    ui.pinInput = '';
+    ui.pinError = '';
+    render();
+  }
+
+  function submitAdminPin() {
+    if (ui.pinInput === state.pin) {
+      ui.adminRole = ui.pendingAdminRole;
+      ui.pendingAdminRole = null;
+      ui.adminOpen = true;
+      ui.pinError = '';
+      render();
+    } else {
+      ui.pinError = 'Incorrect PIN (default is 1234)';
       render();
     }
+  }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Storage limit reached', e);
-      }
-    }
+  function render() {
+    const app = document.getElementById('app');
+    const now = new Date();
+    const todayStr = getTodayStr();
+    const cycleKey = getPayCycleKey(now);
+    const fridayPayday = isFriday(now);
+    const school = isSchoolDay(now);
 
-    /* =================================================================
-       ALLOWANCE & XP MATH
-       ================================================================= */
-    function getTodayEarned(user) {
-      const total = user.taskList.length;
-      if (total === 0) return 0;
-      const completed = user.taskList.filter(t => t.done).length;
-      return (completed / total) * DAILY_MAX_ALLOWANCE;
-    }
+    const pendingClaimsCount = state.claims.filter(c => c.status === 'pending').length;
+    const pendingCashoutsCount = state.cashouts.filter(c => c.status === 'pending').length;
+    const totalPendingAdmin = pendingClaimsCount + pendingCashoutsCount;
 
-    function getTotalWeeklyBase(user) {
-      return Math.min(user.bankedWeeklyBase + getTodayEarned(user), user.weeklyTarget);
-    }
+    const activeKid = state.kids[ui.profile];
+    const todayTasks = getTasksForKidAndDate(activeKid.id, now);
+    const todayRec = ensureDayRecord(todayStr, activeKid.id);
+    const completedCount = todayRec.excused ? todayTasks.length : todayTasks.filter(t => todayRec.completedIds.includes(t.id)).length;
+    const pct = todayTasks.length ? Math.round((completedCount / todayTasks.length) * 100) : 100;
+    const cycleInfo = getCycleEarnings(activeKid.id, cycleKey);
+    const kidRejected = state.claims.filter(c => c.kidId === activeKid.id && c.status === 'rejected');
 
-    function awardXp(userKey, amount) {
-      const u = state.profiles[userKey];
-      if (!u) return;
-      u.xp = Math.max(0, (u.xp || 0) + amount);
-      if (amount > 0) {
-        u.lifetimeXp = (u.lifetimeXp || 0) + amount;
-      }
-    }
-
-    /* =================================================================
-       CORE RENDERING PIPELINE
-       ================================================================= */
-    function render() {
-      updateHeader();
-      updateProfileButtons();
-      calculateProgress();
-      renderSpotCheckBanner();
-      renderRoutines();
-      renderBounties();
-      renderXpShop();
-      renderAdminSpotCheckControls();
-      renderAdminXpRequests();
-      renderAdminQueue();
-      applyExtrasSubtab();
-    }
-
-    function updateHeader() {
-      const user = state.profiles[state.activeUser];
-      const currentXp = user.xp || 0;
-      const lifetime = user.lifetimeXp || currentXp;
-
-      document.getElementById('headerXp').textContent = `${currentXp} XP`;
-      document.getElementById('headerSubtext').textContent = `Today • ${user.name}'s Desk`;
-      document.getElementById('streakKayden').textContent = `${state.profiles.kayden.streak}d`;
-      document.getElementById('streakConnie').textContent = `${state.profiles.connie.streak}d`;
-
-      let rankText = "Household Apprentice";
-      if (lifetime >= 500) rankText = "Trusted Steward";
-      if (lifetime >= 1200) rankText = state.activeUser === 'kayden' ? "King of the House" : "Queen of the House";
-      document.getElementById('rankName').textContent = rankText;
-      document.getElementById('rankSubtitle').textContent = `Spendable balance: ${currentXp} XP • Next Tier: 500 XP`;
-      document.getElementById('xpCounterText').textContent = `${lifetime} / 500 XP`;
-      const xpPercent = Math.min((lifetime / 500) * 100, 100);
-      document.getElementById('xpBar').style.width = `${xpPercent}%`;
-
-      const grid = document.getElementById('trophiesGrid');
-      grid.innerHTML = state.trophies.map(t => `
-        <div class="p-3 rounded-xl bg-slate-900 border ${t.unlocked ? 'border-amber-400/50 opacity-100 shadow-[0_0_12px_rgba(251,191,36,0.15)]' : 'border-white/5 opacity-40'} flex items-center space-x-3">
-          <span class="text-2xl">${t.icon}</span>
-          <div>
-            <p class="text-xs font-bold text-amber-300">${t.name}</p>
-            <p class="text-[10px] text-slate-400">${t.desc}</p>
+    // Kid view HTML
+    let html = `
+      <div class="app-shell">
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-badge">HQ</div>
+            <div>
+              <h1>Daily HQ</h1>
+              <div class="sub">${formatDateNice(now)} · ${school ? 'School Day (£1.50)' : 'Weekend (£1.25)'}</div>
+            </div>
           </div>
+          <span class="badge blue">100 XP = £1.00</span>
         </div>
-      `).join('');
-    }
 
-    function updateProfileButtons() {
-      if (state.deviceLock !== 'none') return;
-      const kBtn = document.getElementById('tabKayden');
-      const cBtn = document.getElementById('tabConnie');
-      if (state.activeUser === 'kayden') {
-        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-cyan-400/40 bg-cyan-500/15 text-cyan-400';
-        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
-      } else {
-        cBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border border-amber-400/40 bg-amber-500/15 text-amber-400';
-        kBtn.className = 'flex-1 py-2 rounded-xl text-xs font-heading font-bold tracking-wider uppercase transition border-transparent text-slate-400 hover:text-white';
-      }
-    }
-
-    function calculateProgress() {
-      const user = state.profiles[state.activeUser];
-      const list = user.taskList;
-      const completed = list.filter(i => i.done).length;
-      const total = list.length;
-      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
-
-      const todayEarned = getTodayEarned(user);
-      const totalWeeklyBase = getTotalWeeklyBase(user);
-
-      document.getElementById('habitsCompleted').textContent = completed;
-      document.getElementById('habitsTotal').textContent = total;
-      document.getElementById('habitsPercent').textContent = `${pct}%`;
-      document.getElementById('habitsProgressBar').style.width = `${pct}%`;
-
-      document.getElementById('todayEarnedText').textContent = `Earned today: £${todayEarned.toFixed(2)} / £${DAILY_MAX_ALLOWANCE.toFixed(2)}`;
-      document.getElementById('weeklyBasePot').textContent = `£${totalWeeklyBase.toFixed(2)} / £${user.weeklyTarget.toFixed(2)}`;
-      document.getElementById('todayXpPot').textContent = `${user.xp || 0} XP`;
-
-      const pill = document.getElementById('basePotStatusPill');
-      if (user.spotCheck && user.spotCheck.active && !user.spotCheck.verified) {
-        pill.textContent = 'CHECK DUE';
-        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
-      } else if (user.spotCheck && user.spotCheck.verified) {
-        pill.textContent = 'VERIFIED ✓';
-        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold';
-      } else {
-        pill.textContent = 'ACTIVE';
-        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
-      }
-      saveState();
-    }
-
-    /* =================================================================
-       OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION BANNER
-       ================================================================= */
-    function renderSpotCheckBanner() {
-      const container = document.getElementById('spotCheckBanner');
-      const userKey = state.activeUser;
-      const user = state.profiles[userKey];
-      const sc = user.spotCheck;
-
-      if (!sc || !sc.active) {
-        container.innerHTML = '';
-        return;
-      }
-
-      const photos = sc.photos || [];
-      const hasPhotos = photos.length > 0;
-      const canAddMore = photos.length < 4 && !sc.submitted && !sc.verified;
-
-      if (sc.verified) {
-        container.innerHTML = `
-          <section class="bg-emerald-950/30 p-4 rounded-2xl border border-emerald-400/40 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              <span class="text-2xl">✅</span>
-              <div>
-                <h3 class="font-heading font-bold text-xs text-emerald-300 uppercase">Room Spot Check Verified</h3>
-                <p class="text-[11px] text-slate-300">Your £10.00 weekly base pot is cleared for payout.</p>
-              </div>
-            </div>
-            <button onclick="openSpotCheckGallery('${userKey}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/10 text-[11px] text-emerald-400 font-semibold">Photos</button>
-          </section>
-        `;
-        return;
-      }
-
-      container.innerHTML = `
-        <section class="bg-amber-950/25 p-4 rounded-2xl border border-amber-400/40 space-y-3 shadow-lg">
-          <div class="flex justify-between items-start">
-            <div class="flex-1 pr-2">
-              <div class="flex items-center space-x-2">
-                <span class="text-base">📸</span>
-                <h3 class="font-heading font-bold text-sm text-amber-300 uppercase">Room Spot Check Requested</h3>
-                <button onclick="openSpotCheckWhyModal()" class="w-5 h-5 rounded-full bg-slate-800 border border-white/15 text-cyan-400 flex items-center justify-center text-[10px] font-bold">i</button>
-              </div>
-              <p class="text-xs text-slate-300 mt-1">
-                Snap 2–3 angles to verify your <strong class="text-white">£10.00 weekly pot</strong>: (1) Floor & desk, (2) Windowsill & bin, (3) Under bed / wardrobe.
-              </p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-heading font-bold uppercase flex-shrink-0">
-              Weekly Pot Check
-            </span>
-          </div>
-
-          ${hasPhotos ? `
-            <div class="grid grid-cols-4 gap-2">
-              ${photos.map((src, i) => `
-                <div class="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-slate-900">
-                  <img src="${src}" onclick="openSpotCheckGallery('${userKey}')" class="w-full h-full object-cover cursor-pointer" />
-                  ${!sc.submitted ? `
-                    <button onclick="removeSpotCheckPhoto('${userKey}', ${i})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">✕</button>
-                  ` : ''}
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          ${sc.submitted ? `
-            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-xs text-amber-200">
-              <span>⏳ ${photos.length} photo${photos.length > 1 ? 's' : ''} sent • Waiting for parent review</span>
-              <button onclick="openSpotCheckGallery('${userKey}')" class="text-cyan-400 font-bold underline">View</button>
-            </div>
-          ` : `
-            <div class="flex space-x-2">
-              ${canAddMore ? `
-                <button onclick="triggerSpotCheckCamera('${userKey}')" class="flex-1 py-2.5 rounded-xl ${hasPhotos ? 'bg-slate-800 border border-amber-400/40 text-amber-300' : 'bg-amber-400 text-slate-900 glow-amber'} font-heading font-bold text-xs uppercase tracking-wider animate-pop flex items-center justify-center space-x-1.5">
-                  <span>📷</span><span>${hasPhotos ? `+ Add Angle (${photos.length}/4)` : 'Snap Room Angles'}</span>
-                </button>
-              ` : ''}
-              ${hasPhotos ? `
-                <button onclick="submitSpotCheck('${userKey}')" class="flex-1 py-2.5 rounded-xl bg-emerald-400 text-slate-900 font-heading font-bold text-xs uppercase tracking-wider glow-emerald animate-pop">
-                  Send Check (${photos.length}) ✓
-                </button>
-              ` : ''}
-            </div>
-          `}
-        </section>
-      `;
-    }
-
-    function openSpotCheckWhyModal() {
-      triggerHaptic();
-      document.getElementById('whyModalTitle').textContent = 'Weekly / Spot-Check Room Inspection';
-      document.getElementById('whyModalBody').textContent = 'Keeping your room clear is part of your normal weekly routine rather than a paid extra. This spot check verifies that the floor, windowsill, bin, and under-bed area are clear before your £10.00 weekly base allowance is signed off.';
-      document.getElementById('whyModalSkill').textContent = 'Accountability & maintaining clean living standards without constant reminders.';
-      document.getElementById('whyModal').classList.remove('hidden');
-    }
-
-    function triggerSpotCheckCamera(userKey) {
-      triggerHaptic();
-      state.pendingPhotoTarget = { type: 'spotCheck', id: userKey };
-      const input = document.getElementById('bountyCameraInput');
-      input.value = '';
-      input.click();
-    }
-
-    function removeSpotCheckPhoto(userKey, idx) {
-      triggerHaptic();
-      const sc = state.profiles[userKey].spotCheck;
-      if (!sc || !sc.photos) return;
-      sc.photos.splice(idx, 1);
-      saveState();
-      render();
-    }
-
-    function submitSpotCheck(userKey) {
-      triggerHaptic();
-      const sc = state.profiles[userKey].spotCheck;
-      if (!sc || !sc.photos || sc.photos.length === 0) return;
-      sc.submitted = true;
-      awardXp(userKey, 15);
-      saveState();
-      render();
-    }
-
-    function openSpotCheckGallery(userKey) {
-      triggerHaptic();
-      const user = state.profiles[userKey];
-      const photos = (user.spotCheck && user.spotCheck.photos) || [];
-      if (photos.length === 0) return;
-      document.getElementById('photoModalTitle').textContent = `${user.name}'s Room Spot Check (${photos.length} Photo${photos.length > 1 ? 's' : ''})`;
-      document.getElementById('photoModalGallery').innerHTML = photos.map((src, idx) => `
-        <div class="space-y-1">
-          <span class="text-[10px] font-mono uppercase text-amber-300">Angle ${idx + 1} of ${photos.length}</span>
-          <div class="rounded-xl overflow-hidden bg-slate-900 border border-white/10">
-            <img src="${src}" alt="Room angle ${idx + 1}" class="w-full max-h-64 object-contain" />
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('photoModalCaption').textContent = `Weekly £10.00 Base Pot Verification • ${user.name}`;
-      document.getElementById('photoPreviewModal').classList.remove('hidden');
-    }
-
-    function toggleAdminSpotCheck(userKey) {
-      triggerHaptic();
-      const sc = state.profiles[userKey].spotCheck;
-      if (sc.active) {
-        sc.active = false;
-        sc.submitted = false;
-        sc.verified = false;
-        sc.photos = [];
-      } else {
-        sc.active = true;
-        sc.submitted = false;
-        sc.verified = false;
-        sc.photos = [];
-      }
-      saveState();
-      render();
-    }
-
-    function renderAdminSpotCheckControls() {
-      const container = document.getElementById('spotCheckAdminControls');
-      if (!container) return;
-      container.innerHTML = ['kayden', 'connie'].map(key => {
-        const u = state.profiles[key];
-        const sc = u.spotCheck || { active: false, submitted: false, verified: false };
-        let statusLabel = 'Off (No Photo Needed)';
-        let btnClass = 'bg-slate-900 border-white/10 text-slate-300';
-        if (sc.verified) {
-          statusLabel = 'Verified ✓ (Tap to Clear)';
-          btnClass = 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300';
-        } else if (sc.active) {
-          statusLabel = sc.submitted ? 'Photos Ready (Active)' : 'Requested (Active)';
-          btnClass = 'bg-amber-500/20 border-amber-400/40 text-amber-300';
-        }
-        return `
-          <button onclick="toggleAdminSpotCheck('${key}')" class="p-3 rounded-xl border ${btnClass} text-left transition">
-            <span class="font-heading font-bold text-xs uppercase block">${u.name}</span>
-            <span class="text-[10px] block mt-0.5 opacity-90">${statusLabel}</span>
+        <div class="profile-pills">
+          <button class="profile-pill ${ui.profile === 'kayden' ? 'active' : ''}" onclick="window._act('setProfile','kayden')">
+            Kayden
           </button>
-        `;
-      }).join('');
-    }
-
-    function approveSpotCheck(userKey) {
-      triggerHaptic();
-      const sc = state.profiles[userKey].spotCheck;
-      if (!sc) return;
-      sc.submitted = false;
-      sc.verified = true;
-      saveState();
-      render();
-    }
-
-    function rejectSpotCheck(userKey) {
-      triggerHaptic();
-      const sc = state.profiles[userKey].spotCheck;
-      if (!sc) return;
-      sc.submitted = false;
-      sc.verified = false;
-      sc.photos = [];
-      saveState();
-      render();
-    }
-
-    /* =================================================================
-       ROUTINE RENDERING & TEAM GARDEN PATROL SYNC
-       ================================================================= */
-    function renderRoutines() {
-      const container = document.getElementById('routinesContainer');
-      const user = state.profiles[state.activeUser];
-      const isKayden = state.activeUser === 'kayden';
-
-      const morningTasks = user.taskList.filter(t => t.phase === 'morning');
-      const afterSchoolTasks = user.taskList.filter(t => t.phase === 'afterSchool');
-      const eveningTasks = user.taskList.filter(t => t.phase === 'evening');
-
-      const taskValuePence = user.taskList.length > 0 ? Math.round((DAILY_MAX_ALLOWANCE / user.taskList.length) * 100) : 0;
-
-      container.innerHTML = `
-        <!-- MORNING ROUTINE -->
-        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-4">
-          <div class="flex justify-between items-center border-b border-white/5 pb-3">
-            <div>
-              <h2 class="font-heading font-bold text-base text-white uppercase flex items-center space-x-2">
-                <span>🌅</span><span>Morning Routine</span>
-              </h2>
-              <p class="text-[11px] text-slate-400">Each tick earns ~${taskValuePence}p + ${ROUTINE_TASK_XP} XP • Tap (i) for why</p>
-            </div>
-            
-            ${isKayden ? `
-              <div class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center space-x-1.5">
-                <span class="text-sm">⏰</span>
-                <span class="text-[11px] font-heading font-bold text-amber-400">LEAVE 8:45 AM</span>
-              </div>
-            ` : `
-              <div class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 flex items-center space-x-1.5">
-                <span class="text-sm">🚶‍♀️</span>
-                <span class="text-[11px] font-heading font-bold text-cyan-400">SOLO LEAVE 8:20 AM</span>
-              </div>
-            `}
-          </div>
-
-          <div class="space-y-3">
-            ${morningTasks.map(t => createRoutineItem(t, taskValuePence)).join('')}
-          </div>
-        </section>
-
-        <!-- AFTER-SCHOOL & ROOM RESET -->
-        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-          <div class="flex justify-between items-center border-b border-white/5 pb-3">
-            <div class="flex items-center space-x-2">
-              <span class="text-lg">🎒</span>
-              <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">After-School & Room</h2>
-            </div>
-            <span class="text-[10px] font-heading uppercase text-slate-400">Team & Solo Reset</span>
-          </div>
-          ${afterSchoolTasks.map(t => createRoutineItem(t, taskValuePence)).join('')}
-        </section>
-
-        <!-- STEPPED EVENING WIND-DOWN -->
-        <section class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
-          <div class="flex justify-between items-center border-b border-white/5 pb-3">
-            <div class="flex items-center space-x-2">
-              <span class="text-lg">🌙</span>
-              <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider">Evening Wind-Down</h2>
-            </div>
-            <span class="text-[10px] font-heading uppercase text-emerald-400">10:30 PM Target</span>
-          </div>
-          ${eveningTasks.map(t => createRoutineItem(t, taskValuePence)).join('')}
-        </section>
-      `;
-    }
-
-    function createRoutineItem(task, taskValuePence) {
-      const isTeam = Boolean(task.isTeamTask || task.id === TEAM_GARDEN_TASK_ID);
-      const xpGain = isTeam ? TEAM_GARDEN_XP : ROUTINE_TASK_XP;
-      return `
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border ${task.done ? 'border-emerald-400/40 bg-emerald-500/5' : isTeam ? 'border-cyan-400/25' : 'border-white/5'} transition">
-          <div onclick="toggleTask('${task.id}')" class="flex items-center space-x-3 flex-1 cursor-pointer">
-            <div class="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center ${task.done ? 'bg-emerald-400 text-slate-900' : 'border-2 border-slate-600'}">
-              ${task.done ? '✓' : ''}
-            </div>
-            <div>
-              <div class="flex items-center flex-wrap gap-1.5">
-                <p class="text-sm font-medium ${task.done ? 'line-through text-slate-500' : 'text-white'}">${task.label}</p>
-                ${isTeam ? `<span class="text-[9px] font-heading font-bold uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">TEAM CHALLENGE</span>` : ''}
-              </div>
-              <p class="text-[11px] font-mono text-slate-400">${task.time}${isTeam ? ' • Syncs for Kayden & Connie' : ''}</p>
-            </div>
-          </div>
-          <div class="flex items-center space-x-2 pl-2">
-            <button onclick="openWhyModal('${task.id}')" aria-label="Why this matters" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400/50 text-cyan-400 flex items-center justify-center text-xs font-bold transition">
-              i
-            </button>
-            <div onclick="toggleTask('${task.id}')" class="text-right cursor-pointer leading-tight">
-              <span class="text-xs font-mono font-bold text-emerald-400 block">+${taskValuePence}p</span>
-              <span class="text-[10px] font-mono text-purple-300 block">+${xpGain} XP</span>
-            </div>
-          </div>
+          <button class="profile-pill ${ui.profile === 'connie' ? 'active' : ''}" onclick="window._act('setProfile','connie')">
+            Connie
+          </button>
+          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','kelly')">
+            Kelly (Mum) ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
+          </button>
+          <button class="profile-pill admin-pill" onclick="window._act('openAdmin','parent')">
+            Admin ${totalPendingAdmin > 0 ? `<span class="pill-dot"></span>` : ''}
+          </button>
         </div>
-      `;
-    }
 
-    function openWhyModal(taskId) {
-      triggerHaptic();
-      const user = state.profiles[state.activeUser];
-      const task = user.taskList.find(t => t.id === taskId);
-      if (!task) return;
-      document.getElementById('whyModalTitle').textContent = task.label;
-      document.getElementById('whyModalBody').textContent = task.why || 'Building consistent daily habits prepares you to manage your own home and schedule independently.';
-      document.getElementById('whyModalSkill').textContent = task.skill || 'Personal responsibility & adult independence.';
-      document.getElementById('whyModal').classList.remove('hidden');
-    }
-
-    function openBountyWhyModal(bountyId) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === bountyId);
-      if (!b) return;
-      document.getElementById('whyModalTitle').textContent = b.title;
-      document.getElementById('whyModalBody').textContent = b.why || 'Completing Bonus Jobs helps the whole household and earns big XP for the Reward Shop.';
-      document.getElementById('whyModalSkill').textContent = 'Household teamwork & earning Reward Shop perks through extra effort.';
-      document.getElementById('whyModal').classList.remove('hidden');
-    }
-
-    function openXpShopWhyModal() {
-      triggerHaptic();
-      document.getElementById('whyModalTitle').textContent = 'How the Reward Shop & XP Work';
-      document.getElementById('whyModalBody').textContent = 'Daily routine tasks give +5 XP each (+15 XP each for Team Garden Patrol—65 XP on a full day), while Bonus Jobs award big +120 to +150 XP boosts once approved. That means rewards take steady effort across days or extra Bonus Jobs.';
-      document.getElementById('whyModalSkill').textContent = 'Goal-setting, saving points toward a reward & trading effort for privileges.';
-      document.getElementById('whyModal').classList.remove('hidden');
-    }
-
-    function closeWhyModal(e) {
-      if (!e || e.target.id === 'whyModal') {
-        document.getElementById('whyModal').classList.add('hidden');
-      }
-    }
-
-    function toggleTask(id) {
-      triggerHaptic();
-      const activeKey = state.activeUser;
-      const user = state.profiles[activeKey];
-      const task = user.taskList.find(t => t.id === id);
-      if (!task) return;
-
-      const nextDone = !task.done;
-      const isTeam = Boolean(task.isTeamTask || task.id === TEAM_GARDEN_TASK_ID);
-
-      if (isTeam) {
-        ['kayden', 'connie'].forEach(k => {
-          const teamMatch = state.profiles[k].taskList.find(t => t.isTeamTask || t.id === TEAM_GARDEN_TASK_ID);
-          if (teamMatch && teamMatch.done !== nextDone) {
-            teamMatch.done = nextDone;
-            awardXp(k, nextDone ? TEAM_GARDEN_XP : -TEAM_GARDEN_XP);
-          }
-        });
-      } else {
-        task.done = nextDone;
-        awardXp(activeKey, nextDone ? ROUTINE_TASK_XP : -ROUTINE_TASK_XP);
-      }
-
-      saveState();
-      render();
-    }
-
-    /* =================================================================
-       BONUS & SHOP SUBTABS: BONUS JOBS & REWARD SHOP
-       ================================================================= */
-    function switchExtrasSubtab(tab) {
-      triggerHaptic();
-      state.extrasSubtab = tab;
-      saveState();
-      applyExtrasSubtab();
-    }
-
-    function openRewardShopDirect() {
-      state.extrasSubtab = 'xpShop';
-      saveState();
-      showSection('bounties');
-      applyExtrasSubtab();
-    }
-
-    function applyExtrasSubtab() {
-      const isJobs = state.extrasSubtab !== 'xpShop';
-      const jobsBtn = document.getElementById('subtabJobs');
-      const shopBtn = document.getElementById('subtabXpShop');
-      const jobsPane = document.getElementById('communalJobsPane');
-      const shopPane = document.getElementById('xpShopPane');
-
-      if (!jobsBtn || !shopBtn || !jobsPane || !shopPane) return;
-
-      if (isJobs) {
-        jobsBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 transition';
-        shopBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition';
-        jobsPane.classList.remove('hidden');
-        shopPane.classList.add('hidden');
-      } else {
-        shopBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-400/40 transition';
-        jobsBtn.className = 'py-2 rounded-xl text-xs font-heading font-bold uppercase text-slate-400 hover:text-white transition';
-        shopPane.classList.remove('hidden');
-        jobsPane.classList.add('hidden');
-      }
-    }
-
-    function renderXpShop() {
-      const userKey = state.activeUser;
-      const user = state.profiles[userKey];
-      const balance = user.xp || 0;
-
-      document.getElementById('xpShopOwnerLabel').textContent = `${user.name}'s Spendable XP`;
-      document.getElementById('xpShopBalance').textContent = `${balance} XP`;
-
-      const availableRewards = state.xpRewards.filter(r => r.forUser === 'both' || r.forUser === userKey);
-      document.getElementById('xpRewardsList').innerHTML = availableRewards.map(r => {
-        const canAfford = balance >= r.cost;
-        const needed = Math.max(0, r.cost - balance);
-        return `
-          <div class="p-4 rounded-2xl bg-slate-850 border ${canAfford ? 'border-purple-400/35' : 'border-white/10'} flex items-center justify-between space-x-3">
-            <div class="flex items-start space-x-3 flex-1">
-              <span class="text-2xl mt-0.5">${r.icon}</span>
-              <div>
-                <h3 class="font-heading font-bold text-sm text-white">${r.title}</h3>
-                <p class="text-xs text-slate-400 mt-0.5">${r.desc}</p>
-                ${!canAfford ? `<p class="text-[10px] text-purple-300/80 font-mono mt-1">Need ${needed} more XP (Bonus Jobs = +120 to +150 XP)</p>` : `<p class="text-[10px] text-emerald-400 font-mono mt-1">Ready to claim!</p>`}
-              </div>
+        ${fridayPayday ? `
+          <div class="banner payday">
+            <div class="banner-head">
+              <span>Friday Cash Payday!</span>
+              <span class="badge amber">Due Today</span>
             </div>
-            <button onclick="redeemXpReward('${r.id}')" ${canAfford ? '' : 'disabled'}
-              class="px-3 py-2 rounded-xl font-heading font-bold text-xs uppercase flex-shrink-0 transition ${canAfford ? 'bg-purple-400 text-slate-900 glow-purple animate-pop' : 'bg-slate-800 text-slate-500 border border-white/5 cursor-not-allowed'}">
-              ${r.cost} XP
-            </button>
+            <p>Weekly base routine cash (Sat–Fri) and any requested XP cashouts can be settled today. Sat & Sun roll into next Friday.</p>
+            <div class="banner-actions">
+              <button class="btn btn-sm btn-green" onclick="window._act('quickShare')">Remind Kelly / Share</button>
+              <button class="btn btn-sm" onclick="window._act('waShare')">WhatsApp Reminder</button>
+            </div>
           </div>
-        `;
-      }).join('');
+        ` : ''}
 
-      const myPerks = state.redeemedPerks.filter(p => p.userKey === userKey);
-      const perksBox = document.getElementById('myRedeemedPerksBox');
-      if (myPerks.length === 0) {
-        perksBox.innerHTML = '';
-        return;
-      }
-
-      perksBox.innerHTML = `
-        <h3 class="text-xs font-heading uppercase text-slate-400 tracking-wider pt-2">Your Redeemed Perks</h3>
-        ${myPerks.slice().reverse().map(p => `
-          <div class="p-3 rounded-xl bg-slate-900 border ${p.status === 'fulfilled' ? 'border-emerald-400/30' : 'border-amber-400/30'} flex items-center justify-between text-xs">
-            <div>
-              <p class="font-bold text-white">${p.rewardTitle}</p>
-              <p class="text-[10px] text-slate-400">Spent ${p.cost} XP</p>
+        ${kidRejected.map(rc => `
+          <div class="banner feedback">
+            <div class="banner-head">
+              <span>Sent Back: ${rc.jobTitle}</span>
+              <button class="btn btn-sm" onclick="window._act('dismissRejected','${rc.id}')">OK</button>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-heading font-bold uppercase ${p.status === 'fulfilled' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
-              ${p.status === 'fulfilled' ? 'Given ✓' : 'Awaiting Admin'}
-            </span>
+            <p><strong>Reason:</strong> ${rc.reason} — job is open again to redo properly.</p>
           </div>
         `).join('')}
-      `;
-    }
 
-    function redeemXpReward(rewardId) {
-      triggerHaptic();
-      const userKey = state.activeUser;
-      const user = state.profiles[userKey];
-      const reward = state.xpRewards.find(r => r.id === rewardId);
-      if (!reward || (user.xp || 0) < reward.cost) return;
-
-      if (!confirm(`Spend ${reward.cost} XP to request "${reward.title}"?`)) return;
-
-      user.xp -= reward.cost;
-      state.redeemedPerks.push({
-        id: 'perk_' + Date.now(),
-        userKey,
-        rewardTitle: reward.title,
-        cost: reward.cost,
-        status: 'pending'
-      });
-      saveState();
-      render();
-    }
-
-    function renderAdminXpRequests() {
-      const queue = document.getElementById('adminXpRequestsQueue');
-      if (!queue) return;
-      const pending = state.redeemedPerks.filter(p => p.status === 'pending');
-      document.getElementById('xpRequestBadge').textContent = pending.length;
-
-      if (pending.length === 0) {
-        queue.innerHTML = `<p class="text-xs text-slate-500 py-2 text-center">No Reward Shop requests waiting.</p>`;
-        return;
-      }
-
-      queue.innerHTML = pending.map(p => {
-        const childName = state.profiles[p.userKey] ? state.profiles[p.userKey].name : p.userKey;
-        return `
-          <div class="p-3 rounded-xl bg-slate-900 border border-purple-400/25 space-y-2">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-bold text-white">${p.rewardTitle}</p>
-                <p class="text-[10px] text-purple-300 uppercase">${childName} • Spent ${p.cost} XP</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="fulfillXpPerk('${p.id}')" class="py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Mark Given ✓</button>
-              <button onclick="refundXpPerk('${p.id}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Refund XP</button>
-            </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Friday Base Cash</div>
+            <div class="stat-val" style="color:#38bdf8;">${formatGBP(cycleInfo.earned)}</div>
+            <div class="stat-sub">of ${formatGBP(cycleInfo.maxPossible)} (${cycleInfo.daysCompleted}/7 days)</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.round((cycleInfo.earned / (cycleInfo.maxPossible || 1)) * 100))}%"></div></div>
           </div>
-        `;
-      }).join('');
-    }
-
-    function fulfillXpPerk(perkId) {
-      triggerHaptic();
-      const perk = state.redeemedPerks.find(p => p.id === perkId);
-      if (!perk) return;
-      perk.status = 'fulfilled';
-      saveState();
-      render();
-    }
-
-    function refundXpPerk(perkId) {
-      triggerHaptic();
-      const idx = state.redeemedPerks.findIndex(p => p.id === perkId);
-      if (idx === -1) return;
-      const perk = state.redeemedPerks[idx];
-      if (state.profiles[perk.userKey]) {
-        state.profiles[perk.userKey].xp = (state.profiles[perk.userKey].xp || 0) + perk.cost;
-      }
-      state.redeemedPerks.splice(idx, 1);
-      saveState();
-      render();
-    }
-
-    /* =================================================================
-       MULTI-PHOTO PROOF BONUS JOBS (XP REWARDS FOR REWARD SHOP)
-       ================================================================= */
-    function renderBounties() {
-      const container = document.getElementById('bountiesList');
-      container.innerHTML = state.bounties.map(b => {
-        const photos = b.photos || [];
-        const hasPhotos = photos.length > 0;
-        const canAddMore = photos.length < 4 && (!b.user || b.user === state.activeUser);
-        const xpVal = b.xpReward || 120;
-
-        return `
-          <div class="p-4 rounded-2xl bg-slate-850 border border-white/10 space-y-3">
-            <div class="flex justify-between items-start">
-              <div class="flex-1 pr-2">
-                <div class="flex items-center space-x-2">
-                  <h3 class="font-heading font-bold text-sm text-white">${b.title}</h3>
-                  <button onclick="openBountyWhyModal('${b.id}')" class="w-5 h-5 rounded-full bg-slate-800 border border-white/15 text-cyan-400 flex items-center justify-center text-[10px] font-bold">i</button>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">${b.desc}</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-300 text-xs font-heading font-bold flex-shrink-0">
-                +${xpVal} XP
-              </span>
-            </div>
-
-            ${hasPhotos ? `
-              <div class="grid grid-cols-4 gap-2 pt-1">
-                ${photos.map((src, i) => `
-                  <div class="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-slate-900">
-                    <img src="${src}" onclick="openPhotoModal('${b.id}')" class="w-full h-full object-cover cursor-pointer" />
-                    ${!b.claimed ? `
-                      <button onclick="removeBountyPhoto('${b.id}', ${i})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">✕</button>
-                    ` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${b.claimed ? `
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
-                <div class="flex items-center justify-between text-xs text-amber-300">
-                  <span>📸 ${photos.length} Photo${photos.length > 1 ? 's' : ''} Submitted • +${xpVal} XP on approval</span>
-                  <span class="capitalize font-bold">by ${b.user}</span>
-                </div>
-                <button onclick="openPhotoModal('${b.id}')" class="w-full py-1.5 rounded-lg bg-slate-900/80 border border-white/10 text-[11px] text-cyan-400 font-semibold">
-                  Inspect All ${photos.length} Photo${photos.length > 1 ? 's' : ''}
-                </button>
-              </div>
-            ` : `
-              <div class="flex space-x-2">
-                ${canAddMore ? `
-                  <button onclick="triggerBountyCamera('${b.id}')" class="flex-1 py-2.5 rounded-xl ${hasPhotos ? 'bg-slate-800 border border-cyan-400/40 text-cyan-400' : 'bg-cyan-400 text-slate-900 glow-cyan'} font-heading font-bold text-xs uppercase tracking-wider animate-pop flex items-center justify-center space-x-1.5">
-                    <span>📷</span><span>${hasPhotos ? `+ Add Angle (${photos.length}/4)` : 'Snap Photo Proof'}</span>
-                  </button>
-                ` : ''}
-                ${hasPhotos ? `
-                  <button onclick="submitBountyClaim('${b.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-400 text-slate-900 font-heading font-bold text-xs uppercase tracking-wider glow-emerald animate-pop">
-                    Submit for +${xpVal} XP ✓
-                  </button>
-                ` : ''}
-              </div>
-            `}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function triggerBountyCamera(bountyId) {
-      triggerHaptic();
-      state.pendingPhotoTarget = { type: 'bounty', id: bountyId };
-      const input = document.getElementById('bountyCameraInput');
-      input.value = '';
-      input.click();
-    }
-
-    function handleBountyPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      const target = state.pendingPhotoTarget;
-      if (!file || !target) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxDim = 540;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxDim) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else if (h > maxDim) {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
-
-          if (target.type === 'spotCheck') {
-            const sc = state.profiles[target.id].spotCheck;
-            if (sc && sc.photos.length < 4) {
-              sc.photos.push(compressedDataUrl);
-            }
-          } else if (target.type === 'bounty') {
-            const b = state.bounties.find(x => x.id === target.id);
-            if (b) {
-              if (!b.photos) b.photos = [];
-              if (b.photos.length < 4) {
-                b.photos.push(compressedDataUrl);
-                b.user = state.activeUser;
-              }
-            }
-          }
-          state.pendingPhotoTarget = null;
-          saveState();
-          render();
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function removeBountyPhoto(bountyId, idx) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === bountyId);
-      if (!b || !b.photos) return;
-      b.photos.splice(idx, 1);
-      if (b.photos.length === 0) b.user = null;
-      saveState();
-      render();
-    }
-
-    function submitBountyClaim(bountyId) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === bountyId);
-      if (!b || !b.photos || b.photos.length === 0) return;
-      b.claimed = true;
-      b.user = state.activeUser;
-      saveState();
-      render();
-    }
-
-    function openPhotoModal(bountyId) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === bountyId);
-      if (!b || !b.photos || b.photos.length === 0) return;
-      document.getElementById('photoModalTitle').textContent = `${b.title} (${b.photos.length} Photo${b.photos.length > 1 ? 's' : ''})`;
-      document.getElementById('photoModalGallery').innerHTML = b.photos.map((src, idx) => `
-        <div class="space-y-1">
-          <span class="text-[10px] font-mono uppercase text-cyan-400">Angle ${idx + 1} of ${b.photos.length}</span>
-          <div class="rounded-xl overflow-hidden bg-slate-900 border border-white/10">
-            <img src="${src}" alt="Proof angle ${idx + 1}" class="w-full max-h-64 object-contain" />
+          <div class="stat-card">
+            <div class="stat-label">Bonus XP Wallet</div>
+            <div class="stat-val" style="color:#4ade80;">${activeKid.xp} XP</div>
+            <div class="stat-sub">Cash value: <strong>${xpToGBP(activeKid.xp)}</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.round((activeKid.xp / 500) * 100))}%"></div></div>
           </div>
         </div>
-      `).join('');
-      document.getElementById('photoModalCaption').textContent = `Submitted by ${b.user ? b.user.toUpperCase() : ''}`;
-      document.getElementById('photoPreviewModal').classList.remove('hidden');
-    }
+    `;
 
-    function closePhotoModal(e) {
-      if (!e || e.target.id === 'photoPreviewModal') {
-        document.getElementById('photoPreviewModal').classList.add('hidden');
-      }
-    }
+    if (ui.kidTab === 'routine') {
+      html += `
+        <div class="section-title">
+          <span>${activeKid.name}'s Daily Routine (${completedCount}/${todayTasks.length})</span>
+          <span class="badge ${pct === 100 ? 'green' : 'blue'}">${todayRec.excused ? 'Excused Day' : (pct === 100 ? 'Unlocked!' : `${pct}%`)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Complete all daily tasks to unlock today's <strong>${formatGBP(getDayRate(now))}</strong> towards Friday cash pocket money (0 XP).
+        </div>
+      `;
 
-    /* =================================================================
-       ADMIN APPROVAL QUEUE (SPOT CHECKS + BONUS JOBS)
-       ================================================================= */
-    function renderAdminQueue() {
-      const queue = document.getElementById('adminBountiesQueue');
-      const pendingBounties = state.bounties.filter(b => b.claimed);
-      const pendingSpotChecks = ['kayden', 'connie'].filter(k => state.profiles[k].spotCheck && state.profiles[k].spotCheck.submitted);
-
-      const totalPending = pendingBounties.length + pendingSpotChecks.length;
-      document.getElementById('bountyCountBadge').textContent = totalPending;
-
-      if (totalPending === 0) {
-        queue.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No photo proofs awaiting review.</p>`;
-        return;
-      }
-
-      const spotCheckHtml = pendingSpotChecks.map(key => {
-        const u = state.profiles[key];
-        const count = u.spotCheck.photos.length;
-        return `
-          <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-400/35 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-bold text-amber-300">📸 ${u.name}'s Room Spot Check</p>
-                <p class="text-[10px] text-slate-300 uppercase">Verifies £10.00 Weekly Base • ${count} photo${count > 1 ? 's' : ''}</p>
+      todayTasks.forEach(task => {
+        const isDone = todayRec.excused || todayRec.completedIds.includes(task.id);
+        html += `
+          <div class="task-row ${isDone ? 'done' : ''}" onclick="window._act('toggleTask','${task.id}')">
+            <div class="check-circle">${isDone ? '✓' : ''}</div>
+            <div class="task-body">
+              <div class="task-title">
+                <span>${task.title}</span>
+                ${task.sharedTeam ? `<span class="badge purple">Shared Team</span>` : ''}
+                ${task.schoolOnly ? `<span class="badge amber">Mon–Fri</span>` : ''}
               </div>
-              <button onclick="openSpotCheckGallery('${key}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold">
-                📷 View (${count})
+              <div class="task-desc">${task.desc}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    if (ui.kidTab === 'jobs') {
+      const activeJobs = state.bonusJobs.filter(j => j.active);
+      html += `
+        <div class="section-title">
+          <span>Bonus Jobs (Earn Cash XP)</span>
+          <span class="badge green">Household Caps</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Tap <strong>Claim Done</strong> once finished properly. Mum / Admin approves to add XP to your wallet.
+        </div>
+      `;
+
+      activeJobs.forEach(job => {
+        const status = getJobCapStatus(job);
+        html += `
+          <div class="job-card">
+            <div class="job-top">
+              <div class="job-title">${job.title}</div>
+              <div class="job-xp">+${job.xp} XP (${xpToGBP(job.xp)})</div>
+            </div>
+            <div class="job-rule">${job.rule}</div>
+            <div class="job-meta">
+              <span class="badge ${status.available ? 'blue' : 'amber'}">${status.label}</span>
+              <button class="btn btn-sm ${status.available ? 'btn-primary' : ''}" ${status.available ? '' : 'disabled'} onclick="window._act('claimJob','${job.id}')">
+                ${status.available ? 'Claim Done' : 'Locked'}
               </button>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="approveSpotCheck('${key}')" class="py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Verify Room ✓</button>
-              <button onclick="rejectSpotCheck('${key}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Redo Check</button>
-            </div>
           </div>
         `;
-      }).join('');
-
-      const bountiesHtml = pendingBounties.map(b => {
-        const count = (b.photos || []).length;
-        const xpVal = b.xpReward || 120;
-        return `
-          <div class="p-3 rounded-xl bg-slate-900 border border-white/10 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-bold text-white">${b.title} (+${xpVal} XP)</p>
-                <p class="text-[10px] text-slate-400 uppercase">Submitted by ${b.user} • ${count} photo${count > 1 ? 's' : ''}</p>
-              </div>
-              ${count > 0 ? `
-                <button onclick="openPhotoModal('${b.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-400/30 text-[11px] font-bold">
-                  📷 View (${count})
-                </button>
-              ` : ''}
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="approveBounty('${b.id}')" class="py-1.5 rounded-lg bg-purple-500/20 text-purple-300 font-bold text-xs border border-purple-500/30">Approve (+${xpVal} XP)</button>
-              <button onclick="rejectBounty('${b.id}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Reject</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      queue.innerHTML = spotCheckHtml + bountiesHtml;
-    }
-
-    function approveBounty(id) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === id);
-      if (b) {
-        const xpVal = b.xpReward || 120;
-        if (b.user) {
-          awardXp(b.user, xpVal);
-        }
-        b.claimed = false;
-        b.user = null;
-        b.photos = [];
-        saveState();
-        render();
-      }
-    }
-
-    function rejectBounty(id) {
-      triggerHaptic();
-      const b = state.bounties.find(x => x.id === id);
-      if (b) {
-        b.claimed = false;
-        b.user = null;
-        b.photos = [];
-        saveState();
-        render();
-      }
-    }
-
-    /* =================================================================
-       BANK TODAY & NEW WEEK ALLOWANCE CONTROLS
-       ================================================================= */
-    function bankTodayAndStartTomorrow() {
-      triggerHaptic();
-      if (!confirm("Bank today's routine earnings into Kayden & Connie's 7-day £10.00 pot and reset daily checkboxes for tomorrow?")) return;
-      ['kayden', 'connie'].forEach(key => {
-        const u = state.profiles[key];
-        const earned = getTodayEarned(u);
-        u.bankedWeeklyBase = Math.min(u.bankedWeeklyBase + earned, u.weeklyTarget);
-        const allDone = u.taskList.every(t => t.done);
-        if (allDone && u.taskList.length > 0) u.streak += 1;
-        u.taskList.forEach(t => t.done = false);
       });
-      saveState();
-      render();
     }
 
-    function startNewWeek() {
-      triggerHaptic();
-      if (!confirm("Start a brand-new week? This resets both children's 7-day £10.00 base pots and spot checks back to £0.00 (unspent Reward Shop XP stays saved).")) return;
-      ['kayden', 'connie'].forEach(key => {
-        const u = state.profiles[key];
-        u.bankedWeeklyBase = 0;
-        u.spotCheck = { active: false, submitted: false, verified: false, photos: [] };
-        u.taskList.forEach(t => t.done = false);
-      });
-      saveState();
-      render();
-    }
+    if (ui.kidTab === 'shop') {
+      const tiers = [
+        { cash: 5, xp: 500 },
+        { cash: 10, xp: 1000 },
+        { cash: 20, xp: 2000 },
+        { cash: 50, xp: 5000 }
+      ];
+      const myPendingCashouts = state.cashouts.filter(c => c.kidId === activeKid.id && c.status === 'pending');
 
-    /* =================================================================
-       NAVIGATION & UI TRIGGERS
-       ================================================================= */
-    function showSection(sec) {
-      triggerHaptic();
-      document.getElementById('profileSwitcher').style.display = (state.deviceLock === 'none' && sec !== 'admin') ? 'flex' : 'none';
-      
-      const views = ['today', 'bounties', 'admin'];
-      views.forEach(v => {
-        document.getElementById(`${v}Section`).classList.add('hidden');
-        document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-slate-400 transition';
-      });
-
-      document.getElementById(`${sec}Section`).classList.remove('hidden');
-      document.getElementById(`nav${sec.charAt(0).toUpperCase() + sec.slice(1)}`).className = 'flex flex-col items-center py-2 rounded-xl text-cyan-400 transition';
-    }
-
-    function switchUser(userKey) {
-      triggerHaptic();
-      state.activeUser = userKey;
-      saveState();
-      render();
-    }
-
-    function triggerHaptic() {
-      if ('vibrate' in navigator) navigator.vibrate(15);
-    }
-
-    /* =================================================================
-       XP DRAWER CONTROLS
-       ================================================================= */
-    document.getElementById('xpPillBtn').addEventListener('click', () => {
-      triggerHaptic();
-      document.getElementById('xpDrawer').classList.remove('hidden');
-    });
-
-    function closeXpDrawer() {
-      document.getElementById('xpDrawer').classList.add('hidden');
-    }
-
-    /* =================================================================
-       PARENT ADMIN SECURITY & LOCK (Auto-Unlocks on 4th Digit)
-       ================================================================= */
-    function pinInput(num) {
-      triggerHaptic();
-      if (state.pinInput.length < 4) {
-        state.pinInput += num;
-        updatePinDots();
-        if (state.pinInput.length === 4) {
-          setTimeout(pinSubmit, 120);
-        }
-      }
-    }
-
-    function pinClear() {
-      triggerHaptic();
-      state.pinInput = '';
-      updatePinDots();
-      document.getElementById('pinAlert').classList.add('hidden');
-    }
-
-    function updatePinDots() {
-      const dots = document.getElementById('pinDots').children;
-      for (let i = 0; i < 4; i++) {
-        dots[i].style.backgroundColor = i < state.pinInput.length ? '#22D3EE' : '#1E293B';
-      }
-    }
-
-    function pinSubmit() {
-      triggerHaptic();
-      if (state.pinInput === '1234') {
-        document.getElementById('adminPinGate').classList.add('hidden');
-        document.getElementById('adminBoard').classList.remove('hidden');
-        pinClear();
-      } else {
-        document.getElementById('pinAlert').classList.remove('hidden');
-        pinClear();
-      }
-    }
-
-    function setProfileLock(key) {
-      triggerHaptic();
-      state.deviceLock = key;
-      document.getElementById('currentLockText').textContent = key.toUpperCase();
-      applyDeviceLock();
-      saveState();
-      render();
-    }
-
-    function applyDeviceLock() {
-      if (state.deviceLock === 'none') {
-        document.getElementById('profileSwitcher').style.display = 'flex';
-      } else {
-        document.getElementById('profileSwitcher').style.display = 'none';
-        state.activeUser = state.deviceLock;
-      }
-    }
-
-    /* =================================================================
-       ROUTINE & TASK EDITOR MODAL (Add, Edit & Delete Tasks)
-       ================================================================= */
-    function openRoutineModal(userKey) {
-      triggerHaptic();
-      closeModal();
-      const user = state.profiles[userKey];
-
-      let listHtml = user.taskList.map((t, idx) => `
-        <div class="p-2.5 rounded-xl bg-slate-900 border border-white/10 space-y-2">
-          <div class="flex items-center space-x-2">
-            <input type="text" value="${t.label.replace(/"/g, '&quot;')}" onchange="editUserTask('${userKey}', ${idx}, 'label', this.value)"
-              class="flex-1 bg-slate-800 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
-            <input type="text" value="${t.time}" onchange="editUserTask('${userKey}', ${idx}, 'time', this.value)"
-              class="w-16 bg-slate-800 border border-white/10 rounded-lg px-2 py-1.5 text-xs font-mono text-cyan-400 text-center focus:outline-none focus:border-cyan-400" />
-            <button onclick="deleteUserTask('${userKey}', ${idx})" class="px-2 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold border border-rose-500/30">✕</button>
-          </div>
-          <input type="text" value="${(t.why || '').replace(/"/g, '&quot;')}" placeholder="Why this matters (shown on info tap)" onchange="editUserTask('${userKey}', ${idx}, 'why', this.value)"
-            class="w-full bg-slate-800/70 border border-white/5 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 focus:outline-none focus:border-cyan-400" />
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Section:</span>
-            <select onchange="editUserTask('${userKey}', ${idx}, 'phase', this.value)" class="bg-slate-800 border border-white/10 rounded px-2 py-0.5 text-slate-300">
-              <option value="morning" ${t.phase === 'morning' ? 'selected' : ''}>Morning Routine</option>
-              <option value="afterSchool" ${t.phase === 'afterSchool' ? 'selected' : ''}>After-School & Room</option>
-              <option value="evening" ${t.phase === 'evening' ? 'selected' : ''}>Evening Wind-Down</option>
-            </select>
-          </div>
+      html += `
+        <div class="section-title">
+          <span>Pure Cash Reward Shop</span>
+          <span class="badge green">Balance: ${xpToGBP(activeKid.xp)}</span>
         </div>
-      `).join('');
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Redeem your earned XP for real cash (100 XP = £1.00). Paid in cash on Friday.
+        </div>
+        <div class="shop-grid">
+          ${tiers.map(t => {
+            const canAfford = activeKid.xp >= t.xp;
+            return `
+              <div class="shop-card">
+                <div class="shop-cash">£${t.cash}</div>
+                <div class="shop-cost">${t.xp.toLocaleString()} XP</div>
+                <button class="btn btn-sm btn-block ${canAfford ? 'btn-green' : ''}" ${canAfford ? '' : 'disabled'} onclick="window._act('redeemCash',${t.cash},${t.xp})">
+                  ${canAfford ? 'Cash Out' : `Need ${t.xp - activeKid.xp} XP`}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
 
-      const modalHtml = `
-        <div class="space-y-3">
-          <div class="flex justify-between items-center border-b border-white/10 pb-2">
-            <h4 class="text-sm font-heading font-bold text-white uppercase">${user.name}'s Tasks</h4>
-            <button onclick="closeModal()" class="text-xs text-slate-400 hover:text-white">✕ Close</button>
-          </div>
-
-          <!-- Add New Task Form -->
-          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 space-y-2">
-            <p class="text-[11px] font-heading font-bold text-cyan-400 uppercase">+ Add New Task</p>
-            <input id="newTaskLabel" type="text" placeholder="Task name (e.g. Empty bedroom bin)" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white" />
-            <input id="newTaskWhy" type="text" placeholder="Why it matters (optional teaching note)" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-300" />
-            <div class="flex space-x-2">
-              <select id="newTaskPhase" class="flex-1 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs text-slate-200">
-                <option value="morning">Morning Routine</option>
-                <option value="afterSchool">After-School & Room</option>
-                <option value="evening">Evening Wind-Down</option>
-              </select>
-              <input id="newTaskTime" type="text" value="17:00" placeholder="17:00" class="w-20 bg-slate-900 border border-white/10 rounded-lg px-2 py-2 text-xs font-mono text-cyan-400 text-center" />
+        ${myPendingCashouts.length > 0 ? `
+          <div class="section-title"><span>Waiting for Cash Payout</span></div>
+          ${myPendingCashouts.map(co => `
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>£${co.cashAmount.toFixed(2)} Cashout</strong>
+                <div style="font-size:12px;color:var(--muted);">Requested ${co.createdAt}</div>
+              </div>
+              <span class="badge amber">Pending Cash</span>
             </div>
-            <button onclick="addUserTask('${userKey}')" class="w-full py-2 rounded-lg bg-cyan-400 text-slate-900 font-heading font-bold text-xs uppercase">Add Task</button>
-          </div>
+          `).join('')}
+        ` : ''}
+      `;
+    }
 
-          <!-- Existing Tasks List -->
-          <div class="max-h-60 overflow-y-auto space-y-2 pr-1">
-            ${listHtml}
-          </div>
+    html += `
+      </div>
+      <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+          <button class="nav-btn ${ui.kidTab === 'routine' ? 'active' : ''}" onclick="window._act('setKidTab','routine')">
+            <span class="nav-icon">✓</span>
+            <span>Daily Routine</span>
+          </button>
+          <button class="nav-btn ${ui.kidTab === 'jobs' ? 'active' : ''}" onclick="window._act('setKidTab','jobs')">
+            <span class="nav-icon">⚡</span>
+            <span>Bonus Jobs</span>
+          </button>
+          <button class="nav-btn ${ui.kidTab === 'shop' ? 'active' : ''}" onclick="window._act('setKidTab','shop')">
+            <span class="nav-icon">💷</span>
+            <span>Cash Shop</span>
+          </button>
+        </div>
+      </nav>
+    `;
 
-          <button onclick="closeModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white transition">Done</button>
+    // FULL-SCREEN ADMIN OVERLAY
+    if (ui.adminOpen) {
+      html += renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, pendingClaimsCount, pendingCashoutsCount);
+    }
+
+    // PIN MODAL
+    if (ui.pendingAdminRole) {
+      html += `
+        <div class="modal-backdrop" onclick="window._act('closePin')">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>${ui.pendingAdminRole === 'kelly' ? 'Kelly (Mum) Full Admin' : 'Admin Access'}</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter 4-digit Admin PIN (default: 1234)</p>
+            <div class="field">
+              <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
+            </div>
+            ${ui.pinError ? `<div style="color:#f87171;font-size:12px;margin-bottom:8px;">${ui.pinError}</div>` : ''}
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-block" onclick="window._act('closePin')">Cancel</button>
+              <button class="btn btn-primary btn-block" onclick="window._act('submitPin')">Unlock</button>
+            </div>
+          </div>
         </div>
       `;
-
-      const overlay = document.createElement('div');
-      overlay.id = 'routineModal';
-      overlay.className = 'fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex items-center justify-center p-4';
-      overlay.innerHTML = `<div class="bg-slate-850 p-5 rounded-2xl border border-white/10 w-full max-w-sm shadow-2xl">${modalHtml}</div>`;
-      document.body.appendChild(overlay);
     }
 
-    function addUserTask(userKey) {
-      triggerHaptic();
-      const labelInput = document.getElementById('newTaskLabel');
-      const whyInput = document.getElementById('newTaskWhy');
-      const phaseInput = document.getElementById('newTaskPhase');
-      const timeInput = document.getElementById('newTaskTime');
-      const label = labelInput.value.trim();
-      if (!label) return;
-      state.profiles[userKey].taskList.push({
-        id: 'custom_' + Date.now(),
-        phase: phaseInput.value,
-        label: label,
-        time: timeInput.value.trim() || '17:00',
-        why: whyInput.value.trim() || 'Keeping up with daily responsibilities builds strong habits for adult life.',
-        skill: 'Consistency & personal responsibility.',
-        done: false
+    // REJECT / SEND BACK MODAL
+    if (ui.rejectModalClaimId) {
+      const reasons = [
+        'Needs fresh black bin liner',
+        'Redo with clean water & bleach',
+        'Not folded & put away yet',
+        'Missed edges / corners',
+        'Full load / full bin only',
+        'Not done properly — please redo'
+      ];
+      html += `
+        <div class="modal-backdrop" onclick="window._act('closeReject')">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>Send Back Bonus Job</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin:0;">Pick a quick reason. The job stays open so it can be redone properly.</p>
+            <div class="reason-chips">
+              ${reasons.map(r => `
+                <button class="chip ${ui.rejectReason === r && !ui.rejectCustom ? 'selected' : ''}" onclick="window._act('pickReason', '${r.replace(/'/g, "\\'")}')">${r}</button>
+              `).join('')}
+            </div>
+            <div class="field">
+              <label>Or custom note (optional)</label>
+              <input type="text" placeholder="Write a quick note..." value="${ui.rejectCustom}" oninput="window._act('customReason', this.value)">
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-block" onclick="window._act('closeReject')">Cancel</button>
+              <button class="btn btn-red btn-block" onclick="window._act('confirmReject')">Send Back</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    app.innerHTML = html;
+    if (ui.pendingAdminRole) {
+      const pf = document.getElementById('pinField');
+      if (pf) pf.focus();
+    }
+  }
+
+  function renderFullScreenAdmin(now, todayStr, cycleKey, fridayPayday, pendingClaimsCount, pendingCashoutsCount) {
+    const kTasks = getTasksForKidAndDate('kayden', now);
+    const kRec = ensureDayRecord(todayStr, 'kayden');
+    const kDone = kRec.excused ? kTasks.length : kTasks.filter(t => kRec.completedIds.includes(t.id)).length;
+    const kCycle = getCycleEarnings('kayden', cycleKey);
+
+    const cTasks = getTasksForKidAndDate('connie', now);
+    const cRec = ensureDayRecord(todayStr, 'connie');
+    const cDone = cRec.excused ? cTasks.length : cTasks.filter(t => cRec.completedIds.includes(t.id)).length;
+    const cCycle = getCycleEarnings('connie', cycleKey);
+
+    const pendingClaims = state.claims.filter(c => c.status === 'pending');
+    const pendingCashouts = state.cashouts.filter(c => c.status === 'pending');
+    const inboxBadge = pendingClaimsCount + pendingCashoutsCount;
+
+    let body = `
+      <div class="admin-fullscreen">
+        <div class="admin-inner">
+          <div class="admin-header">
+            <h2>
+              <span>${ui.adminRole === 'kelly' ? 'Kelly (Mum) Admin' : 'Admin HQ'}</span>
+              <span class="badge purple">Full Access</span>
+            </h2>
+            <button class="btn btn-sm" onclick="window._act('closeAdmin')">✕ Exit Admin</button>
+          </div>
+
+          <!-- Compact Top Overview Strip -->
+          <div class="overview-strip">
+            <div class="ov-card">
+              <div class="ov-head">
+                <span>Kayden</span>
+                <span class="badge ${kDone === kTasks.length ? 'green' : 'blue'}">${kRec.excused ? 'Excused' : `${kDone}/${kTasks.length} today`}</span>
+              </div>
+              <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(kCycle.earned)} / ${formatGBP(kCycle.maxPossible)}</span></div>
+              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.kayden.xp} XP (${xpToGBP(state.kids.kayden.xp)})</span></div>
+            </div>
+            <div class="ov-card">
+              <div class="ov-head">
+                <span>Connie</span>
+                <span class="badge ${cDone === cTasks.length ? 'green' : 'blue'}">${cRec.excused ? 'Excused' : `${cDone}/${cTasks.length} today`}</span>
+              </div>
+              <div class="ov-line"><span>Friday Cash:</span><span>${formatGBP(cCycle.earned)} / ${formatGBP(cCycle.maxPossible)}</span></div>
+              <div class="ov-line"><span>XP Wallet:</span><span>${state.kids.connie.xp} XP (${xpToGBP(state.kids.connie.xp)})</span></div>
+            </div>
+          </div>
+
+          <!-- 4 Full-Screen Navigation Tabs -->
+          <div class="admin-tabs">
+            <button class="admin-tab ${ui.adminTab === 'inbox' ? 'active' : ''}" onclick="window._act('setAdminTab','inbox')">
+              Inbox ${inboxBadge > 0 ? `<span class="tab-count">${inboxBadge}</span>` : ''}
+            </button>
+            <button class="admin-tab ${ui.adminTab === 'routines' ? 'active' : ''}" onclick="window._act('setAdminTab','routines')">
+              Routines
+            </button>
+            <button class="admin-tab ${ui.adminTab === 'jobs' ? 'active' : ''}" onclick="window._act('setAdminTab','jobs')">
+              Bonus Jobs
+            </button>
+            <button class="admin-tab ${ui.adminTab === 'wallet' ? 'active' : ''}" onclick="window._act('setAdminTab','wallet')">
+              Wallet & Sync
+            </button>
+          </div>
+    `;
+
+    // TAB 1: INBOX & FRIDAY PAYOUTS
+    if (ui.adminTab === 'inbox') {
+      body += `
+        <div class="banner ${fridayPayday ? 'payday' : ''}">
+          <div class="banner-head">
+            <span>${fridayPayday ? 'Friday Cash Payday Due Today' : `Next Friday Cash Payday (${cycleKey})`}</span>
+            <span class="badge ${fridayPayday ? 'amber' : 'blue'}">Cash Payout</span>
+          </div>
+          <p>Sat & Sun roll into next Friday's payout cycle. Share a quick reminder to WhatsApp, SMS or Messenger anytime.</p>
+          <div class="banner-actions">
+            <button class="btn btn-sm btn-primary" onclick="window._act('quickShare')">Share / Copy Summary</button>
+            <button class="btn btn-sm btn-green" onclick="window._act('waShare')">WhatsApp Reminder</button>
+          </div>
+        </div>
+
+        <div class="section-title"><span>Friday Base Pocket Money (Cash)</span></div>
+        ${['kayden', 'connie'].map(kidId => {
+          const info = getCycleEarnings(kidId, cycleKey);
+          const name = state.kids[kidId].name;
+          return `
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <strong>${name}: ${formatGBP(info.earned)}</strong> <span style="font-size:12px;color:var(--muted);">(${info.daysCompleted}/7 days)</span>
+                <div style="font-size:11.5px;color:var(--muted);">Cycle ending Fri ${cycleKey}</div>
+              </div>
+              ${info.paid
+                ? `<span class="badge green">Paid ✓</span>`
+                : `<button class="btn btn-sm btn-green" onclick="window._act('markCyclePaid','${kidId}')">Mark Cash Paid</button>`
+              }
+            </div>
+          `;
+        }).join('')}
+
+        <div class="section-title">
+          <span>Bonus Job Claims (${pendingClaims.length})</span>
+        </div>
+        ${pendingClaims.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No bonus jobs waiting for approval right now.</div>` : ''}
+        ${pendingClaims.map(cl => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${state.kids[cl.kidId].name} — ${cl.jobTitle}</strong>
+              <span class="badge green">+${cl.xp} XP (${xpToGBP(cl.xp)})</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Claimed today at ${cl.createdAt}</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('approveClaim','${cl.id}')">✓ Approve</button>
+              <button class="btn btn-sm btn-red" style="flex:1;" onclick="window._act('openReject','${cl.id}')">↩ Send Back</button>
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="section-title">
+          <span>Cash Shop Payout Requests (${pendingCashouts.length})</span>
+        </div>
+        ${pendingCashouts.length === 0 ? `<div class="card" style="color:var(--muted);font-size:13px;">No pending XP cashouts.</div>` : ''}
+        ${pendingCashouts.map(co => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <strong>${state.kids[co.kidId].name} — £${co.cashAmount.toFixed(2)} Cash</strong>
+              <div style="font-size:12px;color:var(--muted);">${co.xpCost} XP · Requested ${co.createdAt}</div>
+            </div>
+            <button class="btn btn-sm btn-green" onclick="window._act('markCashoutPaid','${co.id}')">Mark Cash Paid</button>
+          </div>
+        `).join('')}
+
+        <div class="section-title"><span>Recent Activity Log</span></div>
+        <div class="card">
+          ${state.history.length === 0 ? `<div style="font-size:12.5px;color:var(--muted);">No activity logged yet.</div>` : ''}
+          ${state.history.slice(0, 12).map(h => `
+            <div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;">
+              <span>${h.text}</span>
+              <span style="color:var(--muted);white-space:nowrap;">${h.time}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // TAB 2: DAILY ROUTINES & RATES
+    if (ui.adminTab === 'routines') {
+      const inspectKid = ui.routineInspectKid;
+      const inspectTasks = getTasksForKidAndDate(inspectKid, now);
+      const inspectRec = ensureDayRecord(todayStr, inspectKid);
+
+      body += `
+        <div class="section-title"><span>Today's Live Check-Off & Day Excuse</span></div>
+        <div class="card">
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <button class="btn btn-sm ${inspectKid === 'kayden' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','kayden')">Kayden</button>
+            <button class="btn btn-sm ${inspectKid === 'connie' ? 'btn-primary' : ''}" style="flex:1;" onclick="window._act('setInspectKid','connie')">Connie</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 10px;background:var(--surface-2);border-radius:9px;">
+            <span style="font-size:12.5px;"><strong>Sick / Away Day Override:</strong> ${inspectRec.excused ? 'Excused (full day credited)' : 'Normal day'}</span>
+            <button class="btn btn-sm ${inspectRec.excused ? 'btn-amber' : 'btn-green'}" onclick="window._act('toggleExcuse','${inspectKid}')">
+              ${inspectRec.excused ? 'Undo Excuse' : 'Credit Today'}
+            </button>
+          </div>
+          ${inspectTasks.map(t => {
+            const done = inspectRec.excused || inspectRec.completedIds.includes(t.id);
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);">
+                <span style="font-size:13px;">${t.title} ${t.schoolOnly ? '<span class="badge amber">Mon–Fri</span>' : ''}</span>
+                <button class="btn btn-sm ${done ? 'btn-green' : ''}" onclick="window._act('adminToggleTask','${inspectKid}','${t.id}')">
+                  ${done ? 'Done ✓' : 'Mark Done'}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="section-title"><span>Daily Allowance Rates (£10.00 / Week Default)</span></div>
+        <div class="card">
+          <div class="row-2">
+            <div class="field">
+              <label>School Day (Mon–Fri £)</label>
+              <input type="number" step="0.05" value="${state.rates.schoolDay}" onchange="window._act('updateRate','schoolDay',this.value)">
+            </div>
+            <div class="field">
+              <label>Weekend Day (Sat–Sun £)</label>
+              <input type="number" step="0.05" value="${state.rates.weekendDay}" onchange="window._act('updateRate','weekendDay',this.value)">
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">
+            Current weekly total: <strong>${formatGBP(state.rates.schoolDay * 5 + state.rates.weekendDay * 2)}</strong> (5 × ${formatGBP(state.rates.schoolDay)} + 2 × ${formatGBP(state.rates.weekendDay)})
+          </div>
+        </div>
+
+        <div class="section-title"><span>Edit Routine Task List</span></div>
+        <div class="card">
+          ${state.routineTasks.map(t => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <div style="font-size:13px;font-weight:700;">${t.title}</div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  ${t.schoolOnly ? 'School days (Mon–Fri)' : 'Every day (Mon–Sun)'} · ${t.kid === 'all' ? 'Both' : state.kids[t.kid].name}
+                </div>
+              </div>
+              <button class="btn btn-sm btn-red" onclick="window._act('deleteRoutineTask','${t.id}')">Delete</button>
+            </div>
+          `).join('')}
+
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ Add Routine Task</div>
+            <div class="field">
+              <input type="text" id="newRtTitle" placeholder="Task title (e.g. Feed dogs)">
+            </div>
+            <div class="field">
+              <input type="text" id="newRtDesc" placeholder="Short description / standard">
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>Days</label>
+                <select id="newRtSchool">
+                  <option value="false">Every Day (Mon–Sun)</option>
+                  <option value="true">School Days Only (Mon–Fri)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Who</label>
+                <select id="newRtKid">
+                  <option value="all">Both Kayden & Connie</option>
+                  <option value="kayden">Kayden Only</option>
+                  <option value="connie">Connie Only</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="window._act('addRoutineTask')">Add to Routine</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 3: BONUS JOBS & HOUSEHOLD CAPS
+    if (ui.adminTab === 'jobs') {
+      body += `
+        <div class="section-title"><span>+ Add Bonus Job or One-Off Task</span></div>
+        <div class="card">
+          <div class="field">
+            <label>Job Title</label>
+            <input type="text" id="newJobTitle" placeholder="e.g. Wipe Down Window Sills">
+          </div>
+          <div class="field">
+            <label>Completion Standard</label>
+            <input type="text" id="newJobRule" placeholder="e.g. All downstairs sills wiped with damp cloth">
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>XP Value (100 XP = £1.00)</label>
+              <input type="number" step="5" id="newJobXp" value="75">
+            </div>
+            <div class="field">
+              <label>Household Cap Rule</label>
+              <select id="newJobCapType">
+                <option value="oneoff">One-Off (auto-removes once approved)</option>
+                <option value="weekly">Weekly Cap (per household)</option>
+                <option value="daily">Daily Cap (per household)</option>
+                <option value="unlimited">As Needed (no limit)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Max Times Allowed (for Daily or Weekly Cap)</label>
+            <input type="number" min="1" max="14" id="newJobCapMax" value="1">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="window._act('addBonusJob')">Save Bonus Job</button>
+        </div>
+
+        <div class="section-title"><span>Manage Bonus Jobs & Household Caps</span></div>
+        ${state.bonusJobs.map(job => {
+          const status = getJobCapStatus(job);
+          const isEditing = ui.editingJobId === job.id;
+          return `
+            <div class="card">
+              ${isEditing ? `
+                <div class="field"><label>Title</label><input type="text" id="editTitle_${job.id}" value="${job.title}"></div>
+                <div class="field"><label>Rule</label><input type="text" id="editRule_${job.id}" value="${job.rule}"></div>
+                <div class="row-2">
+                  <div class="field"><label>XP</label><input type="number" step="5" id="editXp_${job.id}" value="${job.xp}"></div>
+                  <div class="field">
+                    <label>Cap Type</label>
+                    <select id="editCapType_${job.id}">
+                      <option value="daily" ${job.capType==='daily'?'selected':''}>Daily Cap</option>
+                      <option value="weekly" ${job.capType==='weekly'?'selected':''}>Weekly Cap</option>
+                      <option value="unlimited" ${job.capType==='unlimited'?'selected':''}>As Needed</option>
+                      <option value="oneoff" ${job.capType==='oneoff'?'selected':''}>One-Off</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label>Cap Max</label><input type="number" min="1" id="editCapMax_${job.id}" value="${job.capMax || 1}"></div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-green" style="flex:1;" onclick="window._act('saveEditJob','${job.id}')">Save</button>
+                  <button class="btn btn-sm" style="flex:1;" onclick="window._act('cancelEditJob')">Cancel</button>
+                </div>
+              ` : `
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <strong>${job.title}</strong> ${!job.active ? '<span class="badge red">Paused</span>' : ''}
+                    <div style="font-size:12px;color:var(--muted);margin-top:2px;">${job.rule}</div>
+                  </div>
+                  <span class="badge green">+${job.xp} XP (${xpToGBP(job.xp)})</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px;">
+                  <span class="badge blue">${status.label}</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm" onclick="window._act('editJob','${job.id}')">Edit</button>
+                    <button class="btn btn-sm" onclick="window._act('resetJobCap','${job.id}')">Reset Cap</button>
+                    <button class="btn btn-sm ${job.active ? 'btn-amber' : 'btn-green'}" onclick="window._act('toggleJobActive','${job.id}')">
+                      ${job.active ? 'Pause' : 'Enable'}
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // TAB 4: WALLET, SYNC & SETTINGS
+    if (ui.adminTab === 'wallet') {
+      body += `
+        <div class="section-title"><span>Manual XP Adjustment</span></div>
+        <div class="card">
+          <div class="row-2">
+            <div class="field">
+              <label>Child</label>
+              <select id="adjKid">
+                <option value="kayden">Kayden (${state.kids.kayden.xp} XP)</option>
+                <option value="connie">Connie (${state.kids.connie.xp} XP)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>XP Change (+ or -)</label>
+              <input type="number" step="5" id="adjXp" value="50">
+            </div>
+          </div>
+          <div class="field">
+            <label>Reason</label>
+            <input type="text" id="adjReason" placeholder="e.g. Extra help bringing shopping in">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="window._act('applyManualXp')">Apply XP Adjustment</button>
+        </div>
+
+        <div class="section-title"><span>Phone Sync & Backup Code</span></div>
+        <div class="card">
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
+            Copy your sync code to transfer balances, approvals & jobs between your phone, Kelly's phone, and the kids' devices.
+          </p>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <button class="btn btn-sm btn-primary" style="flex:1;" onclick="window._act('exportCode')">Copy Sync Code</button>
+            <button class="btn btn-sm" style="flex:1;" onclick="window._act('importCode')">Paste Sync Code</button>
+          </div>
+        </div>
+
+        <div class="section-title"><span>Admin PIN & Reset</span></div>
+        <div class="card">
+          <div class="field">
+            <label>Change Admin PIN (shared for you & Kelly)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="newPinInput" maxlength="6" value="${state.pin}">
+              <button class="btn btn-sm btn-purple" onclick="window._act('changePin')">Save PIN</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <button class="btn btn-sm btn-red btn-block" onclick="window._act('factoryReset')">Reset App to Fresh Default Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    body += `
+        </div>
+      </div>
+    `;
+    return body;
+  }
+
+  // Global event dispatcher
+  window._act = function(action, a, b) {
+    if (action === 'setProfile') { ui.profile = a; render(); }
+    else if (action === 'setKidTab') { ui.kidTab = a; render(); }
+    else if (action === 'toggleTask') { toggleRoutineTask(ui.profile, a); }
+    else if (action === 'claimJob') { claimBonusJob(ui.profile, a); }
+    else if (action === 'redeemCash') { redeemCash(ui.profile, Number(a), Number(b)); }
+    else if (action === 'dismissRejected') { dismissRejectedClaim(a); }
+    else if (action === 'quickShare') { triggerQuickShare(); }
+    else if (action === 'waShare') { openWhatsAppShare(); }
+
+    // Admin entry & PIN
+    else if (action === 'openAdmin') { openAdmin(a); }
+    else if (action === 'closePin') { ui.pendingAdminRole = null; render(); }
+    else if (action === 'pinType') { ui.pinInput = a; }
+    else if (action === 'submitPin') { submitAdminPin(); }
+    else if (action === 'closeAdmin') { ui.adminOpen = false; render(); }
+    else if (action === 'setAdminTab') { ui.adminTab = a; render(); }
+
+    // Tab 1: Inbox
+    else if (action === 'approveClaim') { approveClaim(a); }
+    else if (action === 'openReject') { openRejectModal(a); }
+    else if (action === 'closeReject') { ui.rejectModalClaimId = null; render(); }
+    else if (action === 'pickReason') { ui.rejectReason = a; ui.rejectCustom = ''; render(); }
+    else if (action === 'customReason') { ui.rejectCustom = a; }
+    else if (action === 'confirmReject') { confirmRejectClaim(); }
+    else if (action === 'markCashoutPaid') { markCashoutPaid(a); }
+    else if (action === 'markCyclePaid') { markCyclePaid(a); }
+
+    // Tab 2: Routines
+    else if (action === 'setInspectKid') { ui.routineInspectKid = a; render(); }
+    else if (action === 'toggleExcuse') {
+      const rec = ensureDayRecord(getTodayStr(), a);
+      rec.excused = !rec.excused;
+      saveState();
+      render();
+    }
+    else if (action === 'adminToggleTask') { toggleRoutineTask(a, b); }
+    else if (action === 'updateRate') {
+      state.rates[a] = Math.max(0, Number(b) || 0);
+      saveState();
+      render();
+    }
+    else if (action === 'deleteRoutineTask') {
+      state.routineTasks = state.routineTasks.filter(t => t.id !== a);
+      saveState();
+      render();
+    }
+    else if (action === 'addRoutineTask') {
+      const title = document.getElementById('newRtTitle').value.trim();
+      const desc = document.getElementById('newRtDesc').value.trim() || 'Completed properly';
+      const schoolOnly = document.getElementById('newRtSchool').value === 'true';
+      const kid = document.getElementById('newRtKid').value;
+      if (!title) { showToast('Enter a task title first.'); return; }
+      state.routineTasks.push({
+        id: 'rt_' + Date.now(),
+        title, desc, schoolOnly, kid
       });
       saveState();
+      showToast('Routine task added!');
       render();
-      openRoutineModal(userKey);
     }
 
-    function editUserTask(userKey, idx, field, value) {
-      const task = state.profiles[userKey].taskList[idx];
-      if (!task) return;
-      task[field] = value;
+    // Tab 3: Bonus Jobs
+    else if (action === 'addBonusJob') {
+      const title = document.getElementById('newJobTitle').value.trim();
+      const rule = document.getElementById('newJobRule').value.trim() || 'Done properly & checked';
+      const xp = Math.max(5, Number(document.getElementById('newJobXp').value) || 50);
+      const capType = document.getElementById('newJobCapType').value;
+      const capMax = Math.max(1, Number(document.getElementById('newJobCapMax').value) || 1);
+      if (!title) { showToast('Enter a job title first.'); return; }
+      state.bonusJobs.unshift({
+        id: 'bj_' + Date.now(),
+        title, rule, xp, capType, capMax, active: true
+      });
+      saveState();
+      showToast('Bonus job added!');
+      render();
+    }
+    else if (action === 'editJob') { ui.editingJobId = a; render(); }
+    else if (action === 'cancelEditJob') { ui.editingJobId = null; render(); }
+    else if (action === 'saveEditJob') {
+      const job = state.bonusJobs.find(j => j.id === a);
+      if (job) {
+        job.title = document.getElementById(`editTitle_${a}`).value.trim() || job.title;
+        job.rule = document.getElementById(`editRule_${a}`).value.trim() || job.rule;
+        job.xp = Math.max(5, Number(document.getElementById(`editXp_${a}`).value) || job.xp);
+        job.capType = document.getElementById(`editCapType_${a}`).value;
+        job.capMax = Math.max(1, Number(document.getElementById(`editCapMax_${a}`).value) || 1);
+      }
+      ui.editingJobId = null;
+      saveState();
+      showToast('Job updated!');
+      render();
+    }
+    else if (action === 'resetJobCap') {
+      const todayStr = getTodayStr();
+      const cycleKey = getPayCycleKey();
+      state.claims = state.claims.filter(c => !(c.jobId === a && (c.dateStr === todayStr || c.cycleKey === cycleKey)));
+      saveState();
+      showToast('Household cap reset for this job!');
+      render();
+    }
+    else if (action === 'toggleJobActive') {
+      const job = state.bonusJobs.find(j => j.id === a);
+      if (job) job.active = !job.active;
       saveState();
       render();
     }
 
-    function deleteUserTask(userKey, idx) {
-      triggerHaptic();
-      state.profiles[userKey].taskList.splice(idx, 1);
+    // Tab 4: Wallet & Sync
+    else if (action === 'applyManualXp') {
+      const kidId = document.getElementById('adjKid').value;
+      const delta = Number(document.getElementById('adjXp').value) || 0;
+      const reason = document.getElementById('adjReason').value.trim() || 'Admin adjustment';
+      if (delta === 0) return;
+      state.kids[kidId].xp = Math.max(0, state.kids[kidId].xp + delta);
+      state.history.unshift({
+        id: 'h_' + Date.now(),
+        text: `${delta > 0 ? '+' : ''}${delta} XP for ${state.kids[kidId].name} (${reason})`,
+        time: formatDateNice()
+      });
       saveState();
+      showToast('XP balance updated!');
       render();
-      openRoutineModal(userKey);
     }
-
-    function closeModal() {
-      const el = document.getElementById('routineModal');
-      if (el) el.remove();
-    }
-
-    /* =================================================================
-       TIME-OF-DAY ALERT SIMULATOR
-       ================================================================= */
-    function simulateAlert(timeStr) {
-      triggerHaptic();
-      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]
-Daily HQ: Time for your next transition! Check off your tasks to earn your daily £1.43.`);
-    }
-
-    let clockInterval = null;
-    function initLiveClock() {
-      triggerHaptic();
-      const clockBtn = document.getElementById('liveClockToggle');
-      state.liveClockActive = !state.liveClockActive;
-      
-      if (state.liveClockActive) {
-        clockBtn.className = 'py-2 rounded-xl bg-slate-800 border border-white/20 text-[11px] font-heading text-slate-400';
-        clockBtn.textContent = 'Stop Clock';
-        const update = () => {
-          const now = new Date();
-          document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 5);
-        };
-        update();
-        clockInterval = setInterval(update, 1000);
+    else if (action === 'exportCode') {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => showToast('Sync code copied to clipboard!'));
       } else {
-        clearInterval(clockInterval);
-        clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
-        clockBtn.textContent = 'Live Clock';
-        document.getElementById('liveClock').textContent = '19:55';
+        prompt('Copy this sync code:', code);
       }
     }
-
-    /* =================================================================
-       HARD RESET TRIGGER
-       ================================================================= */
-    document.getElementById('hardResetBtn').addEventListener('click', () => {
-      triggerHaptic();
-      if (confirm('Are you sure? This will reset all tasks, XP, streaks, and balances back to zero so you can start fresh.')) {
-        state = getCleanState();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        window.location.reload();
+    else if (action === 'importCode') {
+      const code = prompt('Paste sync code from another phone:');
+      if (!code) return;
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        if (decoded && decoded.kids && decoded.bonusJobs) {
+          state = decoded;
+          saveState();
+          showToast('Sync code loaded!');
+          render();
+        } else {
+          showToast('Invalid sync code.');
+        }
+      } catch (e) {
+        showToast('Could not read sync code.');
       }
-    });
+    }
+    else if (action === 'changePin') {
+      const newPin = document.getElementById('newPinInput').value.trim();
+      if (newPin.length < 4) { showToast('PIN must be at least 4 digits.'); return; }
+      state.pin = newPin;
+      saveState();
+      showToast('Admin PIN updated!');
+    }
+    else if (action === 'factoryReset') {
+      if (confirm('Reset all routines, XP, and claims back to default?')) {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        showToast('App reset to defaults.');
+        render();
+      }
+    }
+  };
 
-    /* =================================================================
-       INITIALIZE ON LAUNCH
-       ================================================================= */
-    window.onload = function() {
-      loadState();
-    };
-  </script>
+  render();
+})();
+</script>
 </body>
 </html>
