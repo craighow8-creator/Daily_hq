@@ -1356,7 +1356,7 @@
       ui.pinError = '';
       render();
     } else {
-      ui.pinError = 'Incorrect PIN (default is 1234)';
+      ui.pinError = 'Incorrect PIN';
       render();
     }
   }
@@ -1656,7 +1656,7 @@
         <div class="modal-backdrop" onclick="window._act('closePin')">
           <div class="modal-box" onclick="event.stopPropagation()">
             <h3>${ui.pendingAdminRole === 'kelly' ? '👩 Kelly (Mum) Full Admin' : '⚙️ Admin Access'}</h3>
-            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter 4-digit Admin PIN (default: 1234)</p>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Enter your Admin PIN</p>
             <div class="field">
               <input type="password" inputmode="numeric" maxlength="6" id="pinField" value="${ui.pinInput}" placeholder="••••" oninput="window._act('pinType', this.value)" onkeydown="if(event.key==='Enter')window._act('submitPin')">
             </div>
@@ -2115,7 +2115,12 @@
 
     else if (action === 'openAdmin') { openAdmin(a); }
     else if (action === 'closePin') { ui.pendingAdminRole = null; render(); }
-    else if (action === 'pinType') { ui.pinInput = a; }
+    else if (action === 'pinType') {
+      ui.pinInput = a;
+      if (ui.pinInput === state.pin) {
+        submitAdminPin();
+      }
+    }
     else if (action === 'submitPin') { submitAdminPin(); }
     else if (action === 'closeAdmin') { ui.adminOpen = false; render(); }
     else if (action === 'setAdminTab') { ui.adminTab = a; render(); }
