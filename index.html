@@ -42,6 +42,7 @@
   h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
   .glow-cyan { box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
   .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+  .glow-amber { box-shadow: 0 0 15px rgba(251, 191, 36, 0.35); }
   @keyframes pop {
     0% { transform: scale(1); }
     50% { transform: scale(1.04); }
@@ -67,7 +68,7 @@
     <!-- Live Time & XP Pill -->
     <div class="flex items-center space-x-2">
       <div class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-xs font-mono font-medium text-slate-300" id="liveClock">
-        17:18
+        17:34
       </div>
       <button id="xpPillBtn" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-800 border border-cyan-400/30 text-xs font-bold text-cyan-400 glow-cyan animate-pop">
         <span>⚡</span>
@@ -105,17 +106,23 @@
       <!-- 7-Day Weekly Base + Extras Breakdown -->
       <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/5">
         <div class="p-2.5 rounded-xl bg-slate-900/90 border border-white/5">
-          <span class="text-[10px] font-heading uppercase text-slate-400 block">7-Day Base Pot</span>
-          <span class="text-sm font-heading font-extrabold text-emerald-400" id="weeklyBasePot">£0.00 / £10.00</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-heading uppercase text-slate-400">7-Day Base Pot</span>
+            <span id="basePotStatusPill" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ACTIVE</span>
+          </div>
+          <span class="text-sm font-heading font-extrabold text-emerald-400 block mt-0.5" id="weeklyBasePot">£0.00 / £10.00</span>
           <span class="text-[10px] text-slate-500 block">~£1.43/day for routines</span>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-900/90 border border-white/5">
           <span class="text-[10px] font-heading uppercase text-slate-400 block">Extras / Football Pot</span>
-          <span class="text-sm font-heading font-extrabold text-cyan-400" id="extrasPot">£0.00</span>
-          <span class="text-[10px] text-slate-500 block">Earned via photo bounties</span>
+          <span class="text-sm font-heading font-extrabold text-cyan-400 block mt-0.5" id="extrasPot">£0.00</span>
+          <span class="text-[10px] text-slate-500 block">Earned via communal jobs</span>
         </div>
       </div>
     </section>
+
+    <!-- OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION CARD (Visible when toggled ON in Admin) -->
+    <div id="spotCheckBanner"></div>
 
     <!-- ACTIVE ROUTINE PHASES (Chronological Timeline) -->
     <div id="routinesContainer" class="space-y-5">
@@ -124,17 +131,17 @@
 
   </main>
 
-  <!-- COMPONENT: MULTI-PHOTO PROOF BOUNTIES & ROOM CHECKS -->
+  <!-- COMPONENT: COMMUNAL EXTRAS & PHOTO PROOF -->
   <section id="bountiesSection" class="hidden max-w-md mx-auto px-4 pt-4 space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h2 class="font-heading font-bold text-base text-white uppercase tracking-wider flex items-center space-x-2">
-          <span>🎯</span><span>Extras & Photo Proof</span>
+          <span>🎯</span><span>Communal Extras</span>
         </h2>
-        <p class="text-[11px] text-slate-400">Earn extra for football & outings • Multi-photo proof supported</p>
+        <p class="text-[11px] text-slate-400">Shared household jobs for football & outings • Multi-photo proof</p>
       </div>
     </div>
-    <!-- Hidden File Input for Camera Capture -->
+    <!-- Hidden File Input for Camera Capture (used by both Spot Check & Extras) -->
     <input type="file" id="bountyCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleBountyPhoto(event)" />
     <div id="bountiesList" class="space-y-3">
       <!-- Bounties injected here -->
@@ -268,6 +275,21 @@
 
     <!-- Authenticated Admin Board -->
     <div id="adminBoard" class="hidden space-y-6">
+
+      <!-- WEEKLY / SPOT-CHECK ROOM INSPECTION TOGGLE -->
+      <div class="bg-slate-850 p-5 rounded-2xl border border-amber-400/30 space-y-3">
+        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+          <span class="font-heading text-sm font-bold text-amber-300 uppercase flex items-center space-x-2">
+            <span>📸</span><span>Weekly / Spot-Check Room Inspection</span>
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Request a 2–3 angle room check (Floor/Desk, Windowsill/Bin, Under-Bed/Wardrobe) to verify their <strong class="text-white">£10.00 weekly base pot</strong>—no daily photo fatigue and £0 extra cash paid for basic bedroom upkeep.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5" id="spotCheckAdminControls">
+          <!-- Dynamically rendered toggles for Kayden & Connie -->
+        </div>
+      </div>
       
       <!-- Device Profile Lock -->
       <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
@@ -309,7 +331,7 @@
         </div>
       </div>
 
-      <!-- Bounty Approvals -->
+      <!-- Photo Proof Approvals Queue (Spot Checks + Communal Extras) -->
       <div class="bg-slate-850 p-5 rounded-2xl border border-white/10 space-y-3">
         <div class="flex justify-between items-center border-b border-white/5 pb-2">
           <span class="font-heading text-sm font-bold text-white uppercase flex items-center space-x-2">
@@ -357,7 +379,7 @@
     /* =================================================================
        DATA STRUCTURE & STATE ENGINE
        ================================================================= */
-    const STORAGE_KEY = 'daily_hq_state_v7';
+    const STORAGE_KEY = 'daily_hq_state_v8';
     const DAILY_MAX_ALLOWANCE = 10.00 / 7; // £1.42857... per day across 7 days
 
     const DEFAULT_TASK_LIST_KAYDEN = [
@@ -469,7 +491,7 @@
         liveClockActive: false,
         xp: 0,
         pinInput: '',
-        pendingPhotoBountyId: null,
+        pendingPhotoTarget: null, // { type: 'spotCheck' | 'bounty', id: string }
         profiles: {
           kayden: {
             name: 'Kayden',
@@ -477,6 +499,12 @@
             weeklyTarget: 10.00,
             bankedWeeklyBase: 0.00,
             extrasPot: 0.00,
+            spotCheck: {
+              active: false,
+              submitted: false,
+              verified: false,
+              photos: []
+            },
             taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_KAYDEN))
           },
           connie: {
@@ -485,20 +513,16 @@
             weeklyTarget: 10.00,
             bankedWeeklyBase: 0.00,
             extrasPot: 0.00,
+            spotCheck: {
+              active: false,
+              submitted: false,
+              verified: false,
+              photos: []
+            },
             taskList: JSON.parse(JSON.stringify(DEFAULT_TASK_LIST_CONNIE))
           }
         },
         bounties: [
-          {
-            id: 'tidyRoomMulti',
-            title: 'Tidy Room Inspection (Multi-Photo Proof)',
-            desc: 'Take 2–3 photos: (1) Floor & desk clear, (2) Windowsill & bin, (3) Under bed / wardrobe tidy.',
-            why: 'Taking photos of each area proves nothing is hidden under the bed or left on the windowsill—and builds pride in keeping your room liveable.',
-            reward: 1.50,
-            claimed: false,
-            user: null,
-            photos: []
-          },
           {
             id: 'bathroom',
             title: 'Bathroom Deep Clean',
@@ -557,6 +581,12 @@
         try {
           const parsed = JSON.parse(saved);
           state = Object.assign(state, parsed);
+          // Ensure spotCheck exists on profiles if upgrading
+          ['kayden', 'connie'].forEach(k => {
+            if (!state.profiles[k].spotCheck) {
+              state.profiles[k].spotCheck = { active: false, submitted: false, verified: false, photos: [] };
+            }
+          });
         } catch (e) { console.error(e); }
       }
       applyDeviceLock();
@@ -592,8 +622,10 @@
       updateHeader();
       updateProfileButtons();
       calculateProgress();
+      renderSpotCheckBanner();
       renderRoutines();
       renderBounties();
+      renderAdminSpotCheckControls();
       renderAdminQueue();
     }
 
@@ -655,9 +687,228 @@
       document.getElementById('todayEarnedText').textContent = `Earned today: £${todayEarned.toFixed(2)} / £${DAILY_MAX_ALLOWANCE.toFixed(2)}`;
       document.getElementById('weeklyBasePot').textContent = `£${totalWeeklyBase.toFixed(2)} / £${user.weeklyTarget.toFixed(2)}`;
       document.getElementById('extrasPot').textContent = `£${(user.extrasPot || 0).toFixed(2)}`;
+
+      const pill = document.getElementById('basePotStatusPill');
+      if (user.spotCheck && user.spotCheck.active && !user.spotCheck.verified) {
+        pill.textContent = 'CHECK DUE';
+        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
+      } else if (user.spotCheck && user.spotCheck.verified) {
+        pill.textContent = 'VERIFIED ✓';
+        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold';
+      } else {
+        pill.textContent = 'ACTIVE';
+        pill.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+      }
       saveState();
     }
 
+    /* =================================================================
+       OPTIONAL WEEKLY / SPOT-CHECK ROOM INSPECTION BANNER
+       ================================================================= */
+    function renderSpotCheckBanner() {
+      const container = document.getElementById('spotCheckBanner');
+      const userKey = state.activeUser;
+      const user = state.profiles[userKey];
+      const sc = user.spotCheck;
+
+      if (!sc || !sc.active) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const photos = sc.photos || [];
+      const hasPhotos = photos.length > 0;
+      const canAddMore = photos.length < 4 && !sc.submitted && !sc.verified;
+
+      if (sc.verified) {
+        container.innerHTML = `
+          <section class="bg-emerald-950/30 p-4 rounded-2xl border border-emerald-400/40 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <span class="text-2xl">✅</span>
+              <div>
+                <h3 class="font-heading font-bold text-xs text-emerald-300 uppercase">Room Spot Check Verified</h3>
+                <p class="text-[11px] text-slate-300">Your £10.00 weekly base pot is cleared for payout.</p>
+              </div>
+            </div>
+            <button onclick="openSpotCheckGallery('${userKey}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/10 text-[11px] text-emerald-400 font-semibold">Photos</button>
+          </section>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <section class="bg-amber-950/25 p-4 rounded-2xl border border-amber-400/40 space-y-3 shadow-lg">
+          <div class="flex justify-between items-start">
+            <div class="flex-1 pr-2">
+              <div class="flex items-center space-x-2">
+                <span class="text-base">📸</span>
+                <h3 class="font-heading font-bold text-sm text-amber-300 uppercase">Room Spot Check Requested</h3>
+                <button onclick="openSpotCheckWhyModal()" class="w-5 h-5 rounded-full bg-slate-800 border border-white/15 text-cyan-400 flex items-center justify-center text-[10px] font-bold">i</button>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">
+                Snap 2–3 angles to verify your <strong class="text-white">£10.00 weekly pot</strong>: (1) Floor & desk, (2) Windowsill & bin, (3) Under bed / wardrobe.
+              </p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-heading font-bold uppercase flex-shrink-0">
+              Weekly Pot Check
+            </span>
+          </div>
+
+          ${hasPhotos ? `
+            <div class="grid grid-cols-4 gap-2">
+              ${photos.map((src, i) => `
+                <div class="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-slate-900">
+                  <img src="${src}" onclick="openSpotCheckGallery('${userKey}')" class="w-full h-full object-cover cursor-pointer" />
+                  ${!sc.submitted ? `
+                    <button onclick="removeSpotCheckPhoto('${userKey}', ${i})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">✕</button>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${sc.submitted ? `
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-xs text-amber-200">
+              <span>⏳ ${photos.length} photo${photos.length > 1 ? 's' : ''} sent • Waiting for parent review</span>
+              <button onclick="openSpotCheckGallery('${userKey}')" class="text-cyan-400 font-bold underline">View</button>
+            </div>
+          ` : `
+            <div class="flex space-x-2">
+              ${canAddMore ? `
+                <button onclick="triggerSpotCheckCamera('${userKey}')" class="flex-1 py-2.5 rounded-xl ${hasPhotos ? 'bg-slate-800 border border-amber-400/40 text-amber-300' : 'bg-amber-400 text-slate-900 glow-amber'} font-heading font-bold text-xs uppercase tracking-wider animate-pop flex items-center justify-center space-x-1.5">
+                  <span>📷</span><span>${hasPhotos ? `+ Add Angle (${photos.length}/4)` : 'Snap Room Angles'}</span>
+                </button>
+              ` : ''}
+              ${hasPhotos ? `
+                <button onclick="submitSpotCheck('${userKey}')" class="flex-1 py-2.5 rounded-xl bg-emerald-400 text-slate-900 font-heading font-bold text-xs uppercase tracking-wider glow-emerald animate-pop">
+                  Send Check (${photos.length}) ✓
+                </button>
+              ` : ''}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function openSpotCheckWhyModal() {
+      triggerHaptic();
+      document.getElementById('whyModalTitle').textContent = 'Weekly / Spot-Check Room Inspection';
+      document.getElementById('whyModalBody').textContent = 'Keeping your room clear is part of your normal weekly routine rather than a paid extra. This spot check verifies that the floor, windowsill, bin, and under-bed area are clear before your £10.00 weekly base allowance is signed off.';
+      document.getElementById('whyModalSkill').textContent = 'Accountability & maintaining clean living standards without constant reminders.';
+      document.getElementById('whyModal').classList.remove('hidden');
+    }
+
+    function triggerSpotCheckCamera(userKey) {
+      triggerHaptic();
+      state.pendingPhotoTarget = { type: 'spotCheck', id: userKey };
+      const input = document.getElementById('bountyCameraInput');
+      input.value = '';
+      input.click();
+    }
+
+    function removeSpotCheckPhoto(userKey, idx) {
+      triggerHaptic();
+      const sc = state.profiles[userKey].spotCheck;
+      if (!sc || !sc.photos) return;
+      sc.photos.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function submitSpotCheck(userKey) {
+      triggerHaptic();
+      const sc = state.profiles[userKey].spotCheck;
+      if (!sc || !sc.photos || sc.photos.length === 0) return;
+      sc.submitted = true;
+      state.xp += 100;
+      saveState();
+      render();
+    }
+
+    function openSpotCheckGallery(userKey) {
+      triggerHaptic();
+      const user = state.profiles[userKey];
+      const photos = (user.spotCheck && user.spotCheck.photos) || [];
+      if (photos.length === 0) return;
+      document.getElementById('photoModalTitle').textContent = `${user.name}'s Room Spot Check (${photos.length} Photo${photos.length > 1 ? 's' : ''})`;
+      document.getElementById('photoModalGallery').innerHTML = photos.map((src, idx) => `
+        <div class="space-y-1">
+          <span class="text-[10px] font-mono uppercase text-amber-300">Angle ${idx + 1} of ${photos.length}</span>
+          <div class="rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+            <img src="${src}" alt="Room angle ${idx + 1}" class="w-full max-h-64 object-contain" />
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('photoModalCaption').textContent = `Weekly £10.00 Base Pot Verification • ${user.name}`;
+      document.getElementById('photoPreviewModal').classList.remove('hidden');
+    }
+
+    function toggleAdminSpotCheck(userKey) {
+      triggerHaptic();
+      const sc = state.profiles[userKey].spotCheck;
+      if (sc.active) {
+        sc.active = false;
+        sc.submitted = false;
+        sc.verified = false;
+        sc.photos = [];
+      } else {
+        sc.active = true;
+        sc.submitted = false;
+        sc.verified = false;
+        sc.photos = [];
+      }
+      saveState();
+      render();
+    }
+
+    function renderAdminSpotCheckControls() {
+      const container = document.getElementById('spotCheckAdminControls');
+      if (!container) return;
+      container.innerHTML = ['kayden', 'connie'].map(key => {
+        const u = state.profiles[key];
+        const sc = u.spotCheck || { active: false, submitted: false, verified: false };
+        let statusLabel = 'Off (No Photo Needed)';
+        let btnClass = 'bg-slate-900 border-white/10 text-slate-300';
+        if (sc.verified) {
+          statusLabel = 'Verified ✓ (Tap to Clear)';
+          btnClass = 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300';
+        } else if (sc.active) {
+          statusLabel = sc.submitted ? 'Photos Ready (Active)' : 'Requested (Active)';
+          btnClass = 'bg-amber-500/20 border-amber-400/40 text-amber-300';
+        }
+        return `
+          <button onclick="toggleAdminSpotCheck('${key}')" class="p-3 rounded-xl border ${btnClass} text-left transition">
+            <span class="font-heading font-bold text-xs uppercase block">${u.name}</span>
+            <span class="text-[10px] block mt-0.5 opacity-90">${statusLabel}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function approveSpotCheck(userKey) {
+      triggerHaptic();
+      const sc = state.profiles[userKey].spotCheck;
+      if (!sc) return;
+      sc.submitted = false;
+      sc.verified = true;
+      saveState();
+      render();
+    }
+
+    function rejectSpotCheck(userKey) {
+      triggerHaptic();
+      const sc = state.profiles[userKey].spotCheck;
+      if (!sc) return;
+      sc.submitted = false;
+      sc.verified = false;
+      sc.photos = [];
+      saveState();
+      render();
+    }
+
+    /* =================================================================
+       ROUTINE RENDERING
+       ================================================================= */
     function renderRoutines() {
       const container = document.getElementById('routinesContainer');
       const user = state.profiles[state.activeUser];
@@ -763,7 +1014,7 @@
       if (!b) return;
       document.getElementById('whyModalTitle').textContent = b.title;
       document.getElementById('whyModalBody').textContent = b.why || 'Taking on extra household jobs teaches real-world upkeep and earns extra money for football or outings.';
-      document.getElementById('whyModalSkill').textContent = 'Household stewardship & earning extras through effort.';
+      document.getElementById('whyModalSkill').textContent = 'Household stewardship & earning extras through communal effort.';
       document.getElementById('whyModal').classList.remove('hidden');
     }
 
@@ -789,7 +1040,7 @@
     }
 
     /* =================================================================
-       MULTI-PHOTO PROOF BOUNTIES & TIDY ROOM CHECKS
+       MULTI-PHOTO PROOF COMMUNAL EXTRAS
        ================================================================= */
     function renderBounties() {
       const container = document.getElementById('bountiesList');
@@ -814,7 +1065,6 @@
             </div>
 
             ${hasPhotos ? `
-              <!-- Thumbnail Strip of Attached Photos -->
               <div class="grid grid-cols-4 gap-2 pt-1">
                 ${photos.map((src, i) => `
                   <div class="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-slate-900">
@@ -858,7 +1108,7 @@
 
     function triggerBountyCamera(bountyId) {
       triggerHaptic();
-      state.pendingPhotoBountyId = bountyId;
+      state.pendingPhotoTarget = { type: 'bounty', id: bountyId };
       const input = document.getElementById('bountyCameraInput');
       input.value = '';
       input.click();
@@ -866,14 +1116,13 @@
 
     function handleBountyPhoto(event) {
       const file = event.target.files && event.target.files[0];
-      const bountyId = state.pendingPhotoBountyId;
-      if (!file || !bountyId) return;
+      const target = state.pendingPhotoTarget;
+      if (!file || !target) return;
 
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // Compress each photo cleanly so up to 4 angles fit comfortably in localStorage
           const canvas = document.createElement('canvas');
           const maxDim = 540;
           let w = img.width;
@@ -891,17 +1140,24 @@
           ctx.drawImage(img, 0, 0, w, h);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
 
-          const b = state.bounties.find(x => x.id === bountyId);
-          if (b) {
-            if (!b.photos) b.photos = [];
-            if (b.photos.length < 4) {
-              b.photos.push(compressedDataUrl);
-              b.user = state.activeUser;
+          if (target.type === 'spotCheck') {
+            const sc = state.profiles[target.id].spotCheck;
+            if (sc && sc.photos.length < 4) {
+              sc.photos.push(compressedDataUrl);
             }
-            state.pendingPhotoBountyId = null;
-            saveState();
-            render();
+          } else if (target.type === 'bounty') {
+            const b = state.bounties.find(x => x.id === target.id);
+            if (b) {
+              if (!b.photos) b.photos = [];
+              if (b.photos.length < 4) {
+                b.photos.push(compressedDataUrl);
+                b.user = state.activeUser;
+              }
+            }
           }
+          state.pendingPhotoTarget = null;
+          saveState();
+          render();
         };
         img.src = e.target.result;
       };
@@ -952,17 +1208,45 @@
       }
     }
 
+    /* =================================================================
+       ADMIN APPROVAL QUEUE (SPOT CHECKS + COMMUNAL EXTRAS)
+       ================================================================= */
     function renderAdminQueue() {
       const queue = document.getElementById('adminBountiesQueue');
-      const pending = state.bounties.filter(b => b.claimed);
-      document.getElementById('bountyCountBadge').textContent = pending.length;
+      const pendingBounties = state.bounties.filter(b => b.claimed);
+      const pendingSpotChecks = ['kayden', 'connie'].filter(k => state.profiles[k].spotCheck && state.profiles[k].spotCheck.submitted);
 
-      if (pending.length === 0) {
+      const totalPending = pendingBounties.length + pendingSpotChecks.length;
+      document.getElementById('bountyCountBadge').textContent = totalPending;
+
+      if (totalPending === 0) {
         queue.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No photo proofs awaiting review.</p>`;
         return;
       }
 
-      queue.innerHTML = pending.map(b => {
+      const spotCheckHtml = pendingSpotChecks.map(key => {
+        const u = state.profiles[key];
+        const count = u.spotCheck.photos.length;
+        return `
+          <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-400/35 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-amber-300">📸 ${u.name}'s Room Spot Check</p>
+                <p class="text-[10px] text-slate-300 uppercase">Verifies £10.00 Weekly Base • ${count} photo${count > 1 ? 's' : ''}</p>
+              </div>
+              <button onclick="openSpotCheckGallery('${key}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold">
+                📷 View (${count})
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="approveSpotCheck('${key}')" class="py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">Verify Room ✓</button>
+              <button onclick="rejectSpotCheck('${key}')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs border border-rose-500/30">Redo Check</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const bountiesHtml = pendingBounties.map(b => {
         const count = (b.photos || []).length;
         return `
           <div class="p-3 rounded-xl bg-slate-900 border border-white/10 space-y-2.5">
@@ -984,6 +1268,8 @@
           </div>
         `;
       }).join('');
+
+      queue.innerHTML = spotCheckHtml + bountiesHtml;
     }
 
     function approveBounty(id) {
@@ -1034,11 +1320,12 @@
 
     function startNewWeek() {
       triggerHaptic();
-      if (!confirm("Start a brand-new week? This resets both children's 7-day base pots and extras pots back to £0.00 and clears today's tasks.")) return;
+      if (!confirm("Start a brand-new week? This resets both children's 7-day base pots, extras pots, and spot checks back to £0.00.")) return;
       ['kayden', 'connie'].forEach(key => {
         const u = state.profiles[key];
         u.bankedWeeklyBase = 0;
         u.extrasPot = 0;
+        u.spotCheck = { active: false, submitted: false, verified: false, photos: [] };
         u.taskList.forEach(t => t.done = false);
       });
       saveState();
@@ -1260,7 +1547,8 @@
        ================================================================= */
     function simulateAlert(timeStr) {
       triggerHaptic();
-      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]\nDaily HQ: Time for your next transition! Check off your tasks to earn your daily £1.43.`);
+      alert(`[SIMULATED PUSH ALERT @ ${timeStr}]
+Daily HQ: Time for your next transition! Check off your tasks to earn your daily £1.43.`);
     }
 
     let clockInterval = null;
@@ -1282,7 +1570,7 @@
         clearInterval(clockInterval);
         clockBtn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-heading font-bold text-emerald-400';
         clockBtn.textContent = 'Live Clock';
-        document.getElementById('liveClock').textContent = '17:18';
+        document.getElementById('liveClock').textContent = '17:34';
       }
     }
 
